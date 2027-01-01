@@ -1,10 +1,16 @@
 # Logarithmic entanglement growth under Newtonian gravity
 
-[日本語](README_ja.md) · **English** · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [Run the checks](#reproduce-the-numerical-checks) · [SHA-256](releases/SHA256SUMS.txt) · [Guide to Parts I–VI](multiscale/README.md)
+[日本語](README_ja.md) · **English** · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [Run the checks](#reproduce-the-numerical-checks) · [SHA-256](releases/SHA256SUMS.txt) · [Guide to Parts I–XI](multiscale/README.md)
 
 Two initially unentangled particles evolve under Newtonian attraction. Keep the position, momentum and weight of each initial wave packet fixed. **How much can the subsequent entanglement change if we vary only the phases?**
 
 For any one positive time chosen in advance, [Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. The subsequent papers ask how the answer changes with phase noise, observation time, the interaction and the number of particles.
+
+**v1.3.0 · Typical phases and limits of prediction**　Parts VII–XI examine rare phase fluctuations, position and momentum errors, and how much initial coherence is needed to predict entanglement. They include concentration at a collision and lower bounds on prediction error for specified classes of measurements.
+
+> Research drafts awaiting expert review and formal verification. The checks cover finite models and classical calculations. The continuum arguments are in the manuscripts. Parts I–III are bilingual. Later manuscripts are in Japanese with English guides.
+
+## Choose a question
 
 | Question | Manuscript | PDF |
 |---|---|---|
@@ -14,16 +20,35 @@ For any one positive time chosen in advance, [Part II](multiscale/phase.md) cons
 | Can one preparation keep the coefficient at zero at every time? | [IV. Harmonic interaction](ja/multiscale/harmonic.md) · [Addendum 4](ja/multiscale/harmonic-return.md) | [Paper](ja/output/pdf/harmonic.pdf) · [Latest bound](ja/output/pdf/harmonic-return.pdf) |
 | How do the type and direction of a force affect the upper limit? | [V. Rank of the classical flow](ja/multiscale/universality.md) | [Revision](ja/output/pdf/universality.pdf) |
 | Can just one of three particles have a zero coefficient? | [VI. Many-body bipartitions](ja/multiscale/many.md) · [Addendum](ja/multiscale/many-symmetric.md) | [Both](ja/output/pdf/many.pdf) |
+| How unlikely is a coefficient below one under random phases? | [VII. Typical phases and large deviations](ja/multiscale/typicality.md) · [Center errors](ja/multiscale/typicality-centers.md) | [Paper](ja/output/pdf/typicality.pdf) · [Addendum](ja/output/pdf/typicality-centers.pdf) |
+| Which relative phases suffice for prediction? | [VIII. Phase information and prediction](ja/multiscale/information.md) | [Paper](ja/output/pdf/information.pdf) |
+| What information suffices without a prescribed packet layout? | [IX. Prediction for general pure states](ja/multiscale/universal.md) | [Paper](ja/output/pdf/universal.pdf) |
+| Can the classical flow predict entanglement near collisions? | [X. Predictions for states concentrating at collision](ja/multiscale/kepler.md) | [Paper](ja/output/pdf/kepler.pdf) |
+| Do finitely many initial statistics suffice? | [XI. Limits of prediction from initial statistics](ja/multiscale/obstruction.md) | [Paper](ja/output/pdf/obstruction.pdf) |
 
-Parts I–III are available in English and Japanese. The full texts and PDFs of Parts IV–VI are in Japanese. This guide summarizes them in English, and both ZIPs contain all eleven checks and their reference outputs.
+<details>
+<summary>Illustrated map of the original questions (Japanese)</summary>
 
-> Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
+![Illustrated map of the original questions (Japanese)](ja/picnic-map.png)
 
-**[v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1)** includes Parts I–VI. [Revised Part V](ja/multiscale/universality.md) shows how the cross-block rank alone can overestimate the maximum coefficient of logarithmic entanglement growth for equal masses (§15, Proposition 3). Both reproduction ZIPs include new checks for reflection and a spring acting along one axis.
+The green path became Part VII and the red path became Parts VIII–XI. The labels reflect the original research plan.
 
-To cite revised Part V, use the version-specific DOI [10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580) for v1.2.1.
+</details>
 
-[![DOI 10.5281/zenodo.25864580](https://zenodo.org/badge/DOI/10.5281/zenodo.25864580.svg)](https://doi.org/10.5281/zenodo.25864580) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0 (before the Part V revision)](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0 (Parts I–III)](https://doi.org/10.5281/zenodo.25858813)
+## Releases and citation
+
+- [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) Typical phases and limits of prediction
+- [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) Parts I–VI, revised Part V · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
+
+[DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)
+
+## Parts VII–XI · Choosing, sampling and recording phases
+
+On the common grid of Part II, independent uniform phases concentrate the coefficient at 1. [Part VII](ja/multiscale/typicality.md) studies the probability of rare departures. Its [addendum](ja/multiscale/typicality-centers.md) treats errors in positions and momenta.
+
+In [Part VIII](ja/multiscale/information.md), identical phase autocorrelations for every lag of each particle can still yield the whole interval from 0 to 1. [Part IX](ja/multiscale/universal.md) asks which two-point coherences suffice at regular classical limits without prescribing a packet layout.
+
+At collision, [Part X](ja/multiscale/kepler.md) constructs coefficients from 0 to 1/2 with the same classical limit. Maximality is open. [Part XI](ja/multiscale/obstruction.md) bounds prediction error for specified measurement classes. Section 8 distinguishes arbitrary nonlinear joint records designed for one time.
 
 ## What stays fixed and what varies in Part II
 
@@ -96,10 +121,17 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The final line `PASS  11/11` means that all eleven programs passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
+The final line `PASS  16/16` means that all 16 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
+
+Two columns in Part IV allow for roundoff amplified by division by small quantities.
 
 | Code | What to look for | Reference |
 |---|---|---|
+| [VII](multiscale/typicality_checks.py) | Phase deviations and the finite Weyl model | [Report](multiscale/typicality-results.txt) |
+| [VIII](multiscale/information_checks.py) | Relative phases and autocorrelations | [Report](multiscale/information-results.txt) |
+| [IX](multiscale/universal_checks.py) | Reconstruction and predictive width | [Report](multiscale/universal-results.txt) |
+| [X](multiscale/kepler_checks.py) | Kepler orbits and rotation integrals | [Report](multiscale/kepler-results.txt) |
+| [XI](multiscale/obstruction_checks.py) | Reduced states and limits on statistics | [Report](multiscale/obstruction-results.txt) |
 | [Part IV](multiscale/harmonic_checks.py) | Two evaluations of Gaussian purity and an exhaustive phase sum in a finite model. | [Report](multiscale/harmonic-results.txt) |
 | [Addendum 1](multiscale/harmonic_midpoint_checks.py) | Two-time displacements and secant errors. | [Report](multiscale/harmonic-midpoint-results.txt) |
 | [Addendum 2](multiscale/harmonic_gram_checks.py) | Finite Weyl model, three-time correlations and singular values. | [Report](multiscale/harmonic-gram-results.txt) |
@@ -116,13 +148,13 @@ The final line `PASS  11/11` means that all eleven programs passed their interna
 
 ### Independent checks for Part IV, Addendum 4
 
-Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the eleven standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
+Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 16 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
 
 The checks cover five Gaussian examples, eight states in a finite Weyl model modulo 13, and seven short-time geometry settings with 200 samples each. The uniform continuum estimate (13) and the lower bounds for almost every time rely on the analytical proof.
 
 ### Additional checks for Part III
 
-Run these separately from the eleven standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
+Run these separately from the 16 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
 
 | Arguments | Calculation |
 |---|---|

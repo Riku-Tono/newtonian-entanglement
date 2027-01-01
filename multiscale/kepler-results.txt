@@ -1,0 +1,38 @@
+Part X. Finite checks only. No quantum time propagation.
+Kepler ellipses at t=1. Relative motion has r'' = -2r/|r|^3.
+sigma: largest three singular values of F^(-1) B. Slopes vs log2(1/k).
+I: integral of (1-e cos E)^(-9/2) from pi to 2(n+1) pi.
+ n          k      sigma1      sigma2      sigma3     log2 V   slope V     log2 I   slope I
+ 0  0.5000000  7.7740e+02  2.0085e+01  1.9698e+01   15.23780         -   11.08409         -
+ 0  0.2500000  1.2265e+04  8.7867e+01  8.7658e+01   23.49374   8.25594   19.30362   8.21953
+ 0  0.1250000  1.9529e+05  3.5937e+02  3.5920e+02   31.55328   8.05954   27.35420   8.05057
+ 0  0.0625000  3.1206e+06  1.4455e+03  1.4453e+03   39.56791   8.01463   35.36660   8.01240
+ 0  0.0312500  4.9913e+07  5.7899e+03  5.7898e+03   47.57155   8.00364   43.36969   8.00309
+ 0  0.0156250  7.9855e+08  2.3168e+04  2.3168e+04   55.57246   8.00091   51.37046   8.00077
+ 0  0.0078125  1.2776e+10  9.2679e+04  9.2679e+04   63.57269   8.00023   59.37065   8.00019
+ 2  0.5000000  1.6795e+04  1.9784e+01  1.9698e+01   19.64929         -   13.40602         -
+ 2  0.2500000  2.6824e+05  8.7659e+01  8.7658e+01   27.94117   8.29188   21.62555   8.21953
+ 2  0.1250000  4.2896e+06  3.5920e+02  3.5919e+02   36.00968   8.06851   29.67613   8.05057
+ 2  0.0625000  6.8624e+07  1.4453e+03  1.4453e+03   44.02655   8.01687   37.68853   8.01240
+ 2  0.0312500  1.0979e+09  5.7898e+03  5.7898e+03   52.03075   8.00420   45.69162   8.00309
+ 2  0.0156250  1.7567e+10  2.3168e+04  2.3168e+04   60.03180   8.00105   53.69239   8.00077
+ 2  0.0078125  2.8107e+11  9.2679e+04  9.2679e+04   68.03206   8.00026   61.69258   8.00019
+Tall QR and reciprocal-pair log2 V agree within 1e-5 bits.
+Cartesian finite differences: 6 orbits, all six Jacobian columns within relative error 1e-6.
+KS: 81 Jacobian and Laplacian tests, 80 regular fibers.
+KS weighted measure: 5 Gaussian moments, ratio = pi/4 = 0.785398163.
+Bargmann rotations: degrees 0..12. Radial R_lambda(H+lambda): m=0..4.
+  lambda   multiplier(0)   multiplier(2)  multiplier(12)   radial tests
+       1     1.000000000     0.333333333     0.076923077            5/5
+       2     0.546918161     0.214737234     0.053194348            5/5
+       9     0.200000000     0.090909091     0.024390244            5/5
+      64     0.066666667     0.032258065     0.009009009            5/5
+Simple fractions: 484 exact identities at rational arguments.
+Static weights. tau = t/h^3 = 1, cutoff = 1/2.
+  N     max grid phase error    upper bound
+  8               0.16197791     1.06066017
+ 32               0.09158393     0.53033009
+128               0.04961798     0.26516504
+512               0.02588538     0.13258252
+Initial correlations: 5 phase-difference contractions passed.
+All assertions passed.

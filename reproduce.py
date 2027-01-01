@@ -21,6 +21,11 @@ CHECKS = (
     ("multiscale/harmonic_return_checks.py", "multiscale/harmonic-return-results.txt"),
     ("multiscale/universality_checks.py", "multiscale/universality-results.txt"),
     ("multiscale/many_checks.py", "multiscale/many-results.txt"),
+    ("multiscale/typicality_checks.py", "multiscale/typicality-results.txt"),
+    ("multiscale/information_checks.py", "multiscale/information-results.txt"),
+    ("multiscale/universal_checks.py", "multiscale/universal-results.txt"),
+    ("multiscale/kepler_checks.py", "multiscale/kepler-results.txt"),
+    ("multiscale/obstruction_checks.py", "multiscale/obstruction-results.txt"),
 )
 NUMBER = re.compile(r"(?<!\w)[+-]?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?")
 
@@ -63,6 +68,12 @@ def compare(actual, reference, script=""):
                     tol = 1e-10  # leakage, independently bounded by the diagnostic
                 elif script.endswith("universality_checks.py") and "e-" in y and float(y) < 1e-10:
                     tol = 1e-9  # direct and symplectic errors
+                # Dividing by u^3 amplifies BLAS roundoff for small u.
+                # Only the midpoint error/u^3 and Gram s2/u^3 columns vary.
+                if re.match(r"^\d+\.\d{2} -?\d+\.\d{2} 0\.\d{7} ", ref):
+                    if (script.endswith("harmonic_midpoint_checks.py") and column == 4 or
+                            script.endswith("harmonic_gram_checks.py") and column == 5):
+                        tol = 1.1e-7
                 matches = isclose(float(x), float(y), rel_tol=1e-7, abs_tol=tol)
             if not matches:
                 raise ValueError(f"expected {y}, observed {x}\n  {row}")
@@ -80,7 +91,7 @@ def main():
     for script, reference in CHECKS:
         print(f"\n--- {script} ---", flush=True)
         output = StringIO()
-        # Match direct script execution for imports shared by the Part IV checks.
+        # Match direct script execution for imports shared by the checks.
         sys.path.insert(0, str((ROOT / script).parent))
         try:
             with redirect_stdout(output):

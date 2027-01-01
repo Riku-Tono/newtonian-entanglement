@@ -1,0 +1,12 @@
+{
+  "title": "Logarithmic entanglement growth under Newtonian gravity",
+  "creators": [
+    {
+      "name": "Riku Tono"
+    }
+  ],
+  "version": "v1.3.0",
+  "description": "<p>Parts VII–XI examine rare phase fluctuations, position and momentum errors, and how much initial coherence is needed to predict entanglement. They include concentration at a collision and lower bounds on prediction error for specified classes of measurements.</p><p>第VII〜XI部では、位相の大偏差、位置・運動量の誤差、もつれの予測に必要な位相情報を調べます。衝突に集中する状態と、記録方法ごとの予測誤差の下限も扱います。</p><p>Research drafts awaiting expert review. The checks cover finite models and classical calculations. 付属コードは連続極限を検証するものではありません。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.3.0/README.md\">English guide</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.3.0/README_ja.md\">日本語版</a></p>",
+  "upload_type": "software",
+  "license": "cc-by-4.0"
+}

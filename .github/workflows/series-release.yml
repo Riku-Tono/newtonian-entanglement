@@ -1,0 +1,36 @@
+name: Publish research releases
+on:
+  push:
+    tags: [v1.3.0, v1.4.0, v1.5.0]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'Riku-Tono/newtonian-entanglement' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify both archives and publish the tagged study
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          case "$tag" in
+            v1.3.0) title="Typical phases and limits of prediction" ;;
+            v1.4.0) title="Three-body entanglement with a vanishing logarithmic coefficient" ;;
+            v1.5.0) title="Attainability, typicality and prediction" ;;
+            *) exit 1 ;;
+          esac
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          for file in "$tag.md" SHA256SUMS.txt entanglement-repro-{ja,en}.zip; do
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GH_REPO/contents/releases/$file?ref=$GITHUB_SHA" > "$file"
+          done
+          sha256sum entanglement-repro-{en,ja}.zip | diff - SHA256SUMS.txt
+          gh release create "$tag" --verify-tag --latest --title "$title ($tag)" \
+            --notes-file "$tag.md" SHA256SUMS.txt entanglement-repro-{en,ja}.zip
+

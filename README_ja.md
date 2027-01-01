@@ -1,10 +1,16 @@
 # ニュートン重力と量子もつれの対数発散
 
-**日本語** · [English](README.md) · [再現用ZIP](releases/entanglement-repro-ja.zip?raw=true) · [実行手順](#数値検算を再現する) · [SHA-256](releases/SHA256SUMS.txt) · [第I〜VI部の案内](ja/multiscale/README.md)
+**日本語** · [English](README.md) · [再現用ZIP](releases/entanglement-repro-ja.zip?raw=true) · [実行手順](#数値検算を再現する) · [SHA-256](releases/SHA256SUMS.txt) · [第I〜XI部の案内](ja/multiscale/README.md)
 
 初めにもつれていない二粒子が、ニュートン引力のもとでどれだけもつれるかを調べます。初期波束の位置、運動量、重みをそろえたまま、**位相だけで、もつれの増え方をどこまで変えられるでしょうか。**
 
 [第II部](ja/multiscale/phase.md)では、正の時刻を先に選ぶと、対数発散の係数として **0から1までのすべての値** を実現できる波束配置を構成します。どの位相でも初期状態の古典極限は同じ標準ガウス分布です。続く各部では、位相に誤差を加えたり、観測時刻、力の種類、粒子数を変えたりして、この結論がどこまで成り立つかを調べます。
+
+**v1.3.0 · 典型位相と予測の限界**　第VII〜XI部では、位相の大偏差、位置・運動量の誤差、もつれの予測に必要な位相情報を調べます。衝突に集中する状態と、記録方法ごとの予測誤差の下限も扱います。
+
+> 査読前の研究草稿です。検算は有限模型や古典軌道などを対象とします。連続極限の証明は原稿で扱い、専門家による独立の査読・形式検証は未実施です。
+
+## 問いから選ぶ
 
 | 問い | 研究稿 | PDF |
 |---|---|---|
@@ -14,14 +20,35 @@
 | 一度準備した状態で、どの時刻でも係数を0に保てるか | [第IV部　調和二体](ja/multiscale/harmonic.md) · [補遺4](ja/multiscale/harmonic-return.md) | [本文](ja/output/pdf/harmonic.pdf) · [最新の下界](ja/output/pdf/harmonic-return.pdf) |
 | 力の種類や向きが変わると、係数の上限はどう変わるか | [第V部　古典流のランク](ja/multiscale/universality.md) | [改訂稿](ja/output/pdf/universality.pdf) |
 | 三粒子のうち一つだけ係数を0にできるか | [第VI部　多粒子の分割](ja/multiscale/many.md) · [補遺](ja/multiscale/many-symmetric.md) | [本文・補遺](ja/output/pdf/many.pdf) |
+| 無作為な位相で係数が1から下がる確率はどれくらいか | [第VII部　典型位相と大偏差](ja/multiscale/typicality.md) · [中心誤差の補遺](ja/multiscale/typicality-centers.md) | [本文](ja/output/pdf/typicality.pdf) · [補遺](ja/output/pdf/typicality-centers.pdf) |
+| どの波束どうしの位相差を残せば予測できるか | [第VIII部　係数の予測に必要な位相情報](ja/multiscale/information.md) | [本文](ja/output/pdf/information.pdf) |
+| 波束配置を指定せずに、どんな情報があれば予測できるか | [第IX部　一般の初期純粋状態と予測の必要十分条件](ja/multiscale/universal.md) | [本文](ja/output/pdf/universal.pdf) |
+| 衝突に集中するとき、古典流からどこまで読めるか | [第X部　衝突に集中する状態の予測と古典流の限界](ja/multiscale/kepler.md) | [本文](ja/output/pdf/kepler.pdf) |
+| 有限個の尺度別統計だけで全ての純粋状態を予測できるか | [第XI部　有限個の初期統計で予測できるか](ja/multiscale/obstruction.md) | [本文](ja/output/pdf/obstruction.pdf) |
 
-> 2027年1月1日付の研究稿です。専門家による査読、形式検証、先取性の確認は未実施です。付属コードは有限模型や古典軌道を検算します。連続系の極限は原稿で解析的に扱います。
+<details>
+<summary>研究の出発点を描いたピクニックマップ</summary>
 
-**[v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1)** は第I〜VI部を収録しています。[第V部の改訂稿](ja/multiscale/universality.md)では、交差ブロックのランクだけで計算すると、もつれの対数発散係数の上端を過大評価する例を等質量の二粒子で示します（§15・命題3）。日英の配布用ZIPには反射と一軸ばねの検算も収録しています。
+![研究の出発点を描いたピクニックマップ](ja/picnic-map.png)
 
-改訂した第V部を引用する際は、v1.2.1 の版別DOI [10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580) をお使いください。
+緑の道が第VII部、赤い道が第VIII〜XI部です。図の番号は研究を始めた頃のものです。
 
-[![DOI 10.5281/zenodo.25864580](https://zenodo.org/badge/DOI/10.5281/zenodo.25864580.svg)](https://doi.org/10.5281/zenodo.25864580) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0（第V部改訂前）](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0（第I〜III部）](https://doi.org/10.5281/zenodo.25858813)
+</details>
+
+## 公開版と引用
+
+- [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) 典型位相と予測の限界
+- [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) 第I〜VI部・第V部改訂 · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
+
+[全版共通 DOI](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)
+
+## 第VII〜XI部　位相を選ぶ、抽選する、記録する
+
+第II部で係数を0から1まで動かせる配置を考えます。[第VII部](ja/multiscale/typicality.md)では独立一様な位相で係数が1に集中し、そこから外れる確率がどれほど小さくなるかを調べます。位置・運動量のずれは[補遺](ja/multiscale/typicality-centers.md)で扱います。
+
+[第VIII部](ja/multiscale/information.md)では、各粒子で位相の自己相関が全てのずれで一致しても、係数は0から1まで変わり得ます。[第IX部](ja/multiscale/universal.md)は配置を指定せず、正則な古典極限で予測に必要な二点間のコヒーレンスを調べます。
+
+[第X部](ja/multiscale/kepler.md)の衝突例では同じ古典極限でも係数0から1/2までを実現します。この区間が最大かは未確定です。[第XI部](ja/multiscale/obstruction.md)では記録方法ごとに予測誤差の下限を求めます。一時刻専用の任意の非線形共同統計は §8 で区別します。
 
 ## 第II部で何を固定し、何を変えたか
 
@@ -94,10 +121,17 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-最後に `PASS  11/11` と表示されれば、11本の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
+最後に `PASS  16/16` と表示されれば、16件の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
+
+第IV部の二つの列では、微小な量で割る際の丸め誤差を考慮します。
 
 | 検算コード | 確認する例 | 参照出力 |
 |---|---|---|
+| [VII](multiscale/typicality_checks.py) | 位相の大偏差と有限Weyl模型 | [全出力](multiscale/typicality-results.txt) |
+| [VIII](multiscale/information_checks.py) | 相対位相と自己相関 | [全出力](multiscale/information-results.txt) |
+| [IX](multiscale/universal_checks.py) | 局所復元と予測の幅 | [全出力](multiscale/universal-results.txt) |
+| [X](multiscale/kepler_checks.py) | ケプラー軌道と回転積分 | [全出力](multiscale/kepler-results.txt) |
+| [XI](multiscale/obstruction_checks.py) | 縮約状態と統計の限界 | [全出力](multiscale/obstruction-results.txt) |
 | [第IV部](multiscale/harmonic_checks.py) | ガウス状態の純度を2通りで計算し、有限模型で位相を全探索 | [全出力](multiscale/harmonic-results.txt) |
 | [補遺1](multiscale/harmonic_midpoint_checks.py) | 二時刻の変位と差分の誤差 | [全出力](multiscale/harmonic-midpoint-results.txt) |
 | [補遺2](multiscale/harmonic_gram_checks.py) | 有限Weyl模型、三時刻の相関と特異値 | [全出力](multiscale/harmonic-gram-results.txt) |
@@ -114,13 +148,13 @@ python3.14 -m venv .venv
 
 ### 第IV部 補遺4の独立検算
 
-標準11件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
+標準16件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
 
 ガウス状態5例、法13の有限Weyl模型8状態、短時間の幾何7条件（各200標本）などを調べます。式 (13) の連続系での一様上界と、ほぼ全時刻での下界は解析的な証明に依存します。
 
 ### 第III部の補足検算
 
-以下の3本は標準の11件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
+以下の3本は標準の16件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
 
 | 引数 | 内容 |
 |---|---|

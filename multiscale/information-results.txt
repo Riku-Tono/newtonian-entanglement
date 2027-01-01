@@ -1,0 +1,32 @@
+Seed 20270101. Finite linear maps only. No Newtonian propagation or limit tests.
+
+Quadratic phases over F_3. Counts by S/log2(p), checked by full spectrum.
+map          r    S=0    S=1    S=2    S=3
+sumdiff      0     27    216    486      0
+one-extra    1      0     81    648      0
+two-extra    2      0      0    243    486
+
+Class phases. Coords are one-based. S in units of log2(p), constant base.
+F_3 rows exhaust 3^6 choices. F_5 row samples 8. E[purity] counts Haar rectangles.
+map          p   ij   r  ranks     mu   runs   min S   max S   E[purity]  bound
+sumdiff      3  1,1   0  1,1,2,2   1    729   0.000   1.000   0.555556   1.333333
+sumdiff      3  1,2   0  2,2,2,2   2    729   0.000   2.000   0.308642   0.444444
+one-extra    3  1,1   1  1,0,1,1   0    729   1.000   1.000   0.333333   1.333333
+one-extra    3  1,2   1  2,1,2,1   1    729   1.000   2.000   0.185185   0.444444
+two-extra    3  1,1   2  1,0,1,1   0    729   2.000   2.000   0.111111   0.444444
+two-extra    3  1,2   2  1,1,2,0   0    729   2.000   2.000   0.111111   0.444444
+two-extra    5  2,1   2  1,1,0,2   0      8   2.000   2.000   0.040000   0.160000
+
+Centered chirps exp(+/- 2 pi i x^2/p). Both autocorrelations checked at every lag.
+Entropies in bits. Integer images retain carries. Modular images discard them.
+   p   modular ++   modular +-   integer ++   integer +-
+   3     0.000000     1.584963     1.392147     1.752715
+   5     0.000000     2.321928     1.730338     2.507514
+   7     0.000000     2.807355     1.882257     3.033405
+  11     0.000000     3.459432     2.024081     3.691472
+  31     0.000000     4.954196     2.188502     5.181654
+ 101     0.000000     6.658211     2.252383     6.878041
+Alternating form (17), two copies over F_3: 9 pairs, S/log2(p) = 0 or 4.
+
+Unnormalised rectangle identity and (24): 192 comparisons passed.
+All assertions passed.

@@ -1,0 +1,51 @@
+Seed 20270101. Finite checks only. No rare-event probabilities estimated.
+Equal counts, speed N1+N2. Natural logarithms. I(1-eps) = J(eps^0.25).
+  eps      mean a     tilt s            J(a)      min x      min y    min(Jx+Jy)/2
+ 0.01   0.3162278   0.666992  0.102649654151  0.3162278  0.3162278  0.102649654151
+ 0.10   0.5623413   1.370096  0.346956226586  0.5623413  0.5623413  0.346956226586
+ 0.25   0.7071068   2.058215  0.590489461312  0.7071068  0.7071068  0.590489461312
+ 0.50   0.8408964   3.496035  0.944607693141  0.8408964  0.8408964  0.944607693141
+ 0.75   0.9306049   7.487606  1.387948478516  0.9306049  0.9306049  1.387948478516
+ 0.90   0.9740037  19.493993  1.890634655122  0.9740037  0.9740037  1.890634655122
+
+Odd moduli. 12 complex input pairs per size, including unequal amplitudes.
+   n   max |chi_out - chi_u(q/2,p) chi_v(q/2,p)|   max |purity error|
+   5                              4.447e-16                2.776e-16
+   9                              3.331e-16                1.388e-16
+  25                              2.221e-16                4.163e-17
+  81                              2.221e-16                1.735e-17
+Complex Gaussian E|g*Hg-Tr H|^2 = ||H||_HS^2 verified by 5^5 quadrature nodes.
+
+Haar conditioning on binned ratio <= 0.60. n=3, 5 bins, 3925/15625 cells.
+-ln P=1.38150584, chain=1.38150584, sum E[J]=1.00936388, particle RMS bound=0.72651651
+
+Uniform phase moments. Leading pairings by vertex classes and linear forms.
+k=1   leading=  1   Catalan=  1
+k=2   leading=  2   Catalan=  2
+k=3   leading=  5   Catalan=  5
+k=4   leading= 14   Catalan= 14
+k=5   leading= 42   Catalan= 42
+k=6   leading=132   Catalan=132
+k=7   leading=429   Catalan=429
+Exact counts over all n^(2k) row and column assignments, m_k(n) = tr((n ZZ*)^k)/n.
+n=3   k=2   balanced=   45   E[m_k(n)]=1.666666667
+n=3   k=3   balanced=  261   E[m_k(n)]=3.222222222
+n=5   k=2   balanced=  225   E[m_k(n)]=1.800000000
+n=5   k=3   balanced= 2425   E[m_k(n)]=3.880000000
+n=9   k=2   balanced= 1377   E[m_k(n)]=1.888888889
+n=9   k=3   balanced=28593   E[m_k(n)]=4.358024691
+Limiting density integral = 0.500000000000 nats = 0.721347520444 bits.
+
+Independent von Mises phases, 48 draws per row. P = constant phases.
+Ratio = S/log2(n) per pure state. SD is sample SD. LR = d(tilt)/d(Haar).
+   n    eps   ratio_mean   ratio_SD  1-eps  mean ln(LR)/(2n)      J(a)
+  25   0.00     0.849252   0.008206   1.00          0.000000   0.000000
+  25   0.25     0.777636   0.054984   0.75          0.581486   0.590489
+  25   0.50     0.618302   0.066188   0.50          0.924894   0.944608
+  81   0.00     0.887372   0.001971   1.00          0.000000   0.000000
+  81   0.25     0.784588   0.031947   0.75          0.583890   0.590489
+  81   0.50     0.580672   0.041390   0.50          0.955277   0.944608
+ 225   0.00     0.908000   0.000557   1.00          0.000000   0.000000
+ 225   0.25     0.782909   0.022076   0.75          0.583321   0.590489
+ 225   0.50     0.569652   0.019567   0.50          0.955366   0.944608
+All assertions passed.

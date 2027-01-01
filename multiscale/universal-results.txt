@@ -1,0 +1,35 @@
+Seed 20270101. Finite models only. No Newtonian evolution or limit tests.
+
+Centered contractions. Axis order of U is (a,b,i,y).
+Gaussian centered channel: 64 cubature nodes, E[HS^2] = sum_ij HS(R_ij)^2 = 1473.303558
+R flattening norms: rows (i,a,a'), (j,a,a'), (a,a'), (i,j,a,a').
+model          block 1    block 2       wide       tall
+dense        20.520794  20.520794  21.817639  24.314988
+mod 3         1.000000   1.000000   1.732051   1.732051
+mod 5         1.000000   1.000000   2.236068   2.236068
+mod 7         1.000000   1.000000   2.645751   2.645751
+smooth 4      2.501094   2.501094   2.724798   3.034067
+smooth 6      3.291578   3.291578   3.786642   4.622255
+
+Exterior of the selected closed 2r-balls.
+Ratio = min_phase ||f-phase*g||^2 on exterior / (2 sqrt(2) eta).
+model          cases    0 balls    1 ball   2 balls   max ratio
+exhaustive     19683      8111     11452       120    0.707107
+random 3D        600       240       240       120    0.511039
+
+Rank-r perturbations plus an optional small residual.
+rank    pairs     max residual   max absolute change in tail^2
+   1       32         0.005000                        0.015649
+   3       32         0.005000                        0.015949
+   7       32         0.005000                        0.024013
+
+Normalized entropy on the 9 by 9 chirp table.
+Block diameters for retained coordinates: none, first, second, both.
+   1.000   1.000   1.000   1.000
+   1.000   0.500   1.000   0.500
+   1.000   1.000   0.500   0.500
+   1.000   0.500   0.500   0.000
+
+Joint pure states. Error / bound for the two ranges of (34).
+48 overlapping pairs: low 0.055246, high 0.137415
+All assertions passed.

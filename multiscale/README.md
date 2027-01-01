@@ -1,6 +1,6 @@
 # How much can initial information tell us about entanglement divergence?
 
-1 January 2027. This draft follows the [earlier research note](../log/verification/entropy-audit.md) and [independent checks](../review/audit-review.md). Part II was revised in response to Claude's comments on the first draft. Expert peer review of the revision, formal verification, and an assessment of priority are pending.
+Updated 2 January 2027. This draft follows the [earlier research note](../log/verification/entropy-audit.md) and [independent checks](../review/audit-review.md). Part II was revised in response to Claude's comments on the first draft. Expert peer review of the revision, formal verification, and an assessment of priority are pending.
 
 **For one arrangement of wave packets in the three-dimensional Newtonian two-body problem, varying only the phases while keeping the centers and weights fixed realizes every logarithmic divergence coefficient in $[0,1]$.** Consequently, no universal equality based solely on information quantities that omit phase can hold, however finely the scales are resolved. There are formulas for the maximum attainable value and for the behavior of typical phases.
 
@@ -8,6 +8,14 @@
 - [Part II. Varying the Newtonian two-body divergence coefficient through phase alone](phase.md) ([PDF](../output/pdf/phase.pdf)) gives a self-contained presentation of the theorems and proofs. Section 1 states both theorems, §§2–7 develop the common lemmas, §8 proves the main theorem (11) on a single lattice, and §9 proves the comparison theorem for a different curve (8).
 - [Part III. Initial phase errors in the Newtonian two-body problem](noise.md) ([PDF](../output/pdf/noise.pdf)) studies independent Gaussian phase errors on the common lattice. Section 7 explains the [finite-model checks](noise_checks.py) and [results](noise-results.txt).
 - [Finite-model checks](finite_checks.py) and [output](finite-results.txt) independently illustrate how phases change the outcome and why minimization and averaging need not commute.
+
+## Parts VII–XI · Choosing, sampling and recording phases
+
+On the common grid of Part II, independent uniform phases concentrate the coefficient at 1. [Part VII](../ja/multiscale/typicality.md) studies the probability of rare departures. Its [addendum](../ja/multiscale/typicality-centers.md) treats errors in positions and momenta.
+
+In [Part VIII](../ja/multiscale/information.md), identical phase autocorrelations for every lag of each particle can still yield the whole interval from 0 to 1. [Part IX](../ja/multiscale/universal.md) asks which two-point coherences suffice at regular classical limits without prescribing a packet layout.
+
+At collision, [Part X](../ja/multiscale/kepler.md) constructs coefficients from 0 to 1/2 with the same classical limit. Maximality is open. [Part XI](../ja/multiscale/obstruction.md) bounds prediction error for specified measurement classes. Section 8 distinguishes arbitrary nonlinear joint records designed for one time.
 
 ## Observation time, interaction and particle count
 
