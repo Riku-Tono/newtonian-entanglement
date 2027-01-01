@@ -6,7 +6,7 @@
 
 [第II部](ja/multiscale/phase.md)では、正の時刻を先に選ぶと、対数発散の係数として **0から1までのすべての値** を実現できる波束配置を構成します。どの位相でも初期状態の古典極限は同じ標準ガウス分布です。続く各部では、位相に誤差を加えたり、観測時刻、力の種類、粒子数を変えたりして、この結論がどこまで成り立つかを調べます。
 
-**v1.3.0 · 典型位相と予測の限界**　第VII〜XI部では、位相の大偏差、位置・運動量の誤差、もつれの予測に必要な位相情報を調べます。衝突に集中する状態と、記録方法ごとの予測誤差の下限も扱います。
+**v1.4.0 · 三体のもつれと発散速度**　第VI部補遺2〜5は等質量三体の標準ガウス極限を扱います。所定の初期条件では、第三粒子の係数をゼロにしてもエントロピーは発散します。特定の構成で速度を評価し、一般の場合に任意に遅い発散が可能かは未解決です。
 
 > 査読前の研究草稿です。検算は有限模型や古典軌道などを対象とします。連続極限の証明は原稿で扱い、専門家による独立の査読・形式検証は未実施です。
 
@@ -25,6 +25,7 @@
 | 波束配置を指定せずに、どんな情報があれば予測できるか | [第IX部　一般の初期純粋状態と予測の必要十分条件](ja/multiscale/universal.md) | [本文](ja/output/pdf/universal.pdf) |
 | 衝突に集中するとき、古典流からどこまで読めるか | [第X部　衝突に集中する状態の予測と古典流の限界](ja/multiscale/kepler.md) | [本文](ja/output/pdf/kepler.pdf) |
 | 有限個の尺度別統計だけで全ての純粋状態を予測できるか | [第XI部　有限個の初期統計で予測できるか](ja/multiscale/obstruction.md) | [本文](ja/output/pdf/obstruction.pdf) |
+| 係数ゼロでも発散は避けられないか | [第VI部補遺2〜5](ja/multiscale/gaussian-swap.md) · [発散速度](ja/multiscale/gaussian-slow.md) | [構成](ja/output/pdf/gaussian-swap.pdf) · [発散](ja/output/pdf/gaussian-divergence.pdf) |
 
 <details>
 <summary>研究の出発点を描いたピクニックマップ</summary>
@@ -37,10 +38,30 @@
 
 ## 公開版と引用
 
+- [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) 三体のもつれと発散速度
 - [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) 典型位相と予測の限界
 - [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) 第I〜VI部・第V部改訂 · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
 
 [全版共通 DOI](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)
+
+## 第VI部補遺2〜5　係数がゼロでも、もつれは発散するのか
+
+等質量の三粒子を純粋な積状態からニュートン重力で発展させ、先に選んだ正の時刻に観測します。各粒子の初期分布は標準ガウスに収束し、尺度別の情報量曲線は第II部と同じです。粒子 $i$ と残り二粒子のもつれを $S_i$ ビット、$L=\log_2(1/h)$ とすると、補遺2と3の証明案を合わせて次が得られます。
+
+$$
+\frac{(S_1,S_2,S_3)}{L}\longrightarrow(1,1,0),\qquad S_3\longrightarrow\infty.
+$$
+
+| 問い | 原稿と結論 |
+|---|---|
+| 第三粒子だけ係数をゼロにできるか | [補遺2](ja/multiscale/gaussian-swap.md)（[PDF](ja/output/pdf/gaussian-swap.pdf)）では、中心と重みをそろえた一つの配置で、位相だけを変えて実現します。 |
+| 第三粒子のもつれを有界にできるか | [補遺3](ja/multiscale/gaussian-divergence.md)（[PDF](ja/output/pdf/gaussian-divergence.pdf)）は、上の初期条件なら補遺2の構成を使わなくても発散することを示します。 |
+| どこまで遅く発散させられるか | [補遺4](ja/multiscale/gaussian-slow.md)（[付録付きPDF](ja/output/pdf/gaussian-slow.pdf)）の定理Aが扱う整数箱構成では、$S_3\le L/(\log_2 L)^{100}$ は実現できても、$S_3\le\sqrt L$ は実現できません。 |
+| 第三粒子の発散速度だけを指定するとどうなるか | [補遺5](ja/multiscale/gaussian-arith.md)（[付録付きPDF](ja/output/pdf/gaussian-arith.pdf)）は、[補遺4の付録D §6](ja/multiscale/gaussian-slow-common.md) と合わせて、任意に遅い発散の可否を、初期点・終点・古典流の微分に代数的条件を課した配列の稠密性に帰着します。 |
+
+補遺2の検証ノートは[全組に共通の交換補題](ja/review/gaussian-swap-audit.md)（[PDF](ja/output/pdf/gaussian-swap-audit.pdf)）と[有限桁から三体発展への移行](ja/review/gaussian-tail-audit.md)（[PDF](ja/output/pdf/gaussian-tail-audit.pdf)）を扱います。
+
+**未解決の点**　[近似に必要な次数と高さ](ja/multiscale/gaussian-box-quant.md)と[散乱軌道上の位置成分の代数的独立性](ja/multiscale/gaussian-box-scattering.md)を調べても、固定時刻で次数・高さを制限しない稠密性は未決定です。一般の積入力で $(1,1,0)$ と任意に遅い発散を両立できるかも未解決です。
 
 ## 第VII〜XI部　位相を選ぶ、抽選する、記録する
 
@@ -97,11 +118,11 @@ $$
 
 **相手の情報がすべて伝われば、もつれは増えるか。** [第V部の改訂稿](ja/multiscale/universality.md)の §15 では、等質量の二粒子が、位置の一定のずれを除いて自由運動後の位置・運動量を交換する例を示します。正のガウス測度をもつ領域で交差ブロックは可逆でも、自己ブロックがゼロなので、その領域の上端への寄与はゼロです。異質量なら §13 の通り、交差ブロックのランクだけで上端を求められます。
 
-**三粒子で $(1,1,0)$ を作れるか。** [第VI部](ja/multiscale/many.md)では、各粒子と残り二粒子の間の係数を並べます。正の時刻を先に選び、十分に離れた三粒子が一直線上で静止するある古典初期点に集中させます。粗い尺度の条件 $(H_s)$、$0<s\le1$ の下で、同じ配置から位相だけで $[0,s]^3$ 内の三角不等式を満たすすべての点を実現します。$s=1$ なら $(1,1,0)$ もその一つです。標準ガウスの古典極限で同じ全域が得られるかは未解決です。[一般の粒子数の補遺](ja/multiscale/many-symmetric.md)は正則性と微分条件の下で、全分割の上限の同時達成と、置換対称な係数の範囲を扱います。
+**三粒子で $(1,1,0)$ を作れるか。** [第VI部](ja/multiscale/many.md)では、各粒子と残り二粒子の間の係数を並べます。正の時刻を先に選び、十分に離れた三粒子が一直線上で静止するある古典初期点に集中させます。粗い尺度の条件 $(H_s)$、$0<s\le1$ の下で、同じ配置から位相だけで $[0,s]^3$ 内の三角不等式を満たすすべての点を実現します。$s=1$ なら $(1,1,0)$ もその一つです。標準ガウスの古典極限での構成は補遺2で扱います。[一般の粒子数の補遺](ja/multiscale/many-symmetric.md)は正則性と微分条件の下で、全分割の上限の同時達成と、置換対称な係数の範囲を扱います。
 
 ## 数値検算を再現する
 
-ソース一式または展開した ZIP 内で、[reproduce.py](reproduce.py) のあるディレクトリから実行します。確認環境は **Python 3.14.11、NumPy 2.5.5、SciPy 1.18.1** です。依存パッケージは [requirements.txt](requirements.txt) で固定しています。インストール後の計算に外部データや通信は不要です。
+ソース一式または展開した ZIP 内で、[reproduce.py](reproduce.py) のあるディレクトリから実行します。確認環境は **Python 3.14.11、NumPy 2.5.5、SciPy 1.18.1、SymPy 1.14.0、mpmath 1.3.0** です。依存パッケージは [requirements.txt](requirements.txt) で固定しています。インストール後の計算に外部データや通信は不要です。
 
 **Windows · PowerShell**
 
@@ -121,9 +142,9 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-最後に `PASS  16/16` と表示されれば、16件の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
+最後に `PASS  24/24` と表示されれば、24件の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
 
-第IV部の二つの列では、微小な量で割る際の丸め誤差を考慮します。
+第IV部の二つの列では、微小な量で割る際の丸め誤差を考慮します。 階数の検算では、線形代数ライブラリにより候補の整数行列が異なり得るため、各証明書の残差の上界が1未満になることを照合します。
 
 | 検算コード | 確認する例 | 参照出力 |
 |---|---|---|
@@ -132,6 +153,14 @@ python3.14 -m venv .venv
 | [IX](multiscale/universal_checks.py) | 局所復元と予測の幅 | [全出力](multiscale/universal-results.txt) |
 | [X](multiscale/kepler_checks.py) | ケプラー軌道と回転積分 | [全出力](multiscale/kepler-results.txt) |
 | [XI](multiscale/obstruction_checks.py) | 縮約状態と統計の限界 | [全出力](multiscale/obstruction-results.txt) |
+| [VI.2](multiscale/gaussian_swap_checks.py) | 三体の位相構成 | [全出力](multiscale/gaussian-swap-results.txt) |
+| [VI.2a](review/gaussian_swap_audit.py) | 同時交換と微分 | [全出力](review/gaussian-swap-audit-results.txt) |
+| [VI.2b](review/gaussian_tail_audit.py) | 有限桁とエントロピーの評価 | [全出力](review/gaussian-tail-audit-results.txt) |
+| [VI.3](multiscale/gaussian_divergence_checks.py) | 第三粒子のエントロピーの発散 | [全出力](multiscale/gaussian-divergence-results.txt) |
+| [VI.4](multiscale/gaussian_slow_checks.py) | 整数箱での遅い発散 | [全出力](multiscale/gaussian-slow-results.txt) |
+| [VI.4D](multiscale/gaussian_slow_rigidity.py) | 共通基底の階数証明 | [全出力](multiscale/gaussian-slow-rigidity-results.txt) |
+| [VI.5](multiscale/gaussian_arith_rank.py) | 代数的な両端点の階数証明 | [全出力](multiscale/gaussian-arith-rank-results.txt) |
+| [VI.5a](multiscale/gaussian_arith_checks.py) | 消去式の恒等式 | [全出力](multiscale/gaussian-arith-check-results.txt) |
 | [第IV部](multiscale/harmonic_checks.py) | ガウス状態の純度を2通りで計算し、有限模型で位相を全探索 | [全出力](multiscale/harmonic-results.txt) |
 | [補遺1](multiscale/harmonic_midpoint_checks.py) | 二時刻の変位と差分の誤差 | [全出力](multiscale/harmonic-midpoint-results.txt) |
 | [補遺2](multiscale/harmonic_gram_checks.py) | 有限Weyl模型、三時刻の相関と特異値 | [全出力](multiscale/harmonic-gram-results.txt) |
@@ -148,13 +177,13 @@ python3.14 -m venv .venv
 
 ### 第IV部 補遺4の独立検算
 
-標準16件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
+標準24件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
 
 ガウス状態5例、法13の有限Weyl模型8状態、短時間の幾何7条件（各200標本）などを調べます。式 (13) の連続系での一様上界と、ほぼ全時刻での下界は解析的な証明に依存します。
 
 ### 第III部の補足検算
 
-以下の3本は標準の16件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
+以下の3本は標準の24件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
 
 | 引数 | 内容 |
 |---|---|

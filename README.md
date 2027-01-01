@@ -6,7 +6,7 @@ Two initially unentangled particles evolve under Newtonian attraction. Keep the 
 
 For any one positive time chosen in advance, [Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. The subsequent papers ask how the answer changes with phase noise, observation time, the interaction and the number of particles.
 
-**v1.3.0 · Typical phases and limits of prediction**　Parts VII–XI examine rare phase fluctuations, position and momentum errors, and how much initial coherence is needed to predict entanglement. They include concentration at a collision and lower bounds on prediction error for specified classes of measurements.
+**v1.4.0 · Three-body entanglement with a vanishing logarithmic coefficient**　Part VI, Addenda 2–5 examine three equal masses in the standard Gaussian classical limit. Under the stated initial conditions the third entropy can diverge even when its logarithmic coefficient is zero. The rate bound concerns a specific construction. The general question of arbitrarily slow divergence remains open.
 
 > Research drafts awaiting expert review and formal verification. The checks cover finite models and classical calculations. The continuum arguments are in the manuscripts. Parts I–III are bilingual. Later manuscripts are in Japanese with English guides.
 
@@ -25,6 +25,7 @@ For any one positive time chosen in advance, [Part II](multiscale/phase.md) cons
 | What information suffices without a prescribed packet layout? | [IX. Prediction for general pure states](ja/multiscale/universal.md) | [Paper](ja/output/pdf/universal.pdf) |
 | Can the classical flow predict entanglement near collisions? | [X. Predictions for states concentrating at collision](ja/multiscale/kepler.md) | [Paper](ja/output/pdf/kepler.pdf) |
 | Do finitely many initial statistics suffice? | [XI. Limits of prediction from initial statistics](ja/multiscale/obstruction.md) | [Paper](ja/output/pdf/obstruction.pdf) |
+| Can entropy diverge when the coefficient vanishes? | [VI, Addenda 2–5](ja/multiscale/gaussian-swap.md) · [Growth rates](ja/multiscale/gaussian-slow.md) | [Construction](ja/output/pdf/gaussian-swap.pdf) · [Divergence](ja/output/pdf/gaussian-divergence.pdf) |
 
 <details>
 <summary>Illustrated map of the original questions (Japanese)</summary>
@@ -37,10 +38,30 @@ The green path became Part VII and the red path became Parts VIII–XI. The labe
 
 ## Releases and citation
 
+- [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) Three-body entanglement with a vanishing logarithmic coefficient
 - [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) Typical phases and limits of prediction
 - [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) Parts I–VI, revised Part V · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
 
 [DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)
+
+## Part VI, Addenda 2–5 · Can entropy diverge with a zero logarithmic coefficient?
+
+Three distinguishable particles of equal mass start in a pure product state and evolve under Newtonian gravity. Fix a positive observation time in advance. Each initial distribution has a standard Gaussian classical limit and the information curve of Part II. Write $S_i$ for the entropy in bits of particle $i$ against the other two and $L=\log_2(1/h)$. Together, the draft arguments in Addenda 2 and 3 give a family with
+
+$$
+\frac{(S_1,S_2,S_3)}{L}\longrightarrow(1,1,0),\qquad S_3\longrightarrow\infty.
+$$
+
+| Question | Manuscript and result |
+|---|---|
+| Can only the third coefficient vanish? | [Addendum 2](ja/multiscale/gaussian-swap.md) ([PDF](ja/output/pdf/gaussian-swap.pdf)) constructs one arrangement of centers and weights for which varying only the phases achieves this. |
+| Can the third entropy stay bounded? | [Addendum 3](ja/multiscale/gaussian-divergence.md) ([PDF](ja/output/pdf/gaussian-divergence.pdf)) derives divergence under the initial conditions above, independently of the construction in Addendum 2. |
+| How slowly can it diverge? | In the integer-box construction covered by Theorem A of [Addendum 4](ja/multiscale/gaussian-slow.md) ([PDF with appendices](ja/output/pdf/gaussian-slow.pdf)), $S_3\le L/(\log_2 L)^{100}$ is attainable. The stronger bound $S_3\le\sqrt L$ is impossible in that class. |
+| What if we prescribe only the growth of the third entropy? | [Addendum 5](ja/multiscale/gaussian-arith.md) ([PDF with appendices](ja/output/pdf/gaussian-arith.pdf)) and [Appendix D, §6 of Addendum 4](ja/multiscale/gaussian-slow-common.md) reduce arbitrarily slow divergence to the density of arrays satisfying algebraic conditions on initial points, endpoints and derivatives of the classical flow. |
+
+Two notes examine [simultaneous exchange across all triples](ja/review/gaussian-swap-audit.md) ([PDF](ja/output/pdf/gaussian-swap-audit.pdf)) and [the passage from finite digits to three-body evolution](ja/review/gaussian-tail-audit.md) ([PDF](ja/output/pdf/gaussian-tail-audit.pdf)) in Addendum 2.
+
+**Open questions.** The notes on [degree and height in approximation](ja/multiscale/gaussian-box-quant.md) and [algebraic independence along scattering trajectories](ja/multiscale/gaussian-box-scattering.md) leave density at a fixed time with unrestricted degree and height open. Whether general product inputs can combine $(1,1,0)$ with arbitrarily slow divergence also remains open.
 
 ## Parts VII–XI · Choosing, sampling and recording phases
 
@@ -97,11 +118,11 @@ The main Part IV PDF predates the addenda. Follow the improvements in order from
 
 **What if the particles simply exchange their data?** Section 15 of the [revised Part V](ja/multiscale/universality.md) constructs an equal-mass example in which the particles exchange their free-flight data up to constant position shifts. On a set of positive Gaussian measure, the cross block is invertible but the self block vanishes, so this set contributes zero to the upper endpoint. For unequal masses, §13 shows that the rank of the cross block suffices.
 
-**Can three particles realize $(1,1,0)$?** [Part VI](ja/multiscale/many.md) records the coefficient for each particle against the other two. Fix a positive time and concentrate the initial data at a suitable classical configuration of three well-separated particles at rest on a line. Under the coarse-scale condition $(H_s)$ with $0<s\le1$, varying phases on one configuration realizes exactly the triples in $[0,s]^3$ satisfying the triangle inequalities. These include $(1,1,0)$ when $s=1$. The full region for a standard Gaussian classical limit remains open. For general particle counts the [addendum](ja/multiscale/many-symmetric.md) studies simultaneous upper endpoints and permutation-symmetric coefficients under regularity and derivative assumptions.
+**Can three particles realize $(1,1,0)$?** [Part VI](ja/multiscale/many.md) records the coefficient for each particle against the other two. Fix a positive time and concentrate the initial data at a suitable classical configuration of three well-separated particles at rest on a line. Under the coarse-scale condition $(H_s)$ with $0<s\le1$, varying phases on one configuration realizes exactly the triples in $[0,s]^3$ satisfying the triangle inequalities. These include $(1,1,0)$ when $s=1$. Addendum 2 treats the standard Gaussian classical limit. For general particle counts the [addendum](ja/multiscale/many-symmetric.md) studies simultaneous upper endpoints and permutation-symmetric coefficients under regularity and derivative assumptions.
 
 ## Reproduce the numerical checks
 
-In the working tree or the extracted ZIP, run the commands from the directory containing [reproduce.py](reproduce.py). The tested environment uses **Python 3.14.11, NumPy 2.5.5 and SciPy 1.18.1**. [requirements.txt](requirements.txt) pins the dependencies. After installation, all checks run offline without external data.
+In the working tree or the extracted ZIP, run the commands from the directory containing [reproduce.py](reproduce.py). The tested environment uses **Python 3.14.11, NumPy 2.5.5, SciPy 1.18.1, SymPy 1.14.0 and mpmath 1.3.0**. [requirements.txt](requirements.txt) pins the dependencies. After installation, all checks run offline without external data.
 
 **Windows · PowerShell**
 
@@ -121,9 +142,9 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The final line `PASS  16/16` means that all 16 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
+The final line `PASS  24/24` means that all 24 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
 
-Two columns in Part IV allow for roundoff amplified by division by small quantities.
+Two columns in Part IV allow for roundoff amplified by division by small quantities. Different linear algebra libraries can produce different integer witnesses for the rank tests. Each certificate must give a residual bound below 1.
 
 | Code | What to look for | Reference |
 |---|---|---|
@@ -132,6 +153,14 @@ Two columns in Part IV allow for roundoff amplified by division by small quantit
 | [IX](multiscale/universal_checks.py) | Reconstruction and predictive width | [Report](multiscale/universal-results.txt) |
 | [X](multiscale/kepler_checks.py) | Kepler orbits and rotation integrals | [Report](multiscale/kepler-results.txt) |
 | [XI](multiscale/obstruction_checks.py) | Reduced states and limits on statistics | [Report](multiscale/obstruction-results.txt) |
+| [VI.2](multiscale/gaussian_swap_checks.py) | Three-body phase construction | [Report](multiscale/gaussian-swap-results.txt) |
+| [VI.2a](review/gaussian_swap_audit.py) | Simultaneous exchange and derivatives | [Report](review/gaussian-swap-audit-results.txt) |
+| [VI.2b](review/gaussian_tail_audit.py) | Finite digits and entropy bounds | [Report](review/gaussian-tail-audit-results.txt) |
+| [VI.3](multiscale/gaussian_divergence_checks.py) | Divergence of the third entropy | [Report](multiscale/gaussian-divergence-results.txt) |
+| [VI.4](multiscale/gaussian_slow_checks.py) | Slow divergence in integer boxes | [Report](multiscale/gaussian-slow-results.txt) |
+| [VI.4D](multiscale/gaussian_slow_rigidity.py) | Rank certificate for common bases | [Report](multiscale/gaussian-slow-rigidity-results.txt) |
+| [VI.5](multiscale/gaussian_arith_rank.py) | Rank certificate for algebraic endpoints | [Report](multiscale/gaussian-arith-rank-results.txt) |
+| [VI.5a](multiscale/gaussian_arith_checks.py) | Elimination identities | [Report](multiscale/gaussian-arith-check-results.txt) |
 | [Part IV](multiscale/harmonic_checks.py) | Two evaluations of Gaussian purity and an exhaustive phase sum in a finite model. | [Report](multiscale/harmonic-results.txt) |
 | [Addendum 1](multiscale/harmonic_midpoint_checks.py) | Two-time displacements and secant errors. | [Report](multiscale/harmonic-midpoint-results.txt) |
 | [Addendum 2](multiscale/harmonic_gram_checks.py) | Finite Weyl model, three-time correlations and singular values. | [Report](multiscale/harmonic-gram-results.txt) |
@@ -148,13 +177,13 @@ Two columns in Part IV allow for roundoff amplified by division by small quantit
 
 ### Independent checks for Part IV, Addendum 4
 
-Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 16 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
+Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 24 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
 
 The checks cover five Gaussian examples, eight states in a finite Weyl model modulo 13, and seven short-time geometry settings with 200 samples each. The uniform continuum estimate (13) and the lower bounds for almost every time rely on the analytical proof.
 
 ### Additional checks for Part III
 
-Run these separately from the 16 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
+Run these separately from the 24 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
 
 | Arguments | Calculation |
 |---|---|

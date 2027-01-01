@@ -26,6 +26,14 @@ CHECKS = (
     ("multiscale/universal_checks.py", "multiscale/universal-results.txt"),
     ("multiscale/kepler_checks.py", "multiscale/kepler-results.txt"),
     ("multiscale/obstruction_checks.py", "multiscale/obstruction-results.txt"),
+    ("multiscale/gaussian_swap_checks.py", "multiscale/gaussian-swap-results.txt"),
+    ("review/gaussian_swap_audit.py", "review/gaussian-swap-audit-results.txt"),
+    ("review/gaussian_tail_audit.py", "review/gaussian-tail-audit-results.txt"),
+    ("multiscale/gaussian_divergence_checks.py", "multiscale/gaussian-divergence-results.txt"),
+    ("multiscale/gaussian_slow_checks.py", "multiscale/gaussian-slow-results.txt"),
+    ("multiscale/gaussian_slow_rigidity.py", "multiscale/gaussian-slow-rigidity-results.txt"),
+    ("multiscale/gaussian_arith_rank.py", "multiscale/gaussian-arith-rank-results.txt"),
+    ("multiscale/gaussian_arith_checks.py", "multiscale/gaussian-arith-check-results.txt"),
 )
 NUMBER = re.compile(r"(?<!\w)[+-]?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?")
 
@@ -39,7 +47,33 @@ def report_rows(report):
     return [" ".join(line.split()) for line in report.splitlines() if line.strip()]
 
 
+def rank_report(report, factor):
+    # An SVD gives a candidate left inverse. Different BLAS backends can
+    # round it to different integers. Check each certificate independently.
+    witness = re.search(
+        r"^Integer residual infinity norm (\d+)\n"
+        r"Integer left multiplier infinity norm (\d+)\n"
+        r"Certified residual <= (\d+)/(\d+) \((\S+)\)$",
+        report, re.MULTILINE,
+    )
+    if witness is None:
+        raise ValueError("Missing rank certificate")
+    residual, norm, num, den = map(int, witness.groups()[:4])
+    if not (0 < num == residual + factor * norm < den):
+        raise ValueError("Invalid rank certificate")
+    if witness[5] != f"{num / den:.5e}":
+        raise ValueError("Incorrect rank certificate decimal")
+    return report[:witness.start()] + f"Certified residual < 1, denominator {den}" + report[witness.end():]
+
+
 def compare(actual, reference, script=""):
+    factors = {
+        "multiscale/gaussian_slow_rigidity.py": 288 * 8,
+        "multiscale/gaussian_arith_rank.py": 80 * 80064,
+    }
+    if script in factors:
+        actual = rank_report(actual, factors[script])
+        reference = rank_report(reference, factors[script])
     rows, expected = map(report_rows, (actual, reference))
     if len(rows) != len(expected):
         raise ValueError(f"got {len(rows)} report rows, expected {len(expected)}")
@@ -95,7 +129,13 @@ def main():
         sys.path.insert(0, str((ROOT / script).parent))
         try:
             with redirect_stdout(output):
-                runpy.run_path(str(ROOT / script), run_name="__main__")
+                # The exchange-lemma audit has a combined two-script transcript.
+                if script == "review/gaussian_swap_audit.py":
+                    for path in (script, "review/gaussian_swap_jets.py"):
+                        print("python -B", path)
+                        runpy.run_path(str(ROOT / path), run_name="__main__")
+                else:
+                    runpy.run_path(str(ROOT / script), run_name="__main__")
         finally:
             sys.path.pop(0)
             print(output.getvalue(), end="")

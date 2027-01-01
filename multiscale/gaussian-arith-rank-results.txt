@@ -1,0 +1,19 @@
+Time 1, parent rows (q, 6p), three rows per particle.
+[[ 0  0  0  1  2 -2]
+ [ 6  0  2 -1 -2  1]
+ [ 2  8  2  2  2 -2]
+ [ 5  4  1 -2 -1  2]
+ [ 7  7  4 -2  2 -2]
+ [ 3  4  7  2 -2 -1]
+ [ 0  0  5  1  1  1]
+ [ 2 -2 -5 -1  2  2]
+ [-4  7  6  2 -1 -1]]
+Gauge x_1=0, A_12=A_13=A_23=A_66=0 (one-based).
+Limiting matrix shape (486, 80)
+Diagnostic singular values min 2.3179640452e-07, max 1.6127475385e+00
+M and H entry errors < 2/2^60, scaled matrix entry error <= 80064
+Integer matrix denominator 12*2^60; left inverse denominator 2^32.
+Integer residual infinity norm 119648782378063301501
+Integer left multiplier infinity norm 93930295454748726
+Certified residual <= 601754462805498223178621/59421121885698253195157962752 (1.01269e-05)
+PASS. Exact rank 80 after removing the ten gauge directions.

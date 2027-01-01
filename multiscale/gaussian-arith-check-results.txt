@@ -1,0 +1,4 @@
+Radial: determinants and all three traces in (4) verified.
+Radial: substitutions (5), elimination (6) and x=0 verified.
+Circle: equations of motion, trace (4), elimination (5) and discriminant verified.
+PASS. Exact rational identities only. No density assertion tested.

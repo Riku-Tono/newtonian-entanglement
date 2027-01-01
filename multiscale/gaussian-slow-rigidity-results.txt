@@ -1,0 +1,18 @@
+Position and velocity numerators. Denominators 1 and 6 respectively.
+[[ 0  0  0  1  2 -2]
+ [ 6  0  2 -1 -2  1]
+ [ 2  8  2  2  2 -2]
+ [ 5  4  1 -2 -1  2]
+ [ 7  7  4 -2  2 -2]
+ [ 3  4  7  2 -2 -1]
+ [ 0  0  5  1  1  1]
+ [ 2 -2 -5 -1  2  2]
+ [-4  7  6  2 -1 -1]]
+Gauge X0=0. Anticommutator matrix shape (972, 288)
+Diagnostic singular values min 8.2783774512e-08, max 6.3255176384e-02
+Binomial order 96, inverse square root denominator 2^112.
+Entry error of M < 2/2^60. Left inverse denominator 2^32.
+Integer residual infinity norm 4425744525453393892
+Integer left multiplier infinity norm 362059860727313364
+Certified residual <= 838611663641183384548/4951760157141521099596496896 (1.69356e-07)
+PASS. Exact rank 288. The only solutions have all nine X equal.

@@ -9,6 +9,25 @@ Updated 2 January 2027. This draft follows the [earlier research note](../log/ve
 - [Part III. Initial phase errors in the Newtonian two-body problem](noise.md) ([PDF](../output/pdf/noise.pdf)) studies independent Gaussian phase errors on the common lattice. Section 7 explains the [finite-model checks](noise_checks.py) and [results](noise-results.txt).
 - [Finite-model checks](finite_checks.py) and [output](finite-results.txt) independently illustrate how phases change the outcome and why minimization and averaging need not commute.
 
+## Part VI, Addenda 2–5 · Can entropy diverge with a zero logarithmic coefficient?
+
+Three distinguishable particles of equal mass start in a pure product state and evolve under Newtonian gravity. Fix a positive observation time in advance. Each initial distribution has a standard Gaussian classical limit and the information curve of Part II. Write $S_i$ for the entropy in bits of particle $i$ against the other two and $L=\log_2(1/h)$. Together, the draft arguments in Addenda 2 and 3 give a family with
+
+$$
+\frac{(S_1,S_2,S_3)}{L}\longrightarrow(1,1,0),\qquad S_3\longrightarrow\infty.
+$$
+
+| Question | Manuscript and result |
+|---|---|
+| Can only the third coefficient vanish? | [Addendum 2](../ja/multiscale/gaussian-swap.md) ([PDF](../ja/output/pdf/gaussian-swap.pdf)) constructs one arrangement of centers and weights for which varying only the phases achieves this. |
+| Can the third entropy stay bounded? | [Addendum 3](../ja/multiscale/gaussian-divergence.md) ([PDF](../ja/output/pdf/gaussian-divergence.pdf)) derives divergence under the initial conditions above, independently of the construction in Addendum 2. |
+| How slowly can it diverge? | In the integer-box construction covered by Theorem A of [Addendum 4](../ja/multiscale/gaussian-slow.md) ([PDF with appendices](../ja/output/pdf/gaussian-slow.pdf)), $S_3\le L/(\log_2 L)^{100}$ is attainable. The stronger bound $S_3\le\sqrt L$ is impossible in that class. |
+| What if we prescribe only the growth of the third entropy? | [Addendum 5](../ja/multiscale/gaussian-arith.md) ([PDF with appendices](../ja/output/pdf/gaussian-arith.pdf)) and [Appendix D, §6 of Addendum 4](../ja/multiscale/gaussian-slow-common.md) reduce arbitrarily slow divergence to the density of arrays satisfying algebraic conditions on initial points, endpoints and derivatives of the classical flow. |
+
+Two notes examine [simultaneous exchange across all triples](../ja/review/gaussian-swap-audit.md) ([PDF](../ja/output/pdf/gaussian-swap-audit.pdf)) and [the passage from finite digits to three-body evolution](../ja/review/gaussian-tail-audit.md) ([PDF](../ja/output/pdf/gaussian-tail-audit.pdf)) in Addendum 2.
+
+**Open questions.** The notes on [degree and height in approximation](../ja/multiscale/gaussian-box-quant.md) and [algebraic independence along scattering trajectories](../ja/multiscale/gaussian-box-scattering.md) leave density at a fixed time with unrestricted degree and height open. Whether general product inputs can combine $(1,1,0)$ with arbitrarily slow divergence also remains open.
+
 ## Parts VII–XI · Choosing, sampling and recording phases
 
 On the common grid of Part II, independent uniform phases concentrate the coefficient at 1. [Part VII](../ja/multiscale/typicality.md) studies the probability of rare departures. Its [addendum](../ja/multiscale/typicality-centers.md) treats errors in positions and momenta.
@@ -23,7 +42,7 @@ The following manuscripts and PDFs are in Japanese. All seven accompanying progr
 
 - [Part IV. Harmonic interaction](../ja/multiscale/harmonic.md) fixes a countable set of nonzero times in advance and constructs one family attaining a common coefficient at all of them. The original PDF predates the four addenda.
 - [Part V. Interaction potentials and the rank of the classical flow](../ja/multiscale/universality.md) ([revised PDF](../ja/output/pdf/universality.pdf)) gives the upper endpoint and a construction for countably many times in §1, central forces in §§2–3 and a spring acting along one axis in §14. Section 15 shows why the unequal-mass formula in §13 can overestimate the endpoint for equal masses. A smooth noncentral potential exchanges the particles’ data on a set of positive Gaussian measure. The revision and the additional [reflection checks](universality_checks.py) postdate v1.2.0.
-- [Part VI. Simultaneous control across bipartitions](../ja/multiscale/many.md) and its [addendum](../ja/multiscale/many-symmetric.md) ([combined PDF](../ja/output/pdf/many.pdf)) cover three particles initially at rest on a line, the region of permutation averages for general particle counts and simultaneous upper endpoints under the stated hypotheses. The full asymmetric region for three particles with a standard Gaussian classical limit remains open.
+- [Part VI. Simultaneous control across bipartitions](../ja/multiscale/many.md) and its [addendum](../ja/multiscale/many-symmetric.md) ([combined PDF](../ja/output/pdf/many.pdf)) cover three particles initially at rest on a line, the region of permutation averages for general particle counts and simultaneous upper endpoints under the stated hypotheses. Addendum 2 treats the standard Gaussian classical limit.
 
 The successive Part IV lower bounds below concern $\liminf_{n\to\infty} S_1(2^{-n},t)/n$ for almost every time in three dimensions with maximal initial information for both particles. See Addendum 4, §1 for the assumptions and §8 for other profiles.
 

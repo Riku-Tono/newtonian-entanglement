@@ -1,0 +1,26 @@
+Newton flow from q=R*(0,1,s)*e1, p=0, s=3, t=1. RK4, 80 steps.
+A = solve(F31,F32). Targets A = (27/8) I, dA/ds = (-27/16) I.
+Minima over all three input particles. Norms are spectral.
+   R  R^3 min sv(F3i)  R^3 min sv(comp)  sympl.err      A err    dA/ds err   FD/RK diff
+   4       0.00250647        0.00249832   1.10e-14   1.57e-01   1.5662e-01     1.41e-08
+   8       0.00250146        0.00250041   1.02e-15   1.98e-02   1.9601e-02     1.73e-09
+  16       0.00250086        0.00250072   1.22e-15   2.48e-03   2.4505e-03     2.04e-10
+  32       0.00250078        0.00250076   1.38e-15   3.10e-04   3.0631e-04     3.66e-11
+  64       0.00250077        0.00250077   4.77e-16   3.88e-05   3.8289e-05     2.31e-11
+ 128       0.00250077        0.00250077   1.44e-15   4.84e-06   4.7861e-06     2.41e-11
+Derivative check uses a centered fourth-order stencil in s.
+Last column compares (80 steps, ds=.001) to (40 steps, ds=.002).
+First low n-block and shortest preceding suffix.
+n= 96  profiles=502  suffix length 8..192  max(A-n/2)=5.982207
+n=192  profiles=502  suffix length 16..384  max(A-n/2)=5.845452
+n=384  profiles=502  suffix length 32..768  max(A-n/2)=5.732553
+Scalar model X,Y independent uniform on {0,...,M-1}/M.
+Close-pair probability for X+aY within 1/M^2, same a in both draws.
+   M     a=1 exact   mean over a in [1,2]   M^2 times mean
+   8    0.08398438           0.0283737909       1.81592262
+  16    0.04174805           0.0075437986       1.93121245
+  32    0.02084351           0.0019446041       1.99127459
+  64    0.01041794           0.0004936315       2.02191446
+ 128    0.00520849           0.0001243522       2.03738689
+ 256    0.00260419           0.0000312067       2.04516124
+PASS. Finite diagnostics only.

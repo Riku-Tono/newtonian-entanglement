@@ -5,8 +5,8 @@
       "name": "Riku Tono"
     }
   ],
-  "version": "v1.3.0",
-  "description": "<p>Parts VII–XI examine rare phase fluctuations, position and momentum errors, and how much initial coherence is needed to predict entanglement. They include concentration at a collision and lower bounds on prediction error for specified classes of measurements.</p><p>第VII〜XI部では、位相の大偏差、位置・運動量の誤差、もつれの予測に必要な位相情報を調べます。衝突に集中する状態と、記録方法ごとの予測誤差の下限も扱います。</p><p>Research drafts awaiting expert review. The checks cover finite models and classical calculations. 付属コードは連続極限を検証するものではありません。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.3.0/README.md\">English guide</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.3.0/README_ja.md\">日本語版</a></p>",
+  "version": "v1.4.0",
+  "description": "<p>Part VI, Addenda 2–5 examine three equal masses in the standard Gaussian classical limit. Under the stated initial conditions the third entropy can diverge even when its logarithmic coefficient is zero. The rate bound concerns a specific construction. The general question of arbitrarily slow divergence remains open.</p><p>第VI部補遺2〜5は等質量三体の標準ガウス極限を扱います。所定の初期条件では、第三粒子の係数をゼロにしてもエントロピーは発散します。特定の構成で速度を評価し、一般の場合に任意に遅い発散が可能かは未解決です。</p><p>Research drafts awaiting expert review. The checks cover finite models and classical calculations. 付属コードは連続極限を検証するものではありません。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.4.0/README.md\">English guide</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.4.0/README_ja.md\">日本語版</a></p>",
   "upload_type": "software",
   "license": "cc-by-4.0"
 }

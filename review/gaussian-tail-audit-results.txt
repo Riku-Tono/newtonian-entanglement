@@ -1,0 +1,31 @@
+Shift box  k=0   M    rank       S       upper log2(rank)
+                  3      3   1.102834      1.584963
+                  7      7   1.437154      2.807355
+                 15     15   1.565625      3.906891
+                 31     31   1.620935      4.954196
+                 63     63   1.646283      5.977280
+                127    127   1.658330      6.988685
+                255    255   1.664180      7.994353
+Two cosets k=1   M   S-log2(M)     S
+                  3    1.392147    2.977110
+                  5    1.730338    4.052266
+                  9    1.968504    5.138429
+                 15    2.091487    5.998378
+                 25    2.166536    6.810392
+Relative singularity   scaled |b|   Gaussian average
+                           0.00    2.00000000
+                           0.50    1.69774553
+                           1.00    1.07615901
+                           2.00    0.30134039
+                           5.00    0.04085363
+                          10.00    0.01005077
+Cubic  L= 24   |R| n^3/h=2.499593165175  (n=L)
+Cubic  L= 48   |R| n^3/h=2.499999205272  (n=L)
+Cubic  L= 96   |R| n^3/h=2.499999999994  (n=L)
+Cubic  L=192   |R| n^3/h=2.500000000000  (n=L)
+250 spectral overlap tests passed
+No energy bound   L= 8   distance=1.953e-03   S=8.00007417
+No energy bound   L=16   distance=2.441e-04   S=16.00000152
+No energy bound   L=32   distance=3.052e-05   S=32.00000003
+No energy bound   L=64   distance=3.815e-06   S=64.00000000
+PASS. Finite diagnostics only.

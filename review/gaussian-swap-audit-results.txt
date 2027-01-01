@@ -1,0 +1,18 @@
+python -B review/gaussian_swap_audit.py
+Normal form: B/nu=-237/86, radial shift=-237/215, difference=21/215
+Mirror pair: involution, centralizer by row order 123 321
+Gaussian covariance: rank 3/4 per component, all principal triples nonsingular
+Mirror relation max residual: original 4.44e-16, row swap 1.015859, changed parent 3.45e-06
+s=0.08  scaled Jacobian determinant=-18.598786
+s=0.04  scaled Jacobian determinant=-18.147020
+s=0.02  scaled Jacobian determinant=-18.036591
+s=0.01  scaled Jacobian determinant=-18.009138
+Three triples: |2u3-u1-u2|=1.94e-16, |2v3-v1-v2|=0.006573
+PASS. Finite diagnostics only.
+
+python -B review/gaussian_swap_jets.py
+SymPy 1.14.0
+Iterate law, Jordan term, equivariance and all 9 derivative entries: PASS
+Mixed parent coefficients before specialization: 148
+Surviving after specialization: 24
+Negative controls: omitted chain factor, wrong sign, collapsed parents detected.
