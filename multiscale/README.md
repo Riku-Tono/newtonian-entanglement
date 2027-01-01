@@ -9,6 +9,24 @@
 - [Part III. Initial phase errors in the Newtonian two-body problem](noise.md) ([PDF](../output/pdf/noise.pdf)) studies independent Gaussian phase errors on the common lattice. Section 7 explains the [finite-model checks](noise_checks.py) and [results](noise-results.txt).
 - [Finite-model checks](finite_checks.py) and [output](finite-results.txt) independently illustrate how phases change the outcome and why minimization and averaging need not commute.
 
+## Observation time, interaction and particle count
+
+The following manuscripts and PDFs are in Japanese. All seven accompanying programs and their reports are in English.
+
+- [Part IV. Harmonic interaction](../ja/multiscale/harmonic.md) fixes a countable set of nonzero times in advance and constructs one family attaining a common coefficient at all of them. The original PDF predates the four addenda.
+- [Part V. Interaction potentials and the rank of the classical flow](../ja/multiscale/universality.md) ([PDF](../ja/output/pdf/universality.pdf)) gives the upper endpoint and a construction for countably many times in §1, central forces in §§2–3 and a spring acting along one axis in §14.
+- [Part VI. Simultaneous control across bipartitions](../ja/multiscale/many.md) and its [addendum](../ja/multiscale/many-symmetric.md) ([combined PDF](../ja/output/pdf/many.pdf)) cover three particles initially at rest on a line, the region of permutation averages for general particle counts and simultaneous upper endpoints under the stated hypotheses. The full asymmetric region for three particles with a standard Gaussian classical limit remains open.
+
+The successive Part IV lower bounds below concern $\liminf_{n\to\infty} S_1(2^{-n},t)/n$ for almost every time in three dimensions with maximal initial information for both particles. See Addendum 4, §1 for the assumptions and §8 for other profiles.
+
+| Part IV | Method | Bound | PDF |
+|---|---|---|---|
+| [Paper](../ja/multiscale/harmonic.md) | Time average of purity | $1/2$ | [Paper](../ja/output/pdf/harmonic.pdf) |
+| [Addendum 1](../ja/multiscale/harmonic-midpoint.md) | Comparison at two times | $2/3$ | [Addendum 1](../ja/output/pdf/harmonic-midpoint.pdf) |
+| [Addendum 2](../ja/multiscale/harmonic-gram.md) | Three-time correlations and small singular values | $3/4$ → $9/10$ | [Addendum 2](../ja/output/pdf/harmonic-gram.pdf) |
+| [Addendum 3](../ja/multiscale/harmonic-endpoint.md) | Integration over symmetric matrices | $1$ | [Addendum 3](../ja/output/pdf/harmonic-endpoint.pdf) |
+| [Addendum 4](../ja/multiscale/harmonic-return.md) | Short-time overlaps of Schmidt components | **$13/12$** | [Addendum 4](../ja/output/pdf/harmonic-return.pdf) |
+
 ## Revisions to Part III
 
 The [revision notes](noise-revision.md) assess five comments from Claude. The main changes cover the common lattice in §2, the error bound at each stage in §5.3 and the comparison between sample means and bounds on the population mean in §7.1.

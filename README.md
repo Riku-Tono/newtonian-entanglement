@@ -1,18 +1,29 @@
 # Logarithmic entanglement growth under Newtonian gravity
 
-[日本語](README_ja.md) · **English** · [Part II PDF](output/pdf/phase.pdf) · [Part III PDF](output/pdf/noise.pdf) · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [SHA-256](releases/SHA256SUMS.txt)
+[日本語](README_ja.md) · **English** · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [Run the checks](#reproduce-the-numerical-checks) · [SHA-256](releases/SHA256SUMS.txt) · [Guide to Parts I–VI](multiscale/README.md)
 
 Two initially unentangled particles evolve under Newtonian attraction. Keep the position, momentum and weight of each initial wave packet fixed. **How much can the subsequent entanglement change if we vary only the phases?**
 
-[Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. [Part III](multiscale/noise.md) asks what happens when independent Gaussian errors perturb the phases. Some noise levels change the coefficient. Others leave it intact while adding a finite number of bits.
+For any one positive time chosen in advance, [Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. The subsequent papers ask how the answer changes with phase noise, observation time, the interaction and the number of particles.
+
+| Question | Manuscript | PDF |
+|---|---|---|
+| How much can position and momentum data at different resolutions predict? | [I. Information across scales](multiscale/law.md) | — |
+| How far can phases alone move the coefficient? | [II. Two particles under gravity](multiscale/phase.md) | [Paper](output/pdf/phase.pdf) |
+| When do vanishing phase errors leave half a bit behind? | [III. Gaussian noise](multiscale/noise.md) | [Paper](output/pdf/noise.pdf) |
+| Can one preparation keep the coefficient at zero at every time? | [IV. Harmonic interaction](ja/multiscale/harmonic.md) · [Addendum 4](ja/multiscale/harmonic-return.md) | [Paper](ja/output/pdf/harmonic.pdf) · [Latest bound](ja/output/pdf/harmonic-return.pdf) |
+| How do the type and direction of a force affect the upper limit? | [V. Rank of the classical flow](ja/multiscale/universality.md) | [Paper](ja/output/pdf/universality.pdf) |
+| Can just one of three particles have a zero coefficient? | [VI. Many-body bipartitions](ja/multiscale/many.md) · [Addendum](ja/multiscale/many-symmetric.md) | [Both](ja/output/pdf/many.pdf) |
+
+Parts I–III are available in English and Japanese. The full texts and PDFs of Parts IV–VI are in Japanese. This guide summarizes them in English, and both ZIPs contain all eleven checks and their reference outputs.
 
 > Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
 
-**Versions** · The v1.1.0 release includes Parts I–III. To cite this release, use the version-specific DOI shown on the badge below.
+**Versions** · This working draft and the reproduction ZIPs cover Parts I–VI. The DOI below identifies the archived release v1.1.0, which covers Parts I–III only. For Parts IV–VI, cite the GitHub commit you used.
 
 [**v1.1.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.1.0) [![DOI 10.5281/zenodo.25858813](https://zenodo.org/badge/DOI/10.5281/zenodo.25858813.svg)](https://doi.org/10.5281/zenodo.25858813) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765)
 
-## What stays fixed and what varies
+## What stays fixed and what varies in Part II
 
 Consider two distinguishable particles in three dimensions with unit masses and gravitational constant. We use the unmodified Newtonian potential and start in a pure product state. Write $h$ for the dimensionless Planck parameter and $S_1(h,t)$ for the von Neumann entropy in bits of the reduced state of particle 1 at time $t$. The coefficient of interest is
 
@@ -36,6 +47,27 @@ In [Part III](multiscale/noise.md), we choose the phases before observing the er
 
 For $c<1$, §8 shows how to choose the noise level in advance so that the **increase above the noiseless entropy** matches any nonnegative $f(h)=o(L)$ with $o(1)$ bits of mean absolute error. The noiseless baseline remains in the total.
 
+## Part IV. When do we look?
+
+Connect two particles by a spring and prepare them once. [Theorem 1 of Part IV](ja/multiscale/harmonic.md) gives an example where **the same family has coefficient zero at every nonzero rational time**. The rationals have measure zero. Even for this family, a positive lower bound holds at almost every time.
+
+The model has two equal masses in three dimensions and no external trap. The initial states are pure products with uniformly bounded second moments. For each particle, divide its initial Husimi distribution into cells of side $h^\alpha$. The information profile is the limiting entropy of the cell index divided by $L$.
+
+| Profile of each particle | Common coefficient attainable at a prescribed countable set of nonzero times | Lower bound at almost every time for a fixed family |
+|---|---|---|
+| Part II profile $6(\alpha-1/3)_+$ | $[0,1]$ | $13/36$ |
+| Maximal profile $6\alpha$ | $[0,3]$ | **$13/12$** |
+
+The right column bounds the **dyadic lower limit** $\liminf_{n\to\infty} S_1(2^{-n},t)/n$ in [Addendum 4, §§1 and 8](ja/multiscale/harmonic-return.md). The same bounds apply wherever the ordinary limit exists, up to a null set of times. Sharpness, the lower limit over all real $h\downarrow0$, and the analogous question for gravity remain open.
+
+The main PDF predates the addenda. Follow the improvements in order from the [original paper](ja/output/pdf/harmonic.pdf) through [Addendum 1](ja/output/pdf/harmonic-midpoint.pdf), [2](ja/output/pdf/harmonic-gram.pdf), [3](ja/output/pdf/harmonic-endpoint.pdf) and [4](ja/output/pdf/harmonic-return.pdf).
+
+## Parts V and VI. Direction of the force and number of particles
+
+**What if the spring acts along just one axis?** [Part V](ja/multiscale/universality.md) derives the upper endpoint from the derivative of the classical flow, assuming the standard Gaussian classical limit, the Part II profile and the regularity and moment conditions in §1. For a spring along one axis the endpoint is $2/3$ after half a period of relative motion and $1/3$ after a full period. Identical springs along all three axes give 1 at both times. For nonzero Newtonian, Coulomb, isotropic harmonic and Yukawa interactions, each fixed $t\ne0$ admits a configuration realizing $[0,1]$ by phase alone.
+
+**Can three particles realize $(1,1,0)$?** [Part VI](ja/multiscale/many.md) records the coefficient for each particle against the other two. Fix a positive time and concentrate the initial data at a suitable classical configuration of three well-separated particles at rest on a line. Under the coarse-scale condition $(H_s)$ with $0<s\le1$, varying phases on one configuration realizes exactly the triples in $[0,s]^3$ satisfying the triangle inequalities. These include $(1,1,0)$ when $s=1$. The full region for a standard Gaussian classical limit remains open. For general particle counts the [addendum](ja/multiscale/many-symmetric.md) studies simultaneous upper endpoints and permutation-symmetric coefficients under regularity and derivative assumptions.
+
 ## Reproduce the numerical checks
 
 In the working tree or the extracted ZIP, run the commands from the directory containing [reproduce.py](reproduce.py). The tested environment uses **Python 3.14.11, NumPy 2.5.5 and SciPy 1.18.1**. [requirements.txt](requirements.txt) pins the dependencies. After installation, all checks run offline without external data.
@@ -48,6 +80,8 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -B reproduce.py
 ```
 
+If `py -3.14` cannot find Python, replace it in the first line with `& "full path to the Python 3.14 executable"`.
+
 **macOS · Linux**
 
 ```bash
@@ -56,10 +90,17 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The final line `PASS  4/4` means that all four programs passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived v1.0.0 ZIP ends with `PASS  3/3`.
+The final line `PASS  11/11` means that all eleven programs passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
 
 | Code | What to look for | Reference |
 |---|---|---|
+| [Part IV](multiscale/harmonic_checks.py) | Two evaluations of Gaussian purity and an exhaustive phase sum in a finite model. | [Report](multiscale/harmonic-results.txt) |
+| [Addendum 1](multiscale/harmonic_midpoint_checks.py) | Two-time displacements and secant errors. | [Report](multiscale/harmonic-midpoint-results.txt) |
+| [Addendum 2](multiscale/harmonic_gram_checks.py) | Finite Weyl model, three-time correlations and singular values. | [Report](multiscale/harmonic-gram-results.txt) |
+| [Addendum 3](multiscale/harmonic_endpoint_checks.py) | Gaussian averages on symmetric matrices and lattice point counts. | [Report](multiscale/harmonic-endpoint-results.txt) |
+| [Addendum 4](multiscale/harmonic_return_checks.py) | Overlaps of Schmidt components and powers of $h$ used in the bound. | [Report](multiscale/harmonic-return-results.txt) |
+| [Part V](multiscale/universality_checks.py) | Twelve classical flow examples, including half and full periods of a one-axis spring. | [Report](multiscale/universality-results.txt) |
+| [Part VI](multiscale/many_checks.py) | Schmidt ranks $(25,25,1)$ for the finite analogue of $(1,1,0)$ and reconstruction of 34,481 feasible grid points. | [Report](multiscale/many-results.txt) |
 | [Phase noise](multiscale/noise_checks.py) (Part III) | Check mean purity on all $9^4$ rectangles modulo 9 and test entropy ratios for moduli 25, 81 and 225. Compare sample increases in bits with bounds on the mean. | [Report](multiscale/noise-results.txt) |
 | [Finite models](multiscale/finite_checks.py) | Uniform input modulo 127 gives 0 bits with constant phases and 6.988685 bits with a quadratic phase on particle 1. | [Report](multiscale/finite-results.txt) |
 | [Research note checks](log/verification/entropy_checks.py) | Short-time six-body bounds, variations of the classical flow, a circular orbit and a finite-matrix phase average. | [Report](log/verification/entropy-results.txt) |
@@ -69,7 +110,7 @@ The final line `PASS  4/4` means that all four programs passed their internal ch
 
 ### Additional checks for Part III
 
-Run these separately from the four standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
+Run these separately from the eleven standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
 
 | Arguments | Calculation |
 |---|---|
@@ -79,7 +120,7 @@ Run these separately from the four standard checks. Append each set of arguments
 
 Compare the CSV fields numerically. Across all 84 settings, the largest absolute difference from the saved values in our rerun was $1.78\times10^{-15}$.
 
-## Reading guide
+## Further reading for Parts I–III
 
 | Question | Where to start |
 |---|---|
@@ -89,4 +130,4 @@ Compare the CSV fields numerically. Across all 84 settings, the largest absolute
 | Which hypotheses, counterexamples and short-time bounds apply to two and six particles? | [Earlier research note](log/verification/entropy-audit.md) · [PDF](log/verification/entropy-audit.pdf) · [Independent review and supplementary arguments](review/audit-review.md) |
 | How does the six-body rate question relate to computability? | [Literature survey](literature.md) · [Supplementary calculation on the Gaussian classical limit](rate-note.md) |
 
-This is an English translation of the Japanese drafts. The Japanese originals govern in case of ambiguity.
+The Japanese originals govern in case of ambiguity.

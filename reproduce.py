@@ -14,6 +14,13 @@ CHECKS = (
     ("log/verification/entropy_checks.py", "log/verification/entropy-results.txt"),
     ("review/independent_checks.py", "review/independent-results.txt"),
     ("multiscale/noise_checks.py", "multiscale/noise-results.txt"),
+    ("multiscale/harmonic_checks.py", "multiscale/harmonic-results.txt"),
+    ("multiscale/harmonic_midpoint_checks.py", "multiscale/harmonic-midpoint-results.txt"),
+    ("multiscale/harmonic_gram_checks.py", "multiscale/harmonic-gram-results.txt"),
+    ("multiscale/harmonic_endpoint_checks.py", "multiscale/harmonic-endpoint-results.txt"),
+    ("multiscale/harmonic_return_checks.py", "multiscale/harmonic-return-results.txt"),
+    ("multiscale/universality_checks.py", "multiscale/universality-results.txt"),
+    ("multiscale/many_checks.py", "multiscale/many-results.txt"),
 )
 NUMBER = re.compile(r"(?<!\w)[+-]?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?")
 
@@ -27,7 +34,7 @@ def report_rows(report):
     return [" ".join(line.split()) for line in report.splitlines() if line.strip()]
 
 
-def compare(actual, reference):
+def compare(actual, reference, script=""):
     rows, expected = map(report_rows, (actual, reference))
     if len(rows) != len(expected):
         raise ValueError(f"got {len(rows)} report rows, expected {len(expected)}")
@@ -44,8 +51,20 @@ def compare(actual, reference):
             atol = 5e-12
         elif re.match(r"^\d+ \d+\.\d{6} ", ref):
             atol = 1.1e-6  # last printed decimal of the finite-model tables
-        for x, y in zip(NUMBER.findall(row), NUMBER.findall(ref), strict=True):
-            if not isclose(float(x), float(y), rel_tol=1e-7, abs_tol=atol):
+        pairs = zip(NUMBER.findall(row), NUMBER.findall(ref), strict=True)
+        for column, (x, y) in enumerate(pairs):
+            # Counts in the finite grid can exceed 10^11. Compare them exactly.
+            if y.lstrip("+-").isdigit():
+                matches = x == y
+            else:
+                tol = atol
+                # Only the residuals are sensitive to the linear algebra backend.
+                if script.endswith("many_checks.py") and column == 3 and re.match(r"^0\.\d{3} [123] ", ref):
+                    tol = 1e-10  # leakage, independently bounded by the diagnostic
+                elif script.endswith("universality_checks.py") and "e-" in y and float(y) < 1e-10:
+                    tol = 1e-9  # direct and symplectic errors
+                matches = isclose(float(x), float(y), rel_tol=1e-7, abs_tol=tol)
+            if not matches:
                 raise ValueError(f"expected {y}, observed {x}\n  {row}")
 
 
@@ -61,12 +80,15 @@ def main():
     for script, reference in CHECKS:
         print(f"\n--- {script} ---", flush=True)
         output = StringIO()
+        # Match direct script execution for imports shared by the Part IV checks.
+        sys.path.insert(0, str((ROOT / script).parent))
         try:
             with redirect_stdout(output):
                 runpy.run_path(str(ROOT / script), run_name="__main__")
         finally:
+            sys.path.pop(0)
             print(output.getvalue(), end="")
-        compare(output.getvalue(), (ROOT / reference).read_text(encoding="utf-8-sig"))
+        compare(output.getvalue(), (ROOT / reference).read_text(encoding="utf-8-sig"), script)
         print(f"PASS  {reference}")
     print(f"\nPASS  {len(CHECKS)}/{len(CHECKS)}")
 

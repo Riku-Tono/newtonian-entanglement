@@ -1,0 +1,49 @@
+One axis, k=1/2, omega=1. Flow checked against the matrix exponential.
+        t      det A      det B  rank A  rank B
+ 0.000000   1.000000   0.000000       2       0
+ 1.570796   0.892699   0.107301       2       2
+ 3.141593   0.000000   1.000000       1       2
+ 5.596772   0.000000   1.000000       1       2
+ 6.283185   1.000000   0.000000       2       1
+ 8.986819   1.000000   0.000000       2       1
+At 2*pi the full flow is not the identity. Local relabeling verified.
+
+One-mode Gaussian purity, covariance vs. oscillatory integral (22).
+        t  chart    covariance      integral    norm(K')
+ 0.000000      A   1.000000000   1.000000000    0.500000
+ 1.570796      A   0.706529334   0.706529334    1.193513
+ 1.570796      B   0.706529334   0.706529334   14.394080
+ 3.141593      B   0.547970028   0.547970028    1.733701
+ 4.712389      A   0.332655586   0.332655586    4.018411
+ 4.712389      B   0.332655586   0.332655586    1.492865
+ 5.596772      B   0.285309392   0.285309392    4.858863
+ 6.283185      A   0.311266904   0.311266904    5.434802
+ 7.853982      A   0.209133740   0.209133740    1.635267
+ 7.853982      B   0.209133740   0.209133740    2.800019
+ 8.986819      A   0.193180408   0.193180408   11.071769
+K' has rank one and matches centered differences on each tested chart.
+
+Finite integer labels only, (x,u),(y,v) -> (x+v,u),(y+u,v). No modulo.
+This check does not simulate continuous wave packets or prove a limit.
+m=2: 96 surviving ordered rectangles, E[purity]=0.375000000
+All 6561 pairs of ternary phase lists: mean purity=0.375000000
+m=3: 1269 surviving ordered rectangles, E[purity]=0.193415638
+m=5: 30625 surviving ordered rectangles, E[purity]=0.078400000
+
+Independent uniform phases per particle and label. Seed 20270101, 32 draws.
+K=m^2 labels per particle. Entropies in bits. Flat = all phases zero.
+  m    K     S_flat  S_rand_mu  S_rand_sd   purity_mu   E[purity]         4/K    log2(K)
+  2    4   1.622556   1.638770   0.012492   0.3755171   0.3750000   1.0000000   2.000000
+  3    9   2.205668   2.688454   0.115959   0.1933725   0.1934156   0.4444444   3.169925
+  5   25   2.675685   4.049519   0.090287   0.0783382   0.0784000   0.1600000   4.643856
+  9   81   2.982834   5.686983   0.059316   0.0257563   0.0261647   0.0493827   6.339850
+ 13  169   3.097458   6.704389   0.052237   0.0129503   0.0129197   0.0236686   7.400879
+Two-digit tensor product at m=2: entropy addition and purity multiplication verified.
+
+Independent +/-1 phases, exact integer enumeration on both particles.
+m=2: all 256 pairs of sign lists, mean purity=0.375000000
+m=3: all 262144 pairs of sign lists, mean purity=0.193415638
+
+Same +/-1 list on both particles, exact enumeration vs. rectangle parity.
+m=2: all 16 shared sign lists, 100 even rectangles, mean purity=0.390625000
+m=3: all 512 shared sign lists, 1305 even rectangles, mean purity=0.198902606

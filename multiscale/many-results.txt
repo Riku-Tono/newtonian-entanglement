@@ -1,0 +1,24 @@
+Collinear Newtonian flow, G=1, m=(2,3,5), x=(-2,0,3), p=0.
+     t  isolated   min|det S_ai|   max leakage   min sv(edge)   rank(3D)
+ 0.125         1     1.30984e-08      2.46e-12    4.82234e-05          6
+ 0.125         2     4.19526e-07      2.65e-12    1.03351e-05          6
+ 0.125         3     1.30984e-08      4.75e-13    1.62061e-04          6
+ 0.250         1     2.13377e-07      3.85e-13    3.85618e-04          6
+ 0.250         2     6.75598e-06      4.20e-13    8.07604e-05          6
+ 0.250         3     2.13377e-07      7.13e-14    1.28104e-03          6
+ 0.500         1     3.67743e-06      4.30e-14    3.06349e-03          6
+ 0.500         2     1.10925e-04      5.88e-14    5.88699e-04          6
+ 0.500         3     3.67718e-06      9.30e-15    9.89430e-03          6
+
+Three local alphabets of size K=25 over F_5^2. Same map and weights.
+phase          Schmidt ranks       S_i / log2(K)
+constant           [1, 1, 1]       0.000000 0.000000 0.000000
+isolate 1        [1, 25, 25]       0.000000 1.000000 1.000000
+isolate 2        [25, 1, 25]       1.000000 0.000000 1.000000
+isolate 3        [25, 25, 1]       1.000000 1.000000 0.000000
+one chirp       [25, 25, 25]       1.000000 1.000000 1.000000
+
+N=2,...,10. Checked 59566 symmetric cut values on the 1/4 grid.
+N=7. Checked 392 disjoint ordered minors exactly. det(W0)=-4/3.
+N=3. Reconstructed 34481 feasible triples out of 68921 grid points.
+PASS. Finite checks only. No semiclassical entropy limit computed.

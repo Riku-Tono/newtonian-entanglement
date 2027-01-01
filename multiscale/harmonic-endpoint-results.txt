@@ -1,0 +1,38 @@
+Finite identities and counting checks. No continuum entropy limit test.
+Harmonic flow. K=B(-t) A(-t)^(-1), S=J^T K.
+ omega  omega*t/pi     |tr K|   ||S-S^T||  ||K'||_F   ||a|| ||b||
+  0.80       -1.50   5.77e-15    8.16e-15   3.920545     3.920545
+  1.00       -0.50   1.67e-16    2.36e-16   1.193513     1.193513
+  1.00        0.00   0.00e+00    0.00e+00   0.500000     0.500000
+  1.00        0.50   1.67e-16    2.36e-16   1.193513     1.193513
+  1.70        1.50   5.77e-15    8.16e-15   4.532203     4.532203
+  0.80        2.00   7.81e-16    1.10e-15   5.254802     5.254802
+  1.70        2.50   3.23e-14    4.57e-14   1.674196     1.674196
+
+Gaussian average on symmetric 2x2 matrices. 32^3 Hermite nodes.
+    h   ||sym(x y^T)||   phase error     quadrature         formula
+ 0.40      0.326266762      2.22e-15    0.7170166263    0.7170166263
+ 0.20      0.326266762      2.22e-15    0.2643120147    0.2643120147
+ 0.30      0.000000000      0.00e+00    1.0000000000    1.0000000000
+ 0.15      0.200000000      8.88e-16    0.4111122905    0.4111122905
+Discrete difference law: squared modulus 0.5954645988, pair sum 0.5954645988.
+
+Small singular value test, seed=20270101. Frobenius norms.
+  R/r    h     pairs  max ||xy^T||/((R/r)h)   bound
+  1.0 1.250e-01   1024           1.32249288          5
+  2.0 9.766e-04   1024           1.14706991          5
+  8.0 1.526e-05   1024           1.11740853          5
+ 32.0 9.537e-07   1024           1.07985103          5
+
+Powers of delta, h=delta^2. Three counts and the h^2 tube cost.
+  I: delta^6 / h^2 = h^1
+ II: delta^6 / h^2 = h^1
+III: delta^6 / h^2 = h^1
+
+Finite grid, delta=1/m. Each entry is uniform on j*delta, |j|<=floor(m/2).
+The grid is a counting model, not an assertion about a pure quantum state.
+ m       pairs     exact   norm<=h   Pr(exact)/delta^6   Pr(norm<=h)/delta^6
+ 3      531441     20369     79649          27.9410151           109.2578875
+ 5   244140625    841777   2706433          53.8737280           173.2117120
+ 7 13841287201   7499617  23611345          63.7456927           200.6931211
+ 9 282429536481  43160225 121993745          81.2135778           229.5527537

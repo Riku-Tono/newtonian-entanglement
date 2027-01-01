@@ -1,18 +1,27 @@
 # ニュートン重力と量子もつれの対数発散
 
-**日本語** · [English](README.md) · [第II部 PDF](ja/output/pdf/phase.pdf) · [第III部 PDF](ja/output/pdf/noise.pdf) · [再現用ZIP](releases/entanglement-repro-ja.zip?raw=true) · [SHA-256](releases/SHA256SUMS.txt)
+**日本語** · [English](README.md) · [再現用ZIP](releases/entanglement-repro-ja.zip?raw=true) · [実行手順](#数値検算を再現する) · [SHA-256](releases/SHA256SUMS.txt) · [第I〜VI部の案内](ja/multiscale/README.md)
 
 初めにもつれていない二粒子が、ニュートン引力のもとでどれだけもつれるかを調べます。初期波束の位置、運動量、重みをそろえたまま、**位相だけで、もつれの増え方をどこまで変えられるでしょうか。**
 
-[第II部](ja/multiscale/phase.md)では、対数発散の係数として **0から1までのすべての値** を実現できる波束配置を構成します。初期状態の古典極限は、どの位相でも同じ標準ガウス分布です。[第III部](ja/multiscale/noise.md)では、その位相に独立なガウス誤差を加え、発散係数が変わる場合と、係数は同じでもエントロピーが一定のビット数だけ増える場合を調べます。
+[第II部](ja/multiscale/phase.md)では、正の時刻を先に選ぶと、対数発散の係数として **0から1までのすべての値** を実現できる波束配置を構成します。どの位相でも初期状態の古典極限は同じ標準ガウス分布です。続く各部では、位相に誤差を加えたり、観測時刻、力の種類、粒子数を変えたりして、この結論がどこまで成り立つかを調べます。
+
+| 問い | 研究稿 | PDF |
+|---|---|---|
+| 初期の位置と運動量をどれだけ細かく読めば、もつれを予測できるか | [第I部　尺度別の情報量](ja/multiscale/law.md) | — |
+| 同じ配置から位相だけでどこまで変えられるか | [第II部　ニュートン二体](ja/multiscale/phase.md) | [本文](ja/output/pdf/phase.pdf) |
+| 消えていく位相誤差が半ビットの差を残すのはいつか | [第III部　ガウス誤差](ja/multiscale/noise.md) | [本文](ja/output/pdf/noise.pdf) |
+| 一度準備した状態で、どの時刻でも係数を0に保てるか | [第IV部　調和二体](ja/multiscale/harmonic.md) · [補遺4](ja/multiscale/harmonic-return.md) | [本文](ja/output/pdf/harmonic.pdf) · [最新の下界](ja/output/pdf/harmonic-return.pdf) |
+| 力の種類や向きが変わると、係数の上限はどう変わるか | [第V部　古典流のランク](ja/multiscale/universality.md) | [本文](ja/output/pdf/universality.pdf) |
+| 三粒子のうち一つだけ係数を0にできるか | [第VI部　多粒子の分割](ja/multiscale/many.md) · [補遺](ja/multiscale/many-symmetric.md) | [本文・補遺](ja/output/pdf/many.pdf) |
 
 > 2027年1月1日付の研究稿です。専門家による査読、形式検証、先取性の確認は未実施です。付属コードは有限模型や古典軌道を検算します。連続系の極限は原稿で解析的に扱います。
 
-**版について**　v1.1.0 は第I部から第III部までを収録しています。この版の引用には、下のバッジに表示されたDOIをお使いください。
+**版について**　この作業版と再現用ZIPは第I〜VI部を収録しています。下のDOIは第I〜III部を収録した正式版 v1.1.0 のものです。第IV〜VI部を参照する場合は、使用したGitHubコミットを明記してください。
 
 [**v1.1.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.1.0) [![DOI 10.5281/zenodo.25858813](https://zenodo.org/badge/DOI/10.5281/zenodo.25858813.svg)](https://doi.org/10.5281/zenodo.25858813) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765)
 
-## 何を固定し、何を変えたか
+## 第II部で何を固定し、何を変えたか
 
 三次元で区別できる二粒子を考え、各質量と重力定数を1とします。短距離補正を加えず、純粋な積状態から始めます。無次元のプランク定数を $h$、時刻 $t$ における粒子1の縮約状態のフォン・ノイマンエントロピーを $S_1(h,t)$ ビットとします。
 
@@ -36,6 +45,27 @@ $$
 
 §8 では $c<1$ のとき、任意の非負の $f(h)=o(L)$ に対し、雑音の強度を事前に調整して**無雑音時からの増分**を平均絶対誤差 $o(1)$ ビットで $f(h)$ に合わせます。無雑音時のエントロピーは別に残ります。
 
+## 第IV部　いつ観測するか
+
+二粒子をばねで結び、初期状態を一度だけ準備します。[第IV部の定理1](ja/multiscale/harmonic.md)では、例えば **0を除くすべての有理時刻で、同じ初期状態族から係数0を実現** できます。有理数の集合は長さがゼロです。同じ状態族でも、ほとんどすべての時刻には正の下界がかかります。
+
+三次元、等質量、外部トラップなしの調和二体で、初期純粋積と一様有界な二次モーメントを仮定します。各粒子の初期Husimi分布を一辺 $h^\alpha$ のセルに分け、セル番号のエントロピーを $L$ で割った極限を情報量曲線と呼びます。
+
+| 両粒子の情報量曲線 | 先に指定した可算個の非零時刻で共通に選べる係数 | 状態族を固定したときのほぼ全時刻での下界 |
+|---|---|---|
+| 第II部と同じ $6(\alpha-1/3)_+$ | $[0,1]$ | $13/36$ |
+| 最大情報量 $6\alpha$ | $[0,3]$ | **$13/12$** |
+
+右列は [補遺4 §§1, 8](ja/multiscale/harmonic-return.md) が与える **二進列での下極限** $\liminf_{n\to\infty} S_1(2^{-n},t)/n$ の下界です。例外となる零集合を除き、通常の極限があれば同じ下界が従います。最良の下界、全実数 $h\downarrow0$ での下極限、ニュートン重力での同様の評価は未解決です。
+
+本文PDFは追記前の版です。最大情報量での下界を追うには [本文](ja/output/pdf/harmonic.pdf) → [補遺1](ja/output/pdf/harmonic-midpoint.pdf) → [補遺2](ja/output/pdf/harmonic-gram.pdf) → [補遺3](ja/output/pdf/harmonic-endpoint.pdf) → [補遺4](ja/output/pdf/harmonic-return.pdf) の順にお読みください。
+
+## 第V部と第VI部　力の向きと粒子数
+
+**一軸だけをばねで結ぶとどうなるか。** [第V部](ja/multiscale/universality.md)では、標準ガウスの古典極限と第II部の情報量曲線を固定し、§1の正則性やモーメントの条件の下で、古典流の微分から係数の上限を求めます。一軸のばねでは相対運動の半周期後に $2/3$、一周期後に $1/3$ です。三軸を同じばねで結ぶと両方とも1です。ニュートン重力、クーロン力、等方的な調和力、湯川型の力では、非零の相互作用と各固定時刻 $t\ne0$ に対し、位相だけで $[0,1]$ を実現する配置があります。
+
+**三粒子で $(1,1,0)$ を作れるか。** [第VI部](ja/multiscale/many.md)では、各粒子と残り二粒子の間の係数を並べます。正の時刻を先に選び、十分に離れた三粒子が一直線上で静止するある古典初期点に集中させます。粗い尺度の条件 $(H_s)$、$0<s\le1$ の下で、同じ配置から位相だけで $[0,s]^3$ 内の三角不等式を満たすすべての点を実現します。$s=1$ なら $(1,1,0)$ もその一つです。標準ガウスの古典極限で同じ全域が得られるかは未解決です。[一般の粒子数の補遺](ja/multiscale/many-symmetric.md)は正則性と微分条件の下で、全分割の上限の同時達成と、置換対称な係数の範囲を扱います。
+
 ## 数値検算を再現する
 
 ソース一式または展開した ZIP 内で、[reproduce.py](reproduce.py) のあるディレクトリから実行します。確認環境は **Python 3.14.11、NumPy 2.5.5、SciPy 1.18.1** です。依存パッケージは [requirements.txt](requirements.txt) で固定しています。インストール後の計算に外部データや通信は不要です。
@@ -48,6 +78,8 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -B reproduce.py
 ```
 
+`py -3.14` がPythonを見つけられない場合は、1行目の `py -3.14` を `& "Python 3.14のpython.exeのフルパス"` に置き換えてください。
+
 **macOS · Linux**
 
 ```bash
@@ -56,10 +88,17 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-最後に `PASS  4/4` と表示されれば、4本の内部検査と参照出力の照合が完了しています。数値は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版 v1.0.0 のZIPでは `PASS  3/3` が正常です。
+最後に `PASS  11/11` と表示されれば、11本の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。正式版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
 
 | 検算コード | 確認する例 | 参照出力 |
 |---|---|---|
+| [第IV部](multiscale/harmonic_checks.py) | ガウス状態の純度を2通りで計算し、有限模型で位相を全探索 | [全出力](multiscale/harmonic-results.txt) |
+| [補遺1](multiscale/harmonic_midpoint_checks.py) | 二時刻の変位と差分の誤差 | [全出力](multiscale/harmonic-midpoint-results.txt) |
+| [補遺2](multiscale/harmonic_gram_checks.py) | 有限Weyl模型、三時刻の相関と特異値 | [全出力](multiscale/harmonic-gram-results.txt) |
+| [補遺3](multiscale/harmonic_endpoint_checks.py) | 対称行列上のガウス平均と格子点の数え上げ | [全出力](multiscale/harmonic-endpoint-results.txt) |
+| [補遺4](multiscale/harmonic_return_checks.py) | シュミット成分の重なりと下界に使う指数の計算 | [全出力](multiscale/harmonic-return-results.txt) |
+| [第V部](multiscale/universality_checks.py) | 古典流12例、一軸ばねの半周期と一周期の違い | [全出力](multiscale/universality-results.txt) |
+| [第VI部](multiscale/many_checks.py) | 有限模型で $(1,1,0)$ に対応するランク $(25,25,1)$ を確認。格子上の34,481個の許容点を再構成 | [全出力](multiscale/many-results.txt) |
 | [位相ノイズ](multiscale/noise_checks.py)（第III部） | 法9の全 $9^4$ 長方形で平均純度の式を照合。法25、81、225でエントロピー比を検算し、増分の母平均の上下界と標本値を比較 | [全出力](multiscale/noise-results.txt) |
 | [有限模型](multiscale/finite_checks.py) | 法127の一様入力で、位相一定なら0ビット、粒子1に二次位相を加えると6.988685ビット | [全出力](multiscale/finite-results.txt) |
 | [検証ノートの計算](log/verification/entropy_checks.py) | 六体の短時間評価、古典流の変分、円軌道、有限行列の位相平均 | [全出力](log/verification/entropy-results.txt) |
@@ -69,7 +108,7 @@ python3.14 -m venv .venv
 
 ### 第III部の補足検算
 
-以下の3本は標準の4件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
+以下の3本は標準の11件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
 
 | 引数 | 内容 |
 |---|---|
@@ -79,7 +118,7 @@ python3.14 -m venv .venv
 
 CSVは数値として比較してください。今回の再計算では全84条件で、保存値との絶対差は最大 $1.78\times10^{-15}$ でした。
 
-## 研究稿の読み方
+## 第I〜III部の詳しい読み方と関連資料
 
 | 読みたい内容 | 資料 |
 |---|---|

@@ -1,0 +1,25 @@
+Classical 3D flow. Max entry errors vs. complex step or expm, and symplectic form.
+case                  A B C D        q/6     direct        sym
+Newton -1/r           6 6 6 6   1.000000   4.98e-14   2.22e-15
+Coulomb +1/r          6 6 6 6   1.000000   4.97e-14   8.88e-16
+Yukawa -exp(-.7r)/r   6 6 6 6   1.000000   1.81e-13   4.44e-15
+Linear +r             6 6 6 6   1.000000   1.41e-13   2.30e-15
+Power +r^4/8          6 6 6 6   1.000000   6.26e-14   6.88e-15
+axes=3 m=1,1 t=1pi    3 6 6 3   1.000000   6.66e-16   1.11e-16
+axes=3 m=2,3 t=1pi    6 6 6 6   1.000000   4.44e-16   2.67e-16
+axes=1 m=2,3 t=1pi    6 2 2 6   0.666667   4.44e-16   2.67e-16
+axes=0 m=2,3 t=2pi    6 0 0 6   0.000000   4.44e-16   0.00e+00
+axes=1 m=2,3 t=2pi    6 1 1 6   0.333333   7.67e-16   7.92e-32
+axes=2 m=2,3 t=2pi    6 2 2 6   0.666667   7.67e-16   7.92e-32
+axes=3 m=2,3 t=2pi    6 3 3 6   1.000000   7.67e-16   7.92e-32
+
+Short-time singular values. Max relative errors, fast and slow groups.
+t=0.1000  3.838e-03  2.196e-03
+t=0.0500  9.605e-04  5.500e-04
+t=0.0250  2.402e-04  1.376e-04
+t=0.0125  6.005e-05  3.440e-05
+
+One-axis period. Integer digits with local phases exp(2 pi i qx qy / M).
+M=2  K=64  Schmidt rank=4  purity=0.250000000
+M=3  K=729  Schmidt rank=9  purity=0.111111111
+PASS. Finite checks only, no continuous entropy limit computed.

@@ -9,6 +9,27 @@
 - [第III部　ニュートン二体と初期位相の誤差](noise.md)（[PDF](../output/pdf/noise.pdf)）　共通格子上で独立なガウス誤差を加え、発散係数とビット差の変化を分けて証明する。§7 に[有限模型の検算](../../multiscale/noise_checks.py)と[結果](../../multiscale/noise-results.txt)の読み方を示す。
 - [有限模型の検算コード](../../multiscale/finite_checks.py) と [出力](../../multiscale/finite-results.txt)　位相で結果が変わる機構と、平均と最小値を交換できない例の独立点検。
 
+## 観測時刻と相互作用
+
+- [第IV部　調和相互作用](harmonic.md)（[本文PDF](../output/pdf/harmonic.pdf)）　可算個の非零時刻を先に選ぶと、一つの初期状態族で共通の係数を実現できる。本文PDFは下記の追記前の版。
+- [第V部　相互作用ポテンシャルと古典流のランク](universality.md)（[PDF](../output/pdf/universality.pdf)）　§1に上端の公式と可算時刻での達成、§§2–3に中心力の例、§14に一軸ばねの比較がある。
+
+第IV部の下界は三次元で両粒子の初期情報量曲線が最大のとき、次の順に改善された。対象はほとんどすべての時刻での $\liminf_{n\to\infty} S_1(2^{-n},t)/n$。最新の仮定は補遺4の§1、他の曲線への拡張は§8を参照。
+
+| 第IV部 | 手法 | 下界 | PDF |
+|---|---|---|---|
+| [本文](harmonic.md) | 純度の時間平均 | $1/2$ | [本文](../output/pdf/harmonic.pdf) |
+| [補遺1](harmonic-midpoint.md) | 二時刻の比較 | $2/3$ | [補遺1](../output/pdf/harmonic-midpoint.pdf) |
+| [補遺2](harmonic-gram.md) | 三時刻の相関と小さい特異値 | $3/4$ → $9/10$ | [補遺2](../output/pdf/harmonic-gram.pdf) |
+| [補遺3](harmonic-endpoint.md) | 対称行列上の積分 | $1$ | [補遺3](../output/pdf/harmonic-endpoint.pdf) |
+| [補遺4](harmonic-return.md) | 短時間のシュミット成分の重なり | **$13/12$** | [補遺4](../output/pdf/harmonic-return.pdf) |
+
+## 多粒子の分割を同時に扱う研究草稿
+
+- [第VI部　ニュートン多体系で複数の分割を同時に制御する](many.md)（[本文・補遺 PDF](../output/pdf/many.pdf)）　三粒子の共線静止初期点と粗い尺度の条件を固定すると、位相だけで三角不等式を満たす立方体内の全域を達成する。§8 に配分公式、§9 に一点集中を緩めた例がある。標準ガウスでの非対称な全域は未解決。
+- [補遺　全分割の同時上端と置換対称な係数領域](many-symmetric.md)　任意の粒子数で、古典極限の正則性と流れの微分条件の下、初期情報量曲線ごとの同時上端と、分割の大きさごとの平均の全域を求める。
+- [検算コード](../../multiscale/many_checks.py) と [出力](../../multiscale/many-results.txt)　古典変分、有限模型の5頂点、対称列の公式、七粒子の小行列式、三粒子の配分を検査する。作業版の標準検算11件に含まれる。
+
 ## 第III部の改訂箇所
 
 Claudeによる5件の指摘を[個別に検証した](noise-revision.md)。主な変更は §2 の共通格子の条件、§5.3 の有限段の誤差上界、§7.1 の母平均と標本の比較である。
