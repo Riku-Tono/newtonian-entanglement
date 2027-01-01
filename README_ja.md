@@ -8,9 +8,9 @@
 
 > 2027年1月1日付の研究稿です。専門家による査読、形式検証、先取性の確認は未実施です。付属コードは有限模型や古典軌道を検算します。連続系の極限は原稿で解析的に扱います。
 
-**版について**　現在のZIPは第III部を含みます。公開済みの v1.0.0 とその個別DOIは第II部までに対応します。
+**版について**　v1.1.0 は第I部から第III部までを収録しています。この版の引用には、下のバッジに表示されたDOIをお使いください。
 
-[**v1.0.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.0.0) [![DOI 10.5281/zenodo.25857766](https://zenodo.org/badge/DOI/10.5281/zenodo.25857766.svg)](https://doi.org/10.5281/zenodo.25857766) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765)
+[**v1.1.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.1.0) [![DOI 10.5281/zenodo.25858813](https://zenodo.org/badge/DOI/10.5281/zenodo.25858813.svg)](https://doi.org/10.5281/zenodo.25858813) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765)
 
 ## 何を固定し、何を変えたか
 

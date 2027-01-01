@@ -8,9 +8,9 @@ Two initially unentangled particles evolve under Newtonian attraction. Keep the 
 
 > Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
 
-**Versions** · The current ZIP includes Part III. The archived release and its version-specific DOI below cover Parts I and II.
+**Versions** · The v1.1.0 release includes Parts I–III. To cite this release, use the version-specific DOI shown on the badge below.
 
-[**v1.0.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.0.0) [![DOI 10.5281/zenodo.25857766](https://zenodo.org/badge/DOI/10.5281/zenodo.25857766.svg)](https://doi.org/10.5281/zenodo.25857766) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765)
+[**v1.1.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.1.0) [![DOI 10.5281/zenodo.25858813](https://zenodo.org/badge/DOI/10.5281/zenodo.25858813.svg)](https://doi.org/10.5281/zenodo.25858813) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765)
 
 ## What stays fixed and what varies
 
