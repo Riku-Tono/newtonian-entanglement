@@ -5,8 +5,8 @@
       "name": "Riku Tono"
     }
   ],
-  "version": "v1.4.0",
-  "description": "<p>Part VI, Addenda 2–5 examine three equal masses in the standard Gaussian classical limit. Under the stated initial conditions the third entropy can diverge even when its logarithmic coefficient is zero. The rate bound concerns a specific construction. The general question of arbitrarily slow divergence remains open.</p><p>第VI部補遺2〜5は等質量三体の標準ガウス極限を扱います。所定の初期条件では、第三粒子の係数をゼロにしてもエントロピーは発散します。特定の構成で速度を評価し、一般の場合に任意に遅い発散が可能かは未解決です。</p><p>Research drafts awaiting expert review. The checks cover finite models and classical calculations. 付属コードは連続極限を検証するものではありません。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.4.0/README.md\">English guide</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.4.0/README_ja.md\">日本語版</a></p>",
+  "version": "v1.5.0",
+  "description": "<p>The synthesis compares attainable coefficients at fixed classical limits and fixed information curves for a regular Newtonian pair. It studies attainability, large deviations and the predictive limits of phase autocorrelations on a common three-body layout.</p><p>統合稿では、正則なニュートン二体で、古典極限を固定する場合と情報量曲線まで固定する場合を比較します。三体では同じ配置で到達域、大偏差、自己相関による予測の限界を扱います。</p><p>Research drafts awaiting expert review. The checks cover finite models and classical calculations. 付属コードは連続極限を検証するものではありません。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.5.0/README.md\">English guide</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.5.0/README_ja.md\">日本語版</a></p>",
   "upload_type": "software",
   "license": "cc-by-4.0"
 }

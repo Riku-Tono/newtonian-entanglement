@@ -9,6 +9,22 @@ Updated 2 January 2027. This draft follows the [earlier research note](../log/ve
 - [Part III. Initial phase errors in the Newtonian two-body problem](noise.md) ([PDF](../output/pdf/noise.pdf)) studies independent Gaussian phase errors on the common lattice. Section 7 explains the [finite-model checks](noise_checks.py) and [results](noise-results.txt).
 - [Finite-model checks](finite_checks.py) and [output](finite-results.txt) independently illustrate how phases change the outcome and why minimization and averaging need not commute.
 
+## Attainability, typicality and prediction on one wave-packet layout
+
+[Synthesis](../ja/multiscale/three-way.md) · [PDF](../ja/output/pdf/three-way.pdf) · [Figure](../ja/multiscale/three-way-map.png) · [Finite checks](three_way_checks.py) · [Reference output](three-way-results.txt)
+
+How much initial information do we fix? Sections 2–4 consider two particles in three dimensions under Newtonian gravity, starting from pure product states with uniformly bounded second moments. Assume that almost every classical trajectory is regular up to a positive time chosen in advance. The draft derives a range of $[0,3]$ for the logarithmic entanglement coefficient at fixed classical limits. Fixing both information curves to $6(\alpha-1/3)_+$ narrows it to $[0,1]$.
+
+Sections 5–11 use a single layout for three equal masses with pure product inputs, standard Gaussian classical limits, the same information curves and equal packet counts across particles.
+
+| Question | Result for this layout |
+|---|---|
+| What can we reach by choosing phases? | Every triple in the unit cube satisfying the triangle inequalities. |
+| What happens under independent uniform phases? | The coefficients concentrate at $(1,1,1)$. The distinct triples $(1,1,1/2)$ and $(1/2,1/2,1/2)$ have the same large deviation rate. |
+| What can phase autocorrelations predict? | Identical autocorrelations at every lag within each packet group can give $(1,1,z)$ for any $z$ from 0 to 1. |
+
+The three-body argument relies on the simultaneous exchange lemma in Part VI, Addendum 2. The exact two-body upper endpoint with positive mass on collision trajectories and the full asymmetric region for four or more particles remain open.
+
 ## Part VI, Addenda 2–5 · Can entropy diverge with a zero logarithmic coefficient?
 
 Three distinguishable particles of equal mass start in a pure product state and evolve under Newtonian gravity. Fix a positive observation time in advance. Each initial distribution has a standard Gaussian classical limit and the information curve of Part II. Write $S_i$ for the entropy in bits of particle $i$ against the other two and $L=\log_2(1/h)$. Together, the draft arguments in Addenda 2 and 3 give a family with

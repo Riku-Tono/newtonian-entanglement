@@ -1,0 +1,11 @@
+Grid 1/40: 68921 points, 34481 feasible, 2461 with d=0
+All feasible q on grid and boundary mixtures agree.
+x, d, q*, J(q*^(1/6)) in nats per label
+(1, 1, 0.5)  0.50  0.50  1.149942815
+(0.5, 0.5, 0.5)  0.50  0.50  1.149942815
+(1, 0.75, 0.75)  0.50  0.50  1.149942815
+(1, 0.5, 0.5)  0.00  1.00  inf
+q=0.5: equal 1.149942815, unequal 1.264337000
+F_7 reflection: same periodic and zero-extended correlations, 110 -> 111
+Parent flags: 12 triples, 128 assignments, 16 records, p=0.166666667, max width=0.833333333
+PASS (finite checks only)

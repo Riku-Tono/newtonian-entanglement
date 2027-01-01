@@ -6,7 +6,7 @@ Two initially unentangled particles evolve under Newtonian attraction. Keep the 
 
 For any one positive time chosen in advance, [Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. The subsequent papers ask how the answer changes with phase noise, observation time, the interaction and the number of particles.
 
-**v1.4.0 · Three-body entanglement with a vanishing logarithmic coefficient**　Part VI, Addenda 2–5 examine three equal masses in the standard Gaussian classical limit. Under the stated initial conditions the third entropy can diverge even when its logarithmic coefficient is zero. The rate bound concerns a specific construction. The general question of arbitrarily slow divergence remains open.
+**v1.5.0 · Attainability, typicality and prediction**　The synthesis compares attainable coefficients at fixed classical limits and fixed information curves for a regular Newtonian pair. It studies attainability, large deviations and the predictive limits of phase autocorrelations on a common three-body layout.
 
 > Research drafts awaiting expert review and formal verification. The checks cover finite models and classical calculations. The continuum arguments are in the manuscripts. Parts I–III are bilingual. Later manuscripts are in Japanese with English guides.
 
@@ -26,6 +26,7 @@ For any one positive time chosen in advance, [Part II](multiscale/phase.md) cons
 | Can the classical flow predict entanglement near collisions? | [X. Predictions for states concentrating at collision](ja/multiscale/kepler.md) | [Paper](ja/output/pdf/kepler.pdf) |
 | Do finitely many initial statistics suffice? | [XI. Limits of prediction from initial statistics](ja/multiscale/obstruction.md) | [Paper](ja/output/pdf/obstruction.pdf) |
 | Can entropy diverge when the coefficient vanishes? | [VI, Addenda 2–5](ja/multiscale/gaussian-swap.md) · [Growth rates](ja/multiscale/gaussian-slow.md) | [Construction](ja/output/pdf/gaussian-swap.pdf) · [Divergence](ja/output/pdf/gaussian-divergence.pdf) |
+| How do attainable and typical values relate to prediction? | [Synthesis](ja/multiscale/three-way.md) | [Paper](ja/output/pdf/three-way.pdf) |
 
 <details>
 <summary>Illustrated map of the original questions (Japanese)</summary>
@@ -38,11 +39,28 @@ The green path became Part VII and the red path became Parts VIII–XI. The labe
 
 ## Releases and citation
 
+- [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) Attainability, typicality and prediction
 - [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) Three-body entanglement with a vanishing logarithmic coefficient
 - [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) Typical phases and limits of prediction
 - [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) Parts I–VI, revised Part V · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
 
 [DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)
+
+## Attainability, typicality and prediction on one wave-packet layout
+
+[Synthesis](ja/multiscale/three-way.md) · [PDF](ja/output/pdf/three-way.pdf) · [Figure](ja/multiscale/three-way-map.png) · [Finite checks](multiscale/three_way_checks.py) · [Reference output](multiscale/three-way-results.txt)
+
+How much initial information do we fix? Sections 2–4 consider two particles in three dimensions under Newtonian gravity, starting from pure product states with uniformly bounded second moments. Assume that almost every classical trajectory is regular up to a positive time chosen in advance. The draft derives a range of $[0,3]$ for the logarithmic entanglement coefficient at fixed classical limits. Fixing both information curves to $6(\alpha-1/3)_+$ narrows it to $[0,1]$.
+
+Sections 5–11 use a single layout for three equal masses with pure product inputs, standard Gaussian classical limits, the same information curves and equal packet counts across particles.
+
+| Question | Result for this layout |
+|---|---|
+| What can we reach by choosing phases? | Every triple in the unit cube satisfying the triangle inequalities. |
+| What happens under independent uniform phases? | The coefficients concentrate at $(1,1,1)$. The distinct triples $(1,1,1/2)$ and $(1/2,1/2,1/2)$ have the same large deviation rate. |
+| What can phase autocorrelations predict? | Identical autocorrelations at every lag within each packet group can give $(1,1,z)$ for any $z$ from 0 to 1. |
+
+The three-body argument relies on the simultaneous exchange lemma in Part VI, Addendum 2. The exact two-body upper endpoint with positive mass on collision trajectories and the full asymmetric region for four or more particles remain open.
 
 ## Part VI, Addenda 2–5 · Can entropy diverge with a zero logarithmic coefficient?
 
@@ -142,7 +160,7 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The final line `PASS  24/24` means that all 24 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
+The final line `PASS  25/25` means that all 25 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
 
 Two columns in Part IV allow for roundoff amplified by division by small quantities. Different linear algebra libraries can produce different integer witnesses for the rank tests. Each certificate must give a residual bound below 1.
 
@@ -161,6 +179,7 @@ Two columns in Part IV allow for roundoff amplified by division by small quantit
 | [VI.4D](multiscale/gaussian_slow_rigidity.py) | Rank certificate for common bases | [Report](multiscale/gaussian-slow-rigidity-results.txt) |
 | [VI.5](multiscale/gaussian_arith_rank.py) | Rank certificate for algebraic endpoints | [Report](multiscale/gaussian-arith-rank-results.txt) |
 | [VI.5a](multiscale/gaussian_arith_checks.py) | Elimination identities | [Report](multiscale/gaussian-arith-check-results.txt) |
+| [Synthesis / 統合稿](multiscale/three_way_checks.py) | Three-body geometry and phase costs | [Report](multiscale/three-way-results.txt) |
 | [Part IV](multiscale/harmonic_checks.py) | Two evaluations of Gaussian purity and an exhaustive phase sum in a finite model. | [Report](multiscale/harmonic-results.txt) |
 | [Addendum 1](multiscale/harmonic_midpoint_checks.py) | Two-time displacements and secant errors. | [Report](multiscale/harmonic-midpoint-results.txt) |
 | [Addendum 2](multiscale/harmonic_gram_checks.py) | Finite Weyl model, three-time correlations and singular values. | [Report](multiscale/harmonic-gram-results.txt) |
@@ -177,13 +196,13 @@ Two columns in Part IV allow for roundoff amplified by division by small quantit
 
 ### Independent checks for Part IV, Addendum 4
 
-Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 24 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
+Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 25 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
 
 The checks cover five Gaussian examples, eight states in a finite Weyl model modulo 13, and seven short-time geometry settings with 200 samples each. The uniform continuum estimate (13) and the lower bounds for almost every time rely on the analytical proof.
 
 ### Additional checks for Part III
 
-Run these separately from the 24 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
+Run these separately from the 25 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
 
 | Arguments | Calculation |
 |---|---|
