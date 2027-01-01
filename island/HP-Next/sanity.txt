@@ -1,0 +1,7 @@
+output 1 rows 1800 max numerical discrepancy < 1e-10, exact upper 0.10364376799419663
+output 2 rows 252 max numerical discrepancy < 1e-10, exact upper 0.11770315466974188
+lookup all 65536 Boolean truth tables on 4 bits passed
+exact first-moment correction in 1995 scalar cases passed
+Scalar checks passed. For q >= 2^100000000:
+sqrt(q) R1 > 3989753/8000000 > 0.498719; sqrt(q) R2 < 0.498679
+liminf sqrt(q) R1 >= 199507/400000 > 0.498767

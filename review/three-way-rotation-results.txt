@@ -1,0 +1,11 @@
+rank L_H = 5   zz component of L_H1 p = 1/27
+rank K0 = 10  rank with obstruction = 11
+coefficient in row 6 = 1/4860
+columns of K0, then obstruction (1-based) [1, 2, 3, 4, 6, 7, 8, 9, 10, 12]
+rows (1-based) [2, 3, 4, 5, 7, 9, 20, 21, 23, 25, 27]
+determinant = -1369/214990848000000000000000000000
+K0, K1, K2 from variational recurrence: PASS
+paired K0 ranks (coincident, independently rotated) = 16 18
+rows of a nonzero 18 by 18 minor (1-based) [2, 3, 5, 7, 9, 20, 21, 23, 25, 27, 38, 39, 41, 45, 56, 57, 59, 63]
+paired determinant = -1369/2972033482752000000000000000000000000000000
+PASS. Exact finite jets only.

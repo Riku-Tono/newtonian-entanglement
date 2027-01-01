@@ -2,6 +2,8 @@
 
 [日本語](../ja/review/README.md) · [Trail map](../trails/README.md) · [Synthesis](../ja/multiscale/three-way.md)
 
+**[2 January 2027 revision](three-way-revisions.md)**　P §8 explains the logarithmic factor for freely chosen weights. N §9 constructs a mixed polynomial relation when two parents are shared.
+
 On the same layout for three equal masses, independent uniform phases concentrate the coefficients near (1, 1, 1). Choosing the phases deliberately can produce (1, 1, 0). The two conclusions depend on different arguments.
 
 | Question | Where to look | Scope |

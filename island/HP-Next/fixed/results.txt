@@ -1,0 +1,33 @@
+Windows x64 / MSVC 14.44 / Python 3.14
+python -B check11.py (selected lines, exit code 0)
+fixed q=11 R2 <= 5568868152311639189839103346049/47683715820312500000000000000000 0.11678762983356658
+q=1 retained=1 time=3.628
+q=2 retained=2 time=3.628
+q=3 retained=4 time=3.628
+q=4 retained=9 time=3.628
+q=5 retained=21 time=3.628
+q=6 retained=64 time=3.628
+q=7 retained=218 time=3.631
+q=8 retained=1076 time=3.647
+q=9 retained=8104 time=3.797
+q=10 retained=114785 time=5.825
+q=11 after color 8807427 15.494
+q=11 retained=3500218 time=72.39
+total=3500218 unresolved=39311 after singletons=3022 time=134.602
+1651 711 362 186 73 26 9 2 2 0 0 0
+0 checked=429514 unconfirmed=7190 direct=7190
+1 checked=95851 unconfirmed=95655 direct=1890
+2 checked=27456 unconfirmed=27456 direct=839
+3 checked=8793 unconfirmed=8793 direct=674
+4 checked=2092 unconfirmed=2092 direct=428
+5 checked=409 unconfirmed=409 direct=192
+6 checked=82 unconfirmed=82 direct=55
+7 checked=12 unconfirmed=12 direct=12
+8 checked=6 unconfirmed=6 direct=6
+9 checked=0 unconfirmed=0 direct=0
+10 checked=0 unconfirmed=0 direct=0
+11 checked=0 unconfirmed=0 direct=0
+still needed 11286 time=163.353
+839 141 33 0 8 33 27 10 6 0 0 0
+gram remaining 1097 time=166.327
+q=11 fixed R1 > 1168/10000 passed on 1097 final bases time=214.581

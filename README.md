@@ -6,11 +6,13 @@ Two initially unentangled particles evolve under Newtonian attraction. Keep the 
 
 For any one positive time chosen in advance, [Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. The subsequent papers ask how the answer changes with phase noise, observation time, the interaction and the number of particles.
 
-**[v1.6.0 · Walk the three trails](trails/README.md)**　Follow [blue for attainable values](trails/images/blue-en.png), [green for typical behavior](trails/images/green-en.png) or [red for prediction](trails/images/red-en.png). The paths meet at the [three-body observatory](review/README.md). A detour leads to the [information recovery model](island/README.md).
+**2 January 2027 update**　[Three-body supplements P and N](review/three-way-revisions.md) add arguments on the logarithmic factor and shared parents. In [HP-All](island/HP-All/HP-All.en.md) and [HP-Next](island/HP-Next/HP-Next.en.md), at $\cos(2\tau)=4/5$, outputs 2 and 3 give lower prediction error with fixed Clifford measurements on 2–11 copies. Output 1 wins with adaptive measurements on 1–8 copies. The adaptive bounds overlap at nine.
+
+**[Walk the three trails](trails/README.md)**　Follow [blue for attainable values](trails/images/blue-en.png), [green for typical behavior](trails/images/green-en.png) or [red for prediction](trails/images/red-en.png). The paths meet at the [three-body observatory](review/README.md). A detour leads to the [information recovery model](island/README.md).
 
 [![Quantum entanglement trail map with three paths from phase design to an observatory and a side trip to an island.](trails/images/overview-en.png)](trails/README.md)
 
-> Research drafts awaiting expert review and formal verification. The checks cover finite models and classical calculations. The continuum arguments are in the manuscripts. Parts I–III are bilingual. The new supplements, review, response and HP-Rank are also available in English. Parts IV–XI and the synthesis have English guides to the Japanese manuscripts.
+> Research drafts awaiting expert review and formal verification. The checks cover finite models and classical calculations. The continuum arguments are in the manuscripts. Parts I–III are bilingual. The supplements, review, response and the main texts of HP-Rank, HP-All and HP-Next are also available in English. The technical appendices to the island notes are in Japanese. Parts IV–XI and the synthesis have English guides to the Japanese manuscripts.
 
 ## Choose a question
 
@@ -31,7 +33,7 @@ For any one positive time chosen in advance, [Part II](multiscale/phase.md) cons
 | How do attainable and typical values relate to prediction? | [Synthesis](ja/multiscale/three-way.md) | [Paper](ja/output/pdf/three-way.pdf) |
 | Can two partners choose their inputs after the draw? | [Purity estimate](review/three-way-purity.md) · [Review and response](review/three-way-response.md) | [P, Japanese](ja/output/pdf/three-way-purity.pdf) |
 | At which amplitudes can the exchange condition fail? | [Nonresonance and exceptional amplitudes](review/three-way-nonresonance.md) | [N, Japanese](ja/output/pdf/three-way-nonresonance.pdf) |
-| Does the best output for recovery also predict the coefficient best? | [HP-Newton to HP-Rank](island/README.md) | [Latest note](island/HP-Rank.en.md) |
+| Does the best output for recovery also predict the coefficient best? | [HP-Newton to HP-Next](island/README.md) | [Latest note](island/HP-Next/HP-Next.en.md) |
 
 <details>
 <summary>Illustrated map of the original questions (Japanese)</summary>
@@ -166,9 +168,9 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The final line `PASS  26/26` means that all 26 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
+The final line `PASS  28/28` means that all 28 checks passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived ZIPs end with `PASS  4/4` for v1.1.0 and `PASS  3/3` for v1.0.0.
 
-**Optional checks**　Run the same Python executable with `-B island/quick_check.py` for [nine short information recovery checks](island/README.md). The larger enumerations, C++20 checks and [separate implementation for the synthesis](review/README.md) have their own instructions.
+**Optional checks**　Run the same Python executable with `-B island/quick_check.py` for [14 short information recovery checks](island/README.md). The larger enumerations, C++20 checks and [separate implementation for the synthesis](review/README.md) have their own instructions.
 
 Two columns in Part IV allow for roundoff amplified by division by small quantities. Different linear algebra libraries can produce different integer witnesses for the rank tests. Each certificate must give a residual bound below 1.
 
@@ -187,6 +189,8 @@ Two columns in Part IV allow for roundoff amplified by division by small quantit
 | [VI.4D](multiscale/gaussian_slow_rigidity.py) | Rank certificate for common bases | [Report](multiscale/gaussian-slow-rigidity-results.txt) |
 | [VI.5](multiscale/gaussian_arith_rank.py) | Rank certificate for algebraic endpoints | [Report](multiscale/gaussian-arith-rank-results.txt) |
 | [VI.5a](multiscale/gaussian_arith_checks.py) | Elimination identities | [Report](multiscale/gaussian-arith-check-results.txt) |
+| [P §8](review/three_way_log_check.py) | Freely chosen weights, displacement integrals and harmonic sums | [Report](review/three-way-log-results.txt) |
+| [N §9](review/three_way_rotation_check.py) | Exact ranks and minors from rotation equivariance | [Report](review/three-way-rotation-results.txt) |
 | [Supplements P and N](review/three_way_proof_checks.py) | Purity integrals, finite Weyl systems, direct sums, characteristic polynomials and a frequency gap | [Report](review/three-way-proof-results.txt) |
 | [Synthesis / 統合稿](multiscale/three_way_checks.py) | Three-body geometry and phase costs | [Report](multiscale/three-way-results.txt) |
 | [Part IV](multiscale/harmonic_checks.py) | Two evaluations of Gaussian purity and an exhaustive phase sum in a finite model. | [Report](multiscale/harmonic-results.txt) |
@@ -205,13 +209,13 @@ Two columns in Part IV allow for roundoff amplified by division by small quantit
 
 ### Independent checks for Part IV, Addendum 4
 
-Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 26 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
+Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the 28 standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
 
 The checks cover five Gaussian examples, eight states in a finite Weyl model modulo 13, and seven short-time geometry settings with 200 samples each. The uniform continuum estimate (13) and the lower bounds for almost every time rely on the analytical proof.
 
 ### Additional checks for Part III
 
-Run these separately from the 26 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
+Run these separately from the 28 standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
 
 | Arguments | Calculation |
 |---|---|

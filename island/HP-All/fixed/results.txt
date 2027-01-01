@@ -1,0 +1,15 @@
+Windows x64 / MSVC 14.44 / Python 3.14
+python -B check9.py  (selected lines, exit code 0)
+fixed q=9 R2 <= 43915198747415266481298232241/347614288330078125000000000000 0.12633312329703625
+q=1 reps=2 time=0.053
+q=2 reps=5 time=0.053
+q=3 reps=14 time=0.053
+q=4 reps=45 time=0.053
+q=5 reps=172 time=0.053
+q=6 reps=875 time=0.055
+q=7 reps=6280 time=0.08
+q=8 reps=73124 time=0.499
+q=9 after color 2500259 16.134
+q=9 reps=1543074 time=17.418
+after conditioning: 15363 time=35.531
+verified q=9 fixed R1 > 316/2500 time=124.942

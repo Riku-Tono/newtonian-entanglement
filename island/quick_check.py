@@ -16,6 +16,11 @@ CASES = (
     ("adaptive/verify.py", "5"),
     ("fisher_tree.py", "1", "2", "3"),
     ("analytic/spectral.py",),
+    ("HP-All/compression_checks.py",),
+    ("HP-Next/binomial_check.py",),
+    ("HP-Next/sanity.py",),
+    ("HP-Next/adaptive/opp_upper.py",),
+    ("HP-Next/analytic/bounds.py",),
 )
 
 

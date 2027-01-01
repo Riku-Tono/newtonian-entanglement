@@ -1,0 +1,15 @@
+Windows x64 / MSVC 14.44 / Python 3.14
+python -B check10.py (selected lines, exit code 0)
+fixed q=10 R2 <= 2930624788258846601/24169921875000000000 0.12125090033038621
+q=1 retained=1 time=2.829
+q=2 retained=2 time=2.829
+q=3 retained=4 time=2.829
+q=4 retained=9 time=2.829
+q=5 retained=21 time=2.829
+q=6 retained=64 time=2.83
+q=7 retained=218 time=2.835
+q=8 retained=1089 time=2.899
+q=9 retained=8176 time=3.655
+q=10 retained=115270 time=34.384
+first unresolved=3582 after peeling=294 orientations checked=16086 direct=413 time=39.728
+verified q=10 fixed R1 > 1213/10000 time=59.778

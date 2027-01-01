@@ -1,0 +1,35 @@
+Galerkin 146 labels  worst scaled residual 28 / 2^40
+first phase 3 s
+All 10731 rank-one upper bounds passed, max p = 1068632 / 2^20
+second phase 5 s
+10000 direct checks, 10 s
+20000 direct checks, 13 s
+30000 direct checks, 17 s
+40000 direct checks, 20 s
+50000 direct checks, 23 s
+60000 direct checks, 26 s
+70000 direct checks, 29 s
+80000 direct checks, 32 s
+90000 direct checks, 36 s
+100000 direct checks, 40 s
+110000 direct checks, 44 s
+120000 direct checks, 48 s
+130000 direct checks, 52 s
+140000 direct checks, 55 s
+150000 direct checks, 59 s
+160000 direct checks, 63 s
+170000 direct checks, 67 s
+180000 direct checks, 70 s
+190000 direct checks, 74 s
+200000 direct checks, 78 s
+210000 direct checks, 82 s
+220000 direct checks, 86 s
+230000 direct checks, 90 s
+240000 direct checks, 94 s
+250000 direct checks, 98 s
+260000 direct checks, 102 s
+270000 direct checks, 106 s
+280000 direct checks, 110 s
+290000 direct checks, 114 s
+300000 direct checks, 119 s
+5538 retained, 122394775 rank tests, 305153 direct, 125 s. PASSED

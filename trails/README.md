@@ -10,7 +10,7 @@ The **coefficient c** is the limit of the entanglement entropy S divided by L = 
 
 [Part 1](../multiscale/law.md) asks how much position and momentum data reveal. In [Part 2, §8](../multiscale/phase.md), two initially unentangled particles attract each other under Newtonian gravity. Pick any positive observation time first. **On one specially chosen layout, phases alone can tune c to any value from 0 to 1.** Three trails start here.
 
-These notes describe the research drafts in v1.6.0, which await expert review. Follow the links for the assumptions and arguments. The later manuscripts are in Japanese.
+These notes describe the research drafts as of 2 January 2027, which await expert review. Follow the links for the assumptions and arguments. The later papers include Japanese appendices.
 
 ## Blue trail · What can change?
 
@@ -41,6 +41,8 @@ These notes describe the research drafts in v1.6.0, which await expert review. F
 
 **At the observatory**　All three questions meet on one three-body layout. Designed phases can give (1, 1, 0). Independent uniform phases concentrate near (1, 1, 1). Yet the two outcomes can have identical phase autocorrelations at every lag. [Synthesis, §§5, 8 and 10](../ja/multiscale/three-way.md) · [PDF](../ja/output/pdf/three-way.pdf)
 
-**On the island**　In a model of black hole information recovery, is the best output for recovering a quantum state also the best one for predicting c? The map uses the research log labels “Folder 6” for the synthesis and “Folder 7” for this application. [Three notes on information recovery](../island/README.md) compare a single use with repeated uses and ask when the measurement can depend on earlier results.
+**On the island**　In a model of black hole information recovery, is the best output for recovering a quantum state also the best one for predicting c? The map uses the research log labels “Folder 6” for the synthesis and “Folder 7” for this application. [Five notes on information recovery](../island/README.md) compare a single use with repeated uses and ask when the measurement can depend on earlier results.
 
 **Inside the observatory**　The new [purity estimate](../review/three-way-purity.md) lets two partners choose their inputs after the draw. The [exchange lemma](../review/three-way-nonresonance.md) deals with asymmetric designs and resonances. See the [guide to the arguments](../review/README.md) for the role of each assumption.
+
+**Two new stops**　Compare [eleven fixed copies with nine adaptive copies](../island/HP-Next/HP-Next.en.md) to see when bounds settle a ranking. At the observatory, read about [the logarithmic factor and shared parents](../review/three-way-revisions.md).

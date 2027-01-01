@@ -1,0 +1,9 @@
+Relaxed indicator weights, h=1, K=2*pi. Finite identity checks.
+D  windows  sum_lambda  window_sum_LB  stated_LB
+ 8        2  0.09284038  0.004094611    0.003136297
+12        3  0.09814555  0.003167273    0.002555502
+32        8  0.10549933  0.001634251    0.001420668
+64       16  0.10786984  0.000987573    0.000883581
+Weyl quadrature and lag projection (D=8,12): errors < 1e-12.
+Normalized DFT covariance errors < 1e-12. Cell lengths and harmonic sums exact.
+LB columns evaluate formulas, not sampled expectations or physical partner weights.

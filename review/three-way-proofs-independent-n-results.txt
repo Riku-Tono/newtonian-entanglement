@@ -1,0 +1,62 @@
+N1. reduced periodic orbit and its Floquet angle
+  constants: nu=1.549193338482967 T0=4.055778675973611 beta=1.629899190568895 gamma=1.748305285531431
+  IFT Jacobian determinant at the circle: -nu^2 sin(pi/nu) = -2.153614228333 (nonzero)
+  eps=0.2     b=+2.011875924719e-02 T=4.2770451389511 theta=4.0882276814027 phi=4.1030286655102
+           closure=1.5e-13 shoot=2.5e-13  |charpoly-(X-1)^2Q_phi|=6.0e-13  |eig|-1: 4.9e-07  min r over period > 1/2: True
+  eps=0.1     b=+5.229717810718e-03 T=4.1124743808631 theta=4.0641931924051 phi=4.0680847990370
+           closure=2.0e-13 shoot=5.9e-13  |charpoly-(X-1)^2Q_phi|=1.1e-13  |eig|-1: 1.4e-07  min r over period > 1/2: True
+  eps=0.05    b=+1.320966844768e-03 T=4.0700454575988 theta=4.0579027571200 phi=4.0588886774497
+           closure=1.7e-13 shoot=8.8e-14  |charpoly-(X-1)^2Q_phi|=3.5e-13  |eig|-1: 9.7e-14  min r over period > 1/2: True
+  eps=0.025   b=+3.311057122186e-04 T=4.0593512897718 theta=4.0563110015046 phi=4.0565583136210
+           closure=1.1e-13 shoot=1.7e-13  |charpoly-(X-1)^2Q_phi|=6.2e-14  |eig|-1: 1.6e-14  min r over period > 1/2: True
+  eps=0.0125  b=+8.283071563921e-05 T=4.0566722011658 theta=4.0559118393669 phi=4.0559737196933
+           closure=8.5e-14 shoot=1.1e-13  |charpoly-(X-1)^2Q_phi|=4.2e-14  |eig|-1: 1.3e-14  min r over period > 1/2: True
+
+N2. Cartesian 18-dimensional monodromy, original units G=m=1
+  D^2=1: 2.4e-16   D x_*=x_* and sectors: dim(D=+1)=8 dim(D=-1)=10
+  eps=0.2    closure=1.6e-12 Dx=x:1.3e-16 [A,D]=4.1e-14 sympl=4.9e-15
+     charpoly dev:  CM+ (X-1)^2: 3.4e-13 | rel+ (X-1)^4 Q_phi: 1.6e-10 | CM- Q_theta^2: 8.4e-11 | rel- Q_theta Q_psi (X-L)(X-1/L): 9.1e-12 (rel.)
+     phi(cart)-phi(reduced)=2.4e-11  psi/T=1.5525596471  ln(Lambda)/T=1.6382780797  |far pair|-1=3.0e-12  rot.gen: A-invariance 4.0e-12, D=-1 1.8e-17
+  eps=0.1    closure=6.6e-13 Dx=x:1.3e-16 [A,D]=5.3e-14 sympl=7.0e-15
+     charpoly dev:  CM+ (X-1)^2: 1.0e-13 | rel+ (X-1)^4 Q_phi: 2.9e-11 | CM- Q_theta^2: 5.0e-11 | rel- Q_theta Q_psi (X-L)(X-1/L): 4.2e-12 (rel.)
+     phi(cart)-phi(reduced)=-5.1e-13  psi/T=1.6094228331  ln(Lambda)/T=1.7188946965  |far pair|-1=3.2e-13  rot.gen: A-invariance 5.5e-12, D=-1 8.8e-18
+  eps=0.05   closure=9.0e-13 Dx=x:1.3e-16 [A,D]=1.9e-14 sympl=6.8e-15
+     charpoly dev:  CM+ (X-1)^2: 1.2e-13 | rel+ (X-1)^4 Q_phi: 2.1e-10 | CM- Q_theta^2: 5.6e-11 | rel- Q_theta Q_psi (X-L)(X-1/L): 8.1e-12 (rel.)
+     phi(cart)-phi(reduced)=-1.5e-11  psi/T=1.6247025280  ln(Lambda)/T=1.7408212282  |far pair|-1=2.5e-13  rot.gen: A-invariance 2.3e-12, D=-1 4.4e-18
+  eps=0.025  closure=7.9e-13 Dx=x:1.3e-16 [A,D]=4.1e-14 sympl=1.2e-14
+     charpoly dev:  CM+ (X-1)^2: 1.4e-13 | rel+ (X-1)^4 Q_phi: 1.0e-10 | CM- Q_theta^2: 4.6e-11 | rel- Q_theta Q_psi (X-L)(X-1/L): 1.6e-11 (rel.)
+     phi(cart)-phi(reduced)=-1.2e-11  psi/T=1.6285950704  ln(Lambda)/T=1.7464258404  |far pair|-1=1.3e-13  rot.gen: A-invariance 8.4e-13, D=-1 2.2e-18
+  circle values to compare: beta=1.6298991906 gamma=1.7483052855
+  min gap among e^{+-iT0}, e^{+-i beta T0}, e^{+-gamma T0}: 0.643023
+
+N3. second-order coefficients (exact values: -6/5, -237/215 = -1.102325581395, 21/215 = 0.097674418605)
+  eps=0.2     (theta/T-1)/e^2=-1.1036676690  (phi/T-1)/e^2=-1.0171535943  (phi-theta)/(T e^2)=0.0865140747  (phi-theta)/(T0 e^2)=0.0912339238  (T/T0-1)/e^2=1.36389631
+  eps=0.1     (theta/T-1)/e^2=-1.1740179752  (phi/T-1)/e^2=-1.0793886530  (phi-theta)/(T e^2)=0.0946293222  (phi-theta)/(T0 e^2)=0.0959521449  (T/T0-1)/e^2=1.39789938
+  eps=0.05    (theta/T-1)/e^2=-1.1933724677  (phi/T-1)/e^2=-1.0964772031  (phi-theta)/(T e^2)=0.0968952647  (phi-theta)/(T0 e^2)=0.0972361076  (T/T0-1)/e^2=1.40705722
+  eps=0.025   (theta/T-1)/e^2=-1.1983346304  (phi/T-1)/e^2=-1.1008561522  (phi-theta)/(T e^2)=0.0974784782  (phi-theta)/(T0 e^2)=0.0975643441  (T/T0-1)/e^2=1.40939201
+  eps=0.0125  (theta/T-1)/e^2=-1.1995831242  (phi/T-1)/e^2=-1.1019577629  (phi-theta)/(T e^2)=0.0976253613  (phi-theta)/(T0 e^2)=0.0976468691  (T/T0-1)/e^2=1.40997862
+  Richardson:  theta: -1.1999992888   phi: -1.1023249664   (phi-theta)/T: 0.0976743224   (phi-theta)/T0: 0.0976743774
+  errors vs exact: 7.11e-07 6.15e-07 -9.62e-08
+  Cartesian phi gives (phi-theta)/(T e^2): 0.0865140749  0.0946293222  0.0968952632  0.0974784736
+  phi-theta > 0 and increasing with eps on the sampled amplitudes: True True
+
+N4. number field facts (SymPy)
+  minpoly(5 nu)   = x**2 - 60
+  minpoly(5 beta) = x**4 + 10*x**2 - 5075
+  deg minpoly(nu+beta) = 8  (so [Q(nu,beta):Q] = 8 and 1, nu, beta are Q-independent)
+  x^4+10x^2-5075 irreducible over Q: True; roots: +-5beta, +-5i gamma
+  delta = -237/215   kappa(kappa-1)/(4(4kappa-1)) = 21/215
+  W_+ + W_- = 36/43  vs 3kappa/(4kappa-1) = 36/43
+  min |a nu + m + d beta| over 0<max(|a|,|d|)<=H, m nearest integer:
+    H=4    min=1.192e-02   H^-2=6.2e-02  H^-7=6.1e-05
+    H=16   min=3.856e-04   H^-2=3.9e-03  H^-7=3.7e-09
+    H=64   min=2.935e-05   H^-2=2.4e-04  H^-7=2.3e-13
+    H=256  min=5.178e-06   H^-2=1.5e-05  H^-7=1.4e-17
+
+N5. counting on the proxy norm max(|s_z|, |f_z''(0)|) (exponents only)
+  theta''(0)=1.704841 phi''(0)=2.497133 psi''(0)=1.696835  (phi-theta)''(0)=0.792291 vs 2*T0*21/215=0.792292
+  B=8    #shell=872896  sum A^-1/3=2.2692e+05  / B^(11/3)=110.8032   min A=5.62e-02  #{A<=X}/(B^2 X^2), X=1,2,4,8: 2.66 2.71 2.74 2.72
+  B=16   #shell=14829440  sum A^-1/3=3.0411e+06  / B^(11/3)=116.9285   min A=3.89e-02  #{A<=X}/(B^2 X^2), X=1,2,4,8: 2.77 2.77 2.78 2.79
+  B=32   #shell=244391680  sum A^-1/3=3.9658e+07  / B^(11/3)=120.0742   min A=1.13e-02  #{A<=X}/(B^2 X^2), X=1,2,4,8: 2.83 2.81 2.81 2.81
+
+done

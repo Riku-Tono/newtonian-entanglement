@@ -2,7 +2,7 @@
 
 [日本語原稿](../ja/review/three-way-purity.md) · [Japanese PDF](../ja/output/pdf/three-way-purity.pdf) · [Reproduction checks](three_way_proof_checks.py)
 
-2 January 2027. This note supplements and strengthens the arguments in §§5–8 of the [synthesis](../ja/multiscale/three-way.md). It can be read independently of the [nonresonance supplement](three-way-nonresonance.md).
+Revised 2 January 2027. This note supplements and strengthens the arguments in §§5–8 of the [synthesis](../ja/multiscale/three-way.md). It can be read independently of the [nonresonance supplement](three-way-nonresonance.md).
 
 **Result.** Equation (15) of the synthesis is an exact identity for the quadratic evolution of a single triple of parents. The supremum in (14) can be taken after observing the Gaussian vector. Section 3 checks the original proof with a fixed moment order. We further show that on a layout where the parent triples can be distinguished, the following bound holds for every integer $r\ge1$.
 
@@ -13,13 +13,17 @@ $$
  \tag{P1}
 $$
 
-Here $D$ is the number of children per parent and $N_h=n_0D$ is the total number of labels per particle. The factor $\Delta_h$ accounts for the Jacobian of backward propagation, and $\tau_h$ is the norm error from truncating the Gaussian. The constant $C$ is absolute. This removes the factor $P_*=n_0^3$ that counted the parent triples in the original bound. If $\Delta_h\le L=\log_2(1/h)$, the right-hand side tends to zero for $r=o(N_h/L^2)$. In particular, for $r=\lfloor h^{-1+\delta}\rfloor$ with fixed $0<\delta<1$ it is $O(h^{\delta/4-o(1)})$.
+Here $D$ is the number of children per parent and $N_h=n_0D$ is the total number of labels per particle. The factor $\Delta_h$ accounts for the Jacobian of backward propagation, and $\tau_h$ is the norm error from truncating the Gaussian. The constant $C$ is absolute. This removes the factor $P_*=n_0^3$ that counted the parent triples in the original bound. Write $L=\log_2(1/h)$.
+
+**Range of ranks.** The right-hand side of (P1) tends to zero when $r\Delta_h\ln(eD)=o(N_h)$. If $\ln\Delta_h=o(L)$, then for fixed $0<\delta<1$ and $r=\lfloor h^{-1+\delta}\rfloor$ the bound is $O(h^{\delta/4-o(1)})$. Retaining the stronger condition $\Delta_h\le L$ from §7 of the synthesis also gives convergence to zero for $r=o(N_h/L^2)$. The weaker condition alone does not imply this latter range of ranks.
+
+Section 6 tracks the logarithmic contribution of $\Delta_h$ to derive the prediction formula (P9) for arbitrary phase laws. Section 8 gives an example in which the logarithmic factor in (P6) is necessary when the weight associated with the other two inputs is subject only to two norm constraints.
 
 ## 1. Assumptions and quantifiers
 
 Consider three distinguishable particles of equal mass in three dimensions, with $G=m_i=1$ and a pure product initial state. Fix the observation time $t>0$ in advance. We use the layout in [Part VI, Addendum 2](../ja/multiscale/gaussian-swap.md), §§7–8. For each $h$, a single layout serves for all phases, probability laws, bipartitions and targets.
 
-- At each finite stage choose $n_0$ parents per particle. For every parent triple $\lambda$ the classical trajectory is regular, and the output of any one particle distinguishes the triple. Write $F_\lambda=d\Phi_t(Z_\lambda)$. Require the following maximum to be finite over all triples.
+- At each finite stage choose $n_0$ parents per particle. For every parent triple $\lambda$ the classical trajectory is regular, and the output of any one particle distinguishes the triple. Denote the initial data of the triple by $Z_\lambda^{\rm in}$ and write $F_\lambda=d\Phi_t(Z_\lambda^{\rm in})$. Require the following maximum to be finite over all triples.
   $$
     A_{\lambda bi}=(F_\lambda^{-1})_{bi}
       =-J_6(F_\lambda)_{ib}^{\mathsf T}J_6,\qquad
@@ -27,7 +31,23 @@ Consider three distinguishable particles of equal mass in three dimensions, with
   $$
   Here $J_6=\left(\begin{smallmatrix}0&I_3\\-I_3&0\end{smallmatrix}\right)$. Note the order of input $b$ and output $i$.
 - Use the separation and displacement conventions of Addendum 2, (22)–(25). For each parent of a given particle, the synthesis map $E:\mathbb C^D\to L^2(\mathbb R^3)$ has unit-norm columns and satisfies $\|E\|_{\rm op}\le2$. This follows because the inner products of distinct columns have absolute value at most $e^{-L^6/4}$ and $N_h=h^{-1+o(1)}$. At the output, distinct local symbols are also separated by at least $\sqrt h L^3$.
-- Add $\Delta_h\le L$ to the conditions for switching stages in Addendum 2, §8.1. We can arrange for the truncation error in §5 to satisfy $\tau_h\le h^2$ and for the error in (12) of the synthesis to satisfy $e_h\le L^{-2}$. With the constants of each stage fixed, the truncation error decays faster than every power and $e_h=O_*(L^{-3})$. In §6 we also bound the oscillator energy of the rescaled parent Gaussian by $L$. In each case it suffices to delay the start of the stage. We may first impose the exchange conditions needed for the lower bound and select the primes at the same finite stage.
+- At stage $j$ add $\log_2\Delta_h\le L/j$ to the switching conditions of Addendum 2, §8.1. Since $\Delta_h$ is a finite constant at each stage, it suffices to delay the start of the stage. This gives $\ln\Delta_h=o(L)$. We use this condition for the fixed-order bound of §3 and to make the error in (P9) tend to zero. The inequalities (P1), (P6) and (P7a) with explicit dependence on $\Delta_h$ hold without this condition.
+- Choose the truncation error in §5 to satisfy $\tau_h\le h^2$ and the error in (12) of the synthesis to satisfy $e_h\le L^{-2}$. With the constants of each stage fixed, the truncation error decays faster than every power and $e_h=O_*(L^{-3})$. In §6 we also bound the oscillator energy of the rescaled parent Gaussian by $L$. We may first impose the exchange conditions needed for the lower bound and select the primes at the same finite stage.
+
+**Separation needed to identify parent triples.** At a fixed stage define the minimum separation by
+
+$$
+ \gamma_{\rm out}=\min_i\min_{\lambda\ne\lambda'}
+ \big|\Phi_t(Z_\lambda^{\rm in})_i-\Phi_t(Z_{\lambda'}^{\rm in})_i\big|>0
+$$
+
+For a single triple take this minimum to be $+\infty$. Let $n$ be the number of digits in Addendum 2, §7.1. Under the quadratic evolution the displacement $(F_\lambda w)_i$ of each child center is uniformly bounded by $C_*h^{1/3}/n$. In the phase space of particle $i$, surround each child output center of the parent triple $\lambda$ with a ball of radius $\sqrt h L^2$ and denote the union of these balls by $S_{i,\lambda}$. When switching stages also require
+
+$$
+ 2C_*h^{1/3}/n+2\sqrt hL^2<\gamma_{\rm out}
+$$
+
+For each particle, the sets $S_{i,\lambda}$ are then disjoint for different parent triples. All switching thresholds depend only on the constants of the stage, independently of the phase law, target and deviation threshold.
 
 **Simultaneous invertibility of all nine blocks.** For distinct initial positions, integrate the variational equations over a short time $u$. For $i\ne b$, put $K=(I_3-3ee^{\mathsf T})/|q_i-q_b|^3$ with $e=(q_i-q_b)/|q_i-q_b|$. The leading terms of the four blocks of the cross derivative, in row order, are $u^2K/2,u^3K/6,uK,u^2K/2$. Each remainder is one order higher. Using $(q,up)$ at both input and output gives
 
@@ -36,6 +56,8 @@ $$
 $$
 
 The two-by-two matrix has determinant $1/12$ and the eigenvalues of $K$ are in the ratio $1:1:-2$. The self derivative in the original coordinates is $I_6+O(u)$. Conjugating each block according to the scaling law therefore gives an example with nonzero determinants at the prescribed time as well. [Section 6 of the nonresonance supplement](three-way-nonresonance.md) establishes connectedness of the regular domain and real analyticity. Excluding finitely many zero sets gives invertibility for all nine blocks. Moving a parent that occurs in only one of two triples changes only that triple’s output, with invertible derivative. We can thus exclude coincidences of one-particle outputs at the same time. This argument also covers triples that share parents and requires no independence between triples.
+
+For a cross block, $|\det F_{ib}|\sim 4u^{12}/(12^3|q_i-q_b|^{18})$, so the reciprocal determinant can be large even for an invertible block. [Section P1 of the independent checks](three-way-proofs-independent-p-results.txt) reports six samples at $t=1$, each consisting of a parent triple drawn from the standard Gaussian. The observed values of $\log_2\Delta_h$ ranged from $24.7$ to $46.8$. At a stage transition, the minimum $L$ required by this condition alone changes from $\Delta_h$ in the synthesis to $j\log_2\Delta_h$ here. The sample values give no upper bound over all parent triples.
 
 **Seminorm.** Set $|x|=\|x\|_2/\sqrt{N_h}$. Weight each label by $x_\ell/\sqrt{N_h}$. Before normalization, denote the output of the true evolution by $T(x)$ and the sum of the quadratic evolutions over parent triples by $T_2(x)$. Across the cut separating particle $i$ from the other two, let the singular values of $Z$ be $s_j$ in decreasing order. Define
 
@@ -118,13 +140,13 @@ $$
 
 The combined determinant factor is at most $\Delta_h$. Replace the norms of $w$ on the right by their uniform bounds. Then take the supremum, take expectation and apply Jensen’s inequality, in that order. The expected supremum of the purity is at most $C_p\Delta_h D^{-1+1/p}$. This argument never interchanges $\sup\mathbb E$ and $\mathbb E\sup$.
 
-For either of the other inputs, the $\ell^2$ norm of the coefficient vector within each parent is at most one after including the normalization factor. Even summing over parent triples by the triangle inequality therefore gives
+In this estimate, the integral involving $m$ and the integral $\int|R|^{2p}$ are common once the parent $\alpha$ has been fixed. The determinant bound is also common to all outputs $i$ and parent triples. Thus for each realization we can use the same right-hand side when taking $\max_i$, and we may drop the factor of three. For either of the other inputs, the $\ell^2$ norm of the coefficient vector within each parent is at most one after including the normalization factor. Dropping the factor $n_0^{-1/2}\le1$ on the Gaussian vector and using $b_{i,r}^4\le r\mathcal P_i$ and the triangle inequality over parent triples gives
 
 $$
- \mathbb E B_{a,r}(g)\le3P_*(C_p r\Delta_h D^{-1+1/p})^{1/4}.
+ \mathbb E B_{a,r}(g)\le P_*(C_p r\Delta_h D^{-1+1/p})^{1/4}.
 $$
 
-We have $P_*,\Delta_h\le L$ and $D=h^{-1+o(1)}$. For each fixed $\delta$ choose $p>2/\delta$. The expression in parentheses is then $O_p(Lh^{\delta-1/p-o(1)})$, proving the claim in the synthesis. If $p$ grows, we can no longer treat $C_p$ as constant.
+We have $P_*\le L$ and $D=h^{-1+o(1)}$. First fix $0<\delta<1$ and set $r=\lfloor h^{-1+\delta}\rfloor$. For a fixed integer $p>1/\delta$ the expression in parentheses is $O_p(h^{\delta-1/p-1/j-o(1)})$. As $h\downarrow0$ and the stage index $j$ advances, the exponent approaches a positive constant. The fourth root still tends to zero after multiplication by $L$. The choice $p>2/\delta$ in the synthesis is also sufficient. This argument alone proves (14) of the synthesis, independently of the stronger bounds below. If $p$ grows, we can no longer treat $C_p$ as constant.
 
 ## 4. Reducing the loss to a single logarithm
 
@@ -162,7 +184,7 @@ $$
  \end{aligned}\tag{P6}
 $$
 
-Here $Z_{\alpha\beta\gamma}$ is the output for a single parent triple when particle $a$ has input $E g_\alpha/\sqrt D$ and the other two particles have arbitrary inputs of norm at most two. **The same $K_\alpha$ works simultaneously for all choices of the other two functions, all parent indices $\beta,\gamma$ and all outputs $i$.** The other two inputs may use information from every parent in $g$.
+Here $Z_{\alpha\beta\gamma}$ is the output for a single parent triple when particle $a$ has input $E g_\alpha/\sqrt D$ and the other two particles have arbitrary inputs of norm at most two. **The same $K_\alpha$ works simultaneously for all choices of the other two functions, all parent indices $\beta,\gamma$ and all outputs $i$.** The other two inputs may use information from every parent in $g$. Section 8 examines the logarithmic loss when the weight associated with the other two inputs is controlled only through $\|w\|_\infty$ and $\|w\|_1$.
 
 ## 5. Removing the number of parent triples from the bound
 
@@ -181,9 +203,17 @@ $$
 
 This direct sum is an auxiliary construction for the proof. For general $x$, use the same definition with $g_\alpha$ replaced by $x_{a,\alpha}$. We make no assumption that adding tags preserves the purity of the original sum.
 
-**Comparison with the direct sum.** Apply the local Husimi isometries to each branch of Addendum 2, (25). Before displacement, truncate the common Gaussian to a ball of radius $\sqrt h L^2$ in each particle’s variables and renormalize it. The norm difference for one branch is at most $C_*e^{-c_*L^4}$. The sum of absolute coefficients over all branches is at most $N_h^{3/2}\prod_i|x_i|$. Thus with or without the tags, the truncation error is at most $\tau_h\prod_i|x_i|$, where we may take $\tau_h=C_*N_h^{3/2}e^{-c_*L^4}$.
+**Comparison with the direct sum.** Apply the local Husimi isometries to each branch of Addendum 2, (25). Before displacement, truncate the common Gaussian to a ball of radius $\sqrt h L^2$ in each particle’s variables and renormalize it. The sum of the Gaussian tails of the one-particle marginals bounds the mass outside the product of balls. Even when the common Gaussian is entangled across particles, the norm difference for one branch is at most $C_*e^{-c_*L^4}$. The sum of absolute coefficients over all branches is at most $N_h^{3/2}\prod_i|x_i|$. Thus with or without the tags, the truncation error is at most $\tau_h\prod_i|x_i|$, where we may take $\tau_h=C_*N_h^{3/2}e^{-c_*L^4}$.
 
-After truncation the supports of distinct parent triples are disjoint for each particle. The map that appends the corresponding tag on each support is a local isometry. The two truncated states therefore have identical singular values across each cut. Removing both truncations and using the Lipschitz property of $b_{i,r}$ gives
+After truncation, the component of parent triple $\lambda$ is supported on $S_{1,\lambda}\times S_{2,\lambda}\times S_{3,\lambda}$. By the separation in §1, for each particle $i$ the map
+
+$$
+ V_if=\sum_\lambda|\lambda\rangle\otimes\mathbf 1_{S_{i,\lambda}}f
+$$
+
+is isometric on functions supported on $\bigcup_\lambda S_{i,\lambda}$. The product $V_1\otimes V_2\otimes V_3$ maps the truncated $T_2(x)$ to the truncated $\widehat T_2(x)$, so their nonzero singular values agree across each cut. The tag identifies only the parent triple. Multiple branches of the same triple may share a local symbol.
+
+For cut $i$, separation on the retained particle $i$ makes the reduced operator a sum of orthogonal blocks indexed by parent triples. Separation on at least one of the two discarded particles eliminates cross terms between different triples under the partial trace. Without the first separation the blocks may overlap, and without the second the cross terms may survive. We require identification on all three particles to cover all three cuts simultaneously. Removing both truncations and using the Lipschitz property of $b_{i,r}$ gives
 
 $$
  \big|b_{i,r}(T_2(x))-b_{i,r}(\widehat T_2(x))\big|
@@ -265,26 +295,128 @@ $$
  \le\frac{4+\ln_+(a_h/h)}{\ln(1/h)},\qquad
  \ln_+v=\max\{0,\ln v\}.
 $$
-On the interval where $a_hh^{-s}\le1$ we integrated the exponential, and on the remaining interval we used its length. Combining this with (P8) yields
+On the interval where $a_hh^{-s}\le1$ we integrated the exponential, and on the remaining interval we used its length. Since $\Delta_h\ge1$ and $\ln(eD)\ge1$, we have
+
+$$
+ \ln_+(a_h/h)\le\ln\Delta_h+\ln\ln(eD)+\ln_+\!\big(1/(hN_h)\big).
+$$
+
+Since $D\le N_h=h^{-1+o(1)}$, we have $\ln\ln(eD)=O(\ln L)$. Including the truncation and propagation errors and applying (P8) to the two input vectors $X,Y$ yields
 
 $$
  \boxed{\displaystyle
  \sup_Q\mathbb E_Q\|C_h(X)-(1-q)\mathbf e-qC_h(Y)\|_\infty
- \le C_t\frac{\ln L+\ln_+(1/(hN_h))}{L}=o(1).}
+ \le C_t\frac{\ln L+\ln\Delta_h+\ln_+(1/(hN_h))}{L}=o(1).}
  \tag{P9}
 $$
 
-Here $\mathbf e=(1,1,1)$. The last equality follows from $N_h=h^{-1+o(1)}$. Since we have not fixed the rate of loss in $hN_h$, we do not claim a uniform bound of $O(\ln L/L)$. A law conditioned on a rare event may be chosen as $Q$ from the outset. Equation (P9) quantifies (16) of the synthesis without using the exchange lemma.
+Here $\mathbf e=(1,1,1)$. The last equality follows from $N_h=h^{-1+o(1)}$ and $\ln\Delta_h/L\le(\ln 2)/j\to0$. We have fixed neither the rate of loss in $hN_h$ nor the growth rate of $\Delta_h$, so we do not claim a uniform bound of $O(\ln L/L)$. A law conditioned on a rare event may be chosen as $Q$ from the outset. Equation (P9) quantifies (16) of the synthesis without using the exchange lemma.
+
+For example, first draw all phases of one particle independently and uniformly. Its conditional means vanish. Even if the phases of the other two particles are chosen in response to that realization, $q=0$, so $C_h(X)$ converges to $(1,1,1)$ in $L^1$.
 
 ## 7. Tests with weaker assumptions
 
-For a single input $a$ and cut $i$, the proof only requires invertibility of $A_a$ and of at least one of the other two blocks. No uniform conclusion holds in the singular case. The following linear symplectic models have one parent per particle, separated inputs and $a=i=1$.
+Fix input $a$ and cut $i$. The argument for (P6) used invertibility of $A_a$ and a uniform bound on the integral of the weight $w$ associated with the other inputs. For the latter, invertibility of at least one of their two blocks suffices. We make no claim of necessity. The following linear symplectic models with one parent per particle, separated inputs and $a=i=1$ show that no uniform conclusion holds in the singular case.
 
 1. If $F=I_{18}$ then $A_a=I_6$, but both other blocks vanish. Choosing one unit-norm packet for each of the other two particles gives a product output.
 2. Let $F=O\otimes I_6$, where the rows of $O$ are $(0,1,1)/\sqrt2,\ (1,0,0),\ (0,-1,1)/\sqrt2$. Both other blocks are invertible, but $A_a=0$. Give each of the other two particles a single Gaussian of the same width. Orthogonal mixing of the two preserves the Gaussian product form, and input 1 passes directly to output 2.
 
 In both cases $b_{1,1}=\|Eg/\sqrt D\|\to1$ holds in mean as well. Indeed, the input Gram matrix is $I+o(1)$ and $\|g\|_2^2/D\to1$. These examples rule out an extension to arbitrary symplectic matrices. They fall outside the full-measure set of Newtonian layouts at the prescribed time. We make no claim that every individual singular block poses an obstruction.
 
-The [verification code](three_way_proof_checks.py) and [output](three-way-proof-results.txt) accompany this note. On each spatial axis we mix the three particle positions by $y=Bx$ and the momenta by $B^{-\mathsf T}$. In the tensor product over the three axes, one of the other particles uses conjugate coefficients and the other selects the single packet with the largest coefficient in modulus. We computed the reduced state directly from the unnormalized wave function using 36-point Gauss–Hermite quadrature in each variable. Over nine cases the maximum discrepancy between the resulting purity and the displacement integral (P3) was below $2.14\times10^{-14}$. Substituting forward for backward propagation gave a maximum discrepancy of about $0.705$. In a finite Weyl system we checked the integral in (P5) against the moment-generating function of the exponential distribution. We also checked the sum of fourth powers for the direct sum in 24 cases. Reproduction requires Python, NumPy and SymPy.
+## 8. Supplementary proof on the choice of weight and the logarithmic factor
 
-Equations (P3)–(P9) address the supremum inside the expectation and the limit $h\downarrow0$ analytically, separately from the finite computations. Expert peer review and formal verification are pending.
+**Proposition.** Consider the centered quadratic form $R$ of §3. Measure displacements in the input coordinates and impose only $0\le w\le1,\ \int w\,d\lambda\le1$ on the weight associated with the other inputs. When $D$ is a multiple of four, there is a family of Gaussian packets with one degree of freedom for which the following estimates hold, where $\mathcal H_k=\sum_{j=1}^k1/j$ denotes the harmonic number.
+
+$$
+\begin{aligned}
+\mathbb E\sup_{\lambda(S)\le1}\int_S |R|^2\,d\lambda
+ &\ge \frac{e^{-5/8}\mathcal H_{D/4}}{32D},\\
+\sup_{\lambda(S)\le1}\mathbb E\int_S |R|^2\,d\lambda
+ &\le \frac2D.
+\end{aligned}\tag{P10}
+$$
+
+The suprema range over all measurable sets $S$ of measure at most one. Indicator functions $w=\mathbf1_S$ alone suffice to produce a gap. The lower bound shows that the order $\ln D/D$ is attained when the weight can depend on the observed Gaussian vector. Integrating $|R|^2\le 2u^2+V_\alpha$ from §4 gives a matching upper bound of order $O(\ln(eD)/D)$ under the same constraints.
+
+### 8.1. Equally spaced wave packets and displacements
+
+In rescaled units take $h=1$, $d\lambda=dq\,dp/(2\pi)$ and $K=2\pi$. Use the functions
+
+$$
+E_j(x)=\pi^{-1/4}\exp(-(x-jK)^2/2),\quad 0\le j<D
+$$
+
+as the columns of the synthesis map $E$. The absolute row sums of the Gram matrix are at most $1+2\sum_{v\ge1}e^{-\pi^2v^2}<2$. Let $g_j$ be independent standard complex Gaussian variables with density $\pi^{-1}e^{-|z|^2}$, and set
+
+$$
+H=E^*D_1(q,p)E,\quad R=(g^*Hg-\operatorname{Tr}H)/D.
+$$
+
+Gaussian integration with the Weyl convention of §2 gives
+
+$$
+H_{\ell j}=
+\exp\!\left(-\frac{(q-(\ell-j)K)^2+p^2}{4}\right)
+\exp\!\left(ip(\ell+j)K/2\right).
+$$
+
+We have $\mathbb E|R|^2=\|H\|_{\mathrm{HS}}^2/D^2\le 2/D$. The inequality follows from $\|E\|_{\rm op}^2\le2$, $\|E\|_{\mathrm{HS}}^2=D$ and unitarity of the displacement. This proves the upper bound for a weight chosen in advance.
+
+### 8.2. Isolating independent products at a fixed difference of packet indices
+
+Here $m$ denotes an integer difference of packet indices, distinct from the mean term of §3. For each $D/2\le m<3D/4$ put $k=D-m$ and define
+
+$$
+W_m=\{|q-mK|\le1/2,\ 0\le p<1\},\qquad
+\mathcal F_m(f)=\sup_{\substack{S\subset W_m\\\lambda(S)\le1/(2\pi k)}}
+\int_S |f|^2\,d\lambda
+$$
+
+The windows are pairwise disjoint. Since $k>D/4$ and there are $D/4$ windows, the sum of the allowed measures is at most $1/(2\pi)$. We may take the union of the sets selected in the individual windows, so the overall supremum is at least $\sum_m\mathcal F_m(R)$. Each $\mathcal F_m$ is a convex functional on $L^2(W_m)$ and is invariant under multiplication by a constant of modulus one. Its square root is 1-Lipschitz, hence continuous. The same argument shows that the supremum in (P10) is measurable.
+
+Replace $g_j$ by $e^{ij\theta}g_j$ in $R$, multiply the result by $e^{im\theta}$ and average uniformly over $\theta$. Only terms with $\ell-j=m$ survive, and the trace term vanishes. Jensen’s inequality and invariance of the Gaussian law give $\mathbb E\mathcal F_m(R)\ge\mathbb E\mathcal F_m(R_m)$, where
+
+$$
+R_m=\frac{e^{-((q-mK)^2+p^2)/4}e^{ipmK/2}}{D}
+\sum_{0\le j<k}\overline{g_{j+m}}g_j e^{2\pi i jp}.
+\tag{P11}
+$$
+
+Since $2m\ge D$, the two index sets are disjoint. Condition on $g_j$ and $\arg g_{j+m}$ and apply Jensen’s inequality. Replacing each $|g_{j+m}|$ by its mean $\sqrt{\pi}/2$ then gives a lower bound on the expectation. Absorbing the remaining phases into $g_j$ again yields independent standard complex Gaussian variables $g'_j$. Within the window, the squared modulus of the Gaussian envelope in front of the sum is at least $e^{-5/8}$.
+
+### 8.3. Selecting the maximum at each frequency offset
+
+Put $U(p)=\sum_{0\le j<k}g'_j e^{2\pi i jp}$. For each $s\in[0,1/k)$, the variables $U(s+b/k)$ with $0\le b<k$ are independent complex Gaussians of variance $k$ by unitarity of the normalized discrete Fourier transform. Hence
+
+$$
+\mathbb E\max_b |U(s+b/k)|^2
+=k\int_0^\infty [1-(1-e^{-v})^k]\,dv=k\mathcal H_k .
+\tag{P12}
+$$
+
+To evaluate the last integral, substitute $y=1-e^{-v}$ and expand $(1-y^k)/(1-y)$ as a finite sum. No independence across different values of $s$ is required.
+
+For each $s$ choose the smallest maximizing index $b=b(s)$. This choice is measurable. Partition the domain according to $b$ and translate each piece into its own interval $[b/k,(b+1)/k)$. The resulting set of values $p=s+b(s)/k$ has length $1/k$, and we can use the entire unit width of the window in the $q$ direction. Selecting this set and integrating over $s$ yields
+
+$$
+\mathbb E\mathcal F_m(R)\ge
+\frac{e^{-5/8}}{D^2}\frac{\pi}{4}
+\frac{1}{2\pi}\frac{1}{k}k\mathcal H_k
+=\frac{e^{-5/8}\mathcal H_k}{8D^2}.
+$$
+
+Since $k>D/4$ in each window, summing over the $D/4$ windows gives (P10). □
+
+**Without centering.** Starting from $\chi_{Eg/\sqrt D}=g^*Hg/D$ gives the same result after the projection in §8.2 onto a fixed positive difference of packet indices, since this projection annihilates the trace term. We obtain the same (P11) and the same lower bound in (P10). For a weight chosen in advance, $\mathbb E R=0$ and (P4) show that it suffices to add $\int|\operatorname{Tr}H/D|^2\,d\lambda\le 4/D$ to the upper bound.
+
+**Scope.** The same order holds in three dimensions by taking the tensor product with a common ground-state Gaussian in the two remaining degrees of freedom and restricting their displacements to a fixed small box around the origin. We have not shown that the selection sets above can be realized by weights $|\chi_{f_b}(A_bz)\chi_{f_c}(A_cz)|^2$ produced by the two actual partner particles. Whether the logarithm in (P6) can be removed on the prescribed Newtonian layout remains open.
+
+## 9. Checks and scope of the conclusions
+
+**Purity identity and direct sum.** The [verification code](three_way_proof_checks.py) and [output](three-way-proof-results.txt) accompany this note. On each spatial axis we mix the three particle positions by $y=Bx$ and the momenta by $B^{-\mathsf T}$. In the tensor product over the three axes, one of the other particles uses conjugate coefficients and the other selects the single packet with the largest coefficient in modulus. We computed the reduced state directly from the unnormalized wave function using 36-point Gauss–Hermite quadrature in each variable. Over nine cases the maximum discrepancy between the resulting purity and the displacement integral (P3) was below $2.14\times10^{-14}$. Substituting forward for backward propagation gave a maximum discrepancy of about $0.705$. In a finite Weyl system we checked the integral in (P5) against the moment-generating function of the exponential distribution. We also checked the sum of fourth powers for the direct sum in 24 cases. Reproduction requires Python, NumPy and SymPy.
+
+**Mixing positions and momenta.** Section 7 of the AI review (see the [revision notes](three-way-revisions.md)) used an [independent implementation](three_way_proofs_independent_p.py) that mixed positions and momenta in three modes with one degree of freedom each. It computed the evolution directly in a Fock space truncated to 40 levels per mode. According to [section P2 of the output](three-way-proofs-independent-p-results.txt), the relative difference from (P3) was at most $3\times10^{-14}$ for all three outputs in each of two examples. None of four controls changing the indices or direction of backward propagation agreed. These tests use a finite truncation and do not cover all three-dimensional variational matrices.
+
+**Checks with freely chosen weights.** For sets of measure $1/4$, the [independent check](three-way-proofs-independent-p2-results.txt) compared taking the supremum inside the expectation with taking it outside. For $D=9,16,25,36$ the ratios of the former to the latter were $2.15,2.37,2.75,3.01$, respectively. The proof in §8 requires no extrapolation of this trend. The [supplementary check](three_way_log_check.py) and its [output](three-way-log-results.txt) compare the displacement integral directly with the projection in (P11) for $D=8,12$ and check the covariance of the discrete Fourier transform for $D=8,12,32,64$. Errors were below $10^{-12}$. The selected set lengths on finite partitions and the harmonic-number identity in (P12) were checked with rational arithmetic.
+
+Equation (P9) and the typical point presuppose the layout and propagation in Addendum 2, §§7–8. The upper bound for closed sets in the synthesis also requires the cost estimate (17). The phase tables used for the lower bound on open sets and (29) of Addendum 2 lie outside the scope of this note. Expert peer review and formal verification are pending.

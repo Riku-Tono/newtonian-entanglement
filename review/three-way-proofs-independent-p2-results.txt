@@ -1,0 +1,23 @@
+P6. supremum over the partner's set inside and outside the expectation (1 d.o.f., d lambda = dz/2pi)
+  D=9: int E|R|^2 = int ||H||^2/D^2 = 1.00000;  Monte Carlo mean of int |R|^2 = 1.0054 +- 0.0315  (400 samples)
+     mu=0.25  E sup = 0.05294 +- 0.00174   sup E = 0.02461   ratio = 2.15   (E sup)*D/(mu*ln(eD)) = 0.596   (sup E)*D/mu = 0.886
+     mu=1     E sup = 0.14848 +- 0.00493   sup E = 0.07877   ratio = 1.88   (E sup)*D/(mu*ln(eD)) = 0.418   (sup E)*D/mu = 0.709
+     mu=4     E sup = 0.36368 +- 0.01169   sup E = 0.23314   ratio = 1.56   (E sup)*D/(mu*ln(eD)) = 0.256   (sup E)*D/mu = 0.525
+  D=16: int E|R|^2 = int ||H||^2/D^2 = 1.00000;  Monte Carlo mean of int |R|^2 = 0.9555 +- 0.0279  (300 samples)
+     mu=0.25  E sup = 0.03276 +- 0.00102   sup E = 0.01385   ratio = 2.37   (E sup)*D/(mu*ln(eD)) = 0.556   (sup E)*D/mu = 0.886
+     mu=1     E sup = 0.09310 +- 0.00283   sup E = 0.04686   ratio = 1.99   (E sup)*D/(mu*ln(eD)) = 0.395   (sup E)*D/mu = 0.750
+     mu=4     E sup = 0.23920 +- 0.00716   sup E = 0.14633   ratio = 1.63   (E sup)*D/(mu*ln(eD)) = 0.254   (sup E)*D/mu = 0.585
+  D=25: int E|R|^2 = int ||H||^2/D^2 = 1.00000;  Monte Carlo mean of int |R|^2 = 0.9906 +- 0.0311  (200 samples)
+     mu=0.25  E sup = 0.02444 +- 0.00082   sup E = 0.00887   ratio = 2.75   (E sup)*D/(mu*ln(eD)) = 0.579   (sup E)*D/mu = 0.887
+     mu=1     E sup = 0.07085 +- 0.00236   sup E = 0.03110   ratio = 2.28   (E sup)*D/(mu*ln(eD)) = 0.420   (sup E)*D/mu = 0.778
+     mu=4     E sup = 0.18686 +- 0.00613   sup E = 0.10099   ratio = 1.85   (E sup)*D/(mu*ln(eD)) = 0.277   (sup E)*D/mu = 0.631
+  D=36: int E|R|^2 = int ||H||^2/D^2 = 1.00000;  Monte Carlo mean of int |R|^2 = 1.0133 +- 0.0346  (120 samples)
+     mu=0.25  E sup = 0.01867 +- 0.00064   sup E = 0.00620   ratio = 3.01   (E sup)*D/(mu*ln(eD)) = 0.587   (sup E)*D/mu = 0.892
+     mu=1     E sup = 0.05509 +- 0.00188   sup E = 0.02214   ratio = 2.49   (E sup)*D/(mu*ln(eD)) = 0.433   (sup E)*D/mu = 0.797
+     mu=4     E sup = 0.14942 +- 0.00509   sup E = 0.07387   ratio = 2.02   (E sup)*D/(mu*ln(eD)) = 0.293   (sup E)*D/mu = 0.665
+
+P7. convexity of u -> J(sqrt u)
+  a(s)/s decreasing on the grid: True (max increment -3.8e-07);  dJ/du = s/(2a) increasing: True (min increment 7.6e-07)
+  J(2^(-1/6)) = 1.14994282 (integrated note: 1.149942815)
+
+done

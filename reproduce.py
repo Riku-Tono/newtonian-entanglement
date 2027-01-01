@@ -36,6 +36,8 @@ CHECKS = (
     ("multiscale/gaussian_arith_checks.py", "multiscale/gaussian-arith-check-results.txt"),
     ("multiscale/three_way_checks.py", "multiscale/three-way-results.txt"),
     ("review/three_way_proof_checks.py", "review/three-way-proof-results.txt"),
+    ("review/three_way_log_check.py", "review/three-way-log-results.txt"),
+    ("review/three_way_rotation_check.py", "review/three-way-rotation-results.txt"),
 )
 NUMBER = re.compile(r"(?<!\w)[+-]?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?")
 
