@@ -28,16 +28,16 @@ jobs:
             *) exit 0 ;;
           esac
           if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
-          sha="$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)"
+          git clone --depth 1 --branch "$tag" --single-branch \
+            "https://github.com/$GH_REPO.git" study
+          cd study/releases
+          sha="$(git rev-parse HEAD)"
           if [[ "$tag" == v1.3.0 ]]; then
             test "$sha" = 9df92ab676ef90229ab40ff60629a0237aa6e887
           else
             test "$sha" = "$GITHUB_SHA"
           fi
-          for file in "$tag.md" SHA256SUMS.txt entanglement-repro-{ja,en}.zip; do
-            gh api -H "Accept: application/vnd.github.raw+json" \
-              "repos/$GH_REPO/contents/releases/$file?ref=$sha" > "$file"
-          done
+          test "$(jq -r .version ../.zenodo.json)" = "$tag"
           sha256sum entanglement-repro-{en,ja}.zip | diff - SHA256SUMS.txt
           gh release create "$tag" --verify-tag --latest --title "$title ($tag)" \
             --notes-file "$tag.md" SHA256SUMS.txt entanglement-repro-{en,ja}.zip
