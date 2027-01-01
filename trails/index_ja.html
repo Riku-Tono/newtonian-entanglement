@@ -1,0 +1,69 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子もつれの散歩道</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8ef;color:#233b35;font:17px/1.8 system-ui,'Yu Gothic',sans-serif}
+main{max-width:1000px;margin:auto;padding:0 4% 50px}a{color:#126358;text-underline-offset:4px}
+nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,22px);padding:12px 5px;background:#fffdf6f7;border-bottom:1px solid #dad9ca;font-weight:700;font-size:clamp(12px,2vw,16px)}
+nav a{white-space:nowrap;text-decoration:none;border-bottom:3px solid var(--ink,#215643)}
+.blue,#blue{--ink:#1d5a91}.green,#green{--ink:#25692c}.red,#red{--ink:#a93426}.summit,#summit{--ink:#795419}
+section{scroll-margin-top:68px;padding:1em 0 1.1em}section+section{border-top:1px solid #d6d8ca}
+h1,h2{margin:.2em 0 .45em;color:var(--ink,#184f35);line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(27px,4vw,41px)}h2{font-size:clamp(23px,3vw,31px)}
+p{max-width:79ch;margin:.85em auto}h1+p{font-size:.9em;margin-left:0}strong{color:var(--ink,#184f35)}
+figure{position:relative;margin:1em auto}img{display:block;width:100%;height:auto;border-radius:14px}
+.spot{position:absolute;display:block;border-radius:12px}.spot:hover,.spot:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 8px var(--ink,#86600c)}
+small{display:block;color:#486452;font-weight:650;text-align:center}
+@media(max-width:540px){nav{flex-wrap:wrap}main{padding:0 14px 40px}body{font-size:16px}}
+@media print{nav,small{display:none}section{break-before:page}section:first-child{break-before:auto}img{max-height:46vh;width:auto;max-width:100%;margin:auto}body{font:11pt/1.4 sans-serif}}
+</style><body><nav>
+<a class="overview" href="#overview">全体図</a>
+<a class="blue" href="#blue">青の道</a>
+<a class="green" href="#green">緑の道</a>
+<a class="red" href="#red">赤の道</a>
+<a class="summit" href="#summit">天文台と島</a>
+<a href="index.html" lang="en">EN</a>
+</nav><main>
+<section id="overview"><h1>量子もつれの散歩道</h1>
+<p><a href="index.html">English</a> · <a href="../ja/multiscale/README.md">原稿の目次</a> · <a href="../ja/multiscale/three-way.md">三体の統合稿</a></p>
+<p><strong>二匹の猫が、同じ場所に同じ重みで波束を並べました。違うのは波の位相だけ。あとでもつれを測ったら、答えは同じでしょうか。</strong></p>
+<small>全体図の看板を選んで散歩道へ。画像はクリックで原寸表示。</small>
+<figure><a href="images/overview-ja.png"><img alt="量子もつれの研究地図。青は変えられる範囲、緑は起こりやすさ、赤は予測。三つの道が金色の天文台で合流し、赤からは島へも分岐する。" src="images/overview-ja.png"></a>
+<a class="spot blue" href="#blue" aria-label="青の道" style="left:8%;top:35%;width:25%;height:15%"></a>
+<a class="spot green" href="#green" aria-label="緑の道" style="left:36%;top:35%;width:27%;height:15%"></a>
+<a class="spot red" href="#red" aria-label="赤の道" style="left:66%;top:35%;width:30%;height:15%"></a>
+<a class="spot summit" href="#summit" aria-label="天文台と島" style="left:11%;top:79%;width:40%;height:15%"></a>
+<a class="spot summit" href="#summit" aria-label="天文台と島" style="left:69%;top:79%;width:27%;height:15%"></a>
+</figure>
+<p>地図の <strong>係数 c</strong> は、もつれの量を表すエントロピー S を L = log₂(1/h) で割り、無次元のプランク定数 h を 0 に近づけたときの極限です。観測時刻は固定します。時間に対する増加率とは区別してください。</p>
+<p><a href="../ja/multiscale/law.md">第1部</a>で位置と運動量から読める情報を調べ、<a href="../ja/multiscale/phase.md">第2部 §8</a>で、初めにもつれていないニュートン二体を用意します。正の観測時刻を先に選ぶと、<strong>一つの特別な配置で、位相だけを変えて c を 0 から 1 まで選べます。</strong> ここから三つの道に分かれます。</p>
+<p>各地点の解説は v1.6.0 の査読前草稿に基づきます。絵は問いをたどるための案内です。仮定と証明は各リンク先で確認できます。</p>
+</section>
+<section id="blue"><h2>青の散歩道　どこまで変わる？</h2>
+<figure><a href="images/blue-ja.png"><img alt="時計塔から、猫たちがばねを伸ばす実験場を通って三つの島へ。観測時刻、力の種類、粒子数を変える。" src="images/blue-ja.png"></a>
+</figure>
+<p><strong>時計塔</strong>　ばねで結んだ二粒子なら、先に指定した可算個の非零時刻で、一つの準備から一斉に c = 0 にできます。一方、第2部の情報量曲線を固定すると、ほとんどすべての時刻で h = 2⁻ⁿ に沿った S/n の下極限は 13/36 以上です。有理数の時刻を全部集めても、時間の長さはゼロです。<a href="../ja/multiscale/harmonic.md">第4部 §1</a> · <a href="../ja/multiscale/harmonic-return.md">補遺4 §8</a></p>
+<p><strong>ばねの実験場</strong>　ばねが働く方向を変えてみましょう。標準ガウスの古典極限と第2部の情報量曲線を保つと、振動の一周期後の上限は、一軸だけなら 1/3、三軸なら 1 です。<a href="../ja/multiscale/universality.md">第5部 §14</a></p>
+<p><strong>三つの島</strong>　等質量の三粒子を一つずつ残りの二つと比べます。標準ガウス極限と第2部の曲線の下で (1, 1, 0) を実現できます。三番目のエントロピーも無限大に向かいますが、L で割ると 0 に近づきます。<a href="../ja/multiscale/gaussian-swap.md">第6部 補遺2 §§7–8</a> · <a href="../ja/multiscale/gaussian-divergence.md">補遺3 §1</a></p>
+</section>
+<section id="green"><h2>緑の散歩道　普通はどうなる？</h2>
+<figure><a href="images/green-ja.png"><img alt="水車の波紋、サイコロを振る二匹、並べ方の違う小石。位相の誤差、無作為な位相、波束の中心のずれを比べる。" src="images/green-ja.png"></a>
+</figure>
+<p><strong>水車の波紋</strong>　c = 0 の設計で、各波束に独立な平均ゼロのガウス位相誤差を加えます。標準偏差を 1/(2√L) ラジアンにすると、誤差は消え、係数も 0 のまま。それでもエントロピーの増分は半ビットに近づきます。<a href="../ja/multiscale/noise.md">第3部 §1</a></p>
+<p><strong>サイコロの広場</strong>　第2部の格子で各位相を円周上から独立に一様に選ぶと、S/L は 1 に確率収束します。0 を作れることと、0 に近い値を引き当てやすいことは別です。<a href="../ja/multiscale/typicality.md">第7部 §§3–5</a></p>
+<p><strong>小石の並べ方</strong>　位相を引く前に、位置と運動量を合わせた六次元空間で中心を半径 h<sup>0.4</sup> までずらします。最も係数を下げる配置なら極限は 0.4、球内で独立に一様にずらすと 1 です。<a href="../ja/multiscale/typicality-centers.md">第7部 補遺 §1</a></p>
+</section>
+<section id="red"><h2>赤の散歩道　何を記録する？</h2>
+<figure><a href="images/red-ja.png"><img alt="観察帳、望遠鏡、接近する二つの軌道、湖畔の灯台。位相の記録から、近い点の情報、衝突、有限個の統計の限界へ進む。" src="images/red-ja.png"></a>
+</figure>
+<p><strong>観察帳</strong>　各粒子で波束の番地のずれごとに位相の相関を平均します。全てのずれでこの自己相関が一致しても、c が 0 から 1 まで変わる例があります。<a href="../ja/multiscale/information.md">第8部 §6</a></p>
+<p><strong>望遠鏡</strong>　正則な二体で、二点の場所も残す記録を考えます。距離が h<sup>0.45</sup> を超え 1/L 以下のコヒーレンスを所定の精度で残すと、同じ記録から生じる係数の最大差は 0.30 です。<a href="../ja/multiscale/universal.md">第9部 §§3–4</a></p>
+<p><strong>衝突の近く</strong>　同じ衝突点に近づく初期状態でも、小さな接線速度の違いで 0 から 1/2 まで実現する例があります。1/2 が全ての状態での上限かは未解決です。<a href="../ja/multiscale/kepler.md">第10部 §3</a></p>
+<p><strong>灯台の記録室</strong>　各粒子について別々に固定個数の連続な実数値を記録しても、0 と 1 を区別できない例があります。一時刻専用に二粒子をまとめて任意の非線形量を作る場合は、この結論の範囲外です。<a href="../ja/multiscale/obstruction.md">第11部 §§4・8</a></p>
+</section>
+<section id="summit"><h2>金色の天文台と紫の島</h2>
+<p><strong>天文台へ</strong>　三粒子の同じ配置で三つの問いが重なります。位相を選べば (1, 1, 0) を作れます。独立一様なら (1, 1, 1) に集中します。ところが、全てのずれの自己相関だけを見せられると、この二つを見分けられない場合があります。<a href="../ja/multiscale/three-way.md">統合稿 §§5・8・10</a> · <a href="../ja/output/pdf/three-way.pdf">PDF</a></p>
+<p><strong>島へ寄り道</strong>　ブラックホールの情報回収模型で、量子状態を取り戻すのに最適な受信先は、係数を予測するのにも最適でしょうか。地図の「フォルダ6・7」は研究ログ上の呼び名です。6 が統合稿、7 がこの応用に対応します。<a href="../island/README_ja.md">情報回収の三つの研究ノート</a>では、1回だけ受け取る場合と、複数回で測り方を変えられる場合を比べます。</p>
+<p><strong>天文台の資料室</strong>　相手二人が後から入力を選べる場合の<a href="../ja/review/three-way-purity.md">純度の上界</a>と、非対称な配置を作るための<a href="../ja/review/three-way-nonresonance.md">交換補題と共鳴</a>を別々に調べました。<a href="../ja/review/three-way-response.md">点検報告への回答</a>から、どの結論に何が必要かをたどれます。</p>
+</section>
+</main></body></html>

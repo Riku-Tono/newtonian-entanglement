@@ -1,5 +1,7 @@
 # How much can initial information tell us about entanglement divergence?
 
+**[Research map](../trails/README.md)** · [Three-body arguments and checks](../review/README.md) · [Information recovery model](../island/README.md)
+
 Updated 2 January 2027. This draft follows the [earlier research note](../log/verification/entropy-audit.md) and [independent checks](../review/audit-review.md). Part II was revised in response to Claude's comments on the first draft. Expert peer review of the revision, formal verification, and an assessment of priority are pending.
 
 **For one arrangement of wave packets in the three-dimensional Newtonian two-body problem, varying only the phases while keeping the centers and weights fixed realizes every logarithmic divergence coefficient in $[0,1]$.** Consequently, no universal equality based solely on information quantities that omit phase can hold, however finely the scales are resolved. There are formulas for the maximum attainable value and for the behavior of typical phases.

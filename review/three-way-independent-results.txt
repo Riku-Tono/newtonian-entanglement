@@ -1,0 +1,56 @@
+Python 3.13.17, NumPy 2.5.5. Seed 20270102 for sections 1-4, reseeded with the same value for section 5.
+== 1. rate J and cost comparisons ==
+J(2^(-1/6)) = 1.149942815   (paper: 1.149942815)
+J((3/4)^(1/6)) = 1.590981060   (target (1,3/4,1/2))
+J(0.1) / (0.1^2 + 0.1^4/4) = 1.000014
+J(0.01) / (0.01^2 + 0.01^4/4) = 1.000000
+min second difference of J(sqrt u) on [0,0.98]: 2.069e-04 (must be >= 0)
+(a) min over unequal biases, q=0.5: 1.150078 at (np.float64(0.8892), np.float64(0.8892), np.float64(0.8943)); equal gives 1.149943
+(b) fraction rho of labels tilted, same |m_a|^2: rho=1.00: 1.149943, rho=0.95: 1.212356, rho=0.90: 1.309978, rho=0.85: 1.495213, rho=0.80: 2.271228
+(c) min of [mixture cost - J(rms)] over 2000 random two-level tilts: 2.208e-11 (>= 0)
+== 2. minimal q from the full inequality list ==
+1531 random points of P: max |q_min - (1-d(x))| = 1.00e-12
+x=(1,3/4,1/2): d=0.25, q*=0.75, y=[1.         0.66666667 0.33333333], y in P: True, d(y)=-2.2e-16
+   digit-pair shares: (12)=0.6667, (13)=0.3333, (23)=0.0000, id=0.0000
+== 3. E B(U) <= 4 sqrt(pi) E B(g) on a toy seminorm, adaptive martingale ==
+E B(U) (adaptive directions) = 16.3252,  E B(g) = 19.6403,  ratio = 0.831  (bound 4 sqrt(pi) = 7.090)
+== 4. finite-field three-party toy model ==
+p=31: design -> [ 1.  1. -0.], generic quadratic -> [1. 1. 1.]
+   independent uniform phases (5 draws): mean C = [0.9956 0.995  0.9951]
+   tilt a=q^(1/6), q=0.25: mean C = [0.9967 0.9969 0.8786]; (16) predicts (1,1,0.750); with the h2(q)/log2 p term: 0.9138
+   tilt a=q^(1/6), q=0.5: mean C = [0.9989 0.9988 0.6339]; (16) predicts (1,1,0.500); with the h2(q)/log2 p term: 0.7018
+   tilt a=q^(1/6), q=0.75: mean C = [0.9995 0.9996 0.3906]; (16) predicts (1,1,0.250); with the h2(q)/log2 p term: 0.4138
+   unequal biases (0.97,0.8,0.9112), prod a_i^2 = 0.5: mean C = [0.999  0.999  0.6736]
+   X1 uniform, X2 = design*conj(X1), X3 = design: mean C = [0.9963 0.9959 0.9963]
+p=61: design -> [1. 1. 0.], generic quadratic -> [1. 1. 1.]
+   independent uniform phases (5 draws): mean C = [0.998 0.998 0.998]
+   tilt a=q^(1/6), q=0.25: mean C = [0.9987 0.9986 0.8666]; (16) predicts (1,1,0.750); with the h2(q)/log2 p term: 0.8868
+   tilt a=q^(1/6), q=0.5: mean C = [0.9993 0.9994 0.667 ]; (16) predicts (1,1,0.500); with the h2(q)/log2 p term: 0.6686
+   tilt a=q^(1/6), q=0.75: mean C = [0.9998 0.9998 0.3722]; (16) predicts (1,1,0.250); with the h2(q)/log2 p term: 0.3868
+   unequal biases (0.97,0.8,0.9112), prod a_i^2 = 0.5: mean C = [0.9996 0.9995 0.6239]
+   X1 uniform, X2 = design*conj(X1), X3 = design: mean C = [0.9983 0.9976 0.998 ]
+p=101: design -> [ 1.  1. -0.], generic quadratic -> [1. 1. 1.]
+   independent uniform phases (5 draws): mean C = [0.9989 0.9989 0.999 ]
+   tilt a=q^(1/6), q=0.25: mean C = [0.9993 0.9994 0.8554]; (16) predicts (1,1,0.750); with the h2(q)/log2 p term: 0.8718
+   tilt a=q^(1/6), q=0.5: mean C = [0.9996 0.9996 0.6498]; (16) predicts (1,1,0.500); with the h2(q)/log2 p term: 0.6502
+   tilt a=q^(1/6), q=0.75: mean C = [0.9999 0.9999 0.3576]; (16) predicts (1,1,0.250); with the h2(q)/log2 p term: 0.3718
+   unequal biases (0.97,0.8,0.9112), prod a_i^2 = 0.5: mean C = [0.9997 0.9998 0.6102]
+   X1 uniform, X2 = design*conj(X1), X3 = design: mean C = [0.9989 0.9989 0.999 ]
+-- adversarial: X1 uniform, then minimise S3 over all phases of particles 2 and 3 --
+p=31: min S3/log p found = [0.7843 0.8291 0.7986] (3 draws of X1); same optimiser with X1 = design, perturbed start: 0.0000
+p=61: min S3/log p found = [0.8833 0.876  0.8784] (3 draws of X1); same optimiser with X1 = design, perturbed start: 0.0000
+p=101: min S3/log p found = [0.892  0.8783] (2 draws of X1); same optimiser with X1 = design, perturbed start: 0.0000
+== 5. toy model with the realised q = prod_i |<design_i, X_i>/p|^2 (12 draws each) ==
+p= 61 equal a=q^(1/6), q=0.5      : C3-(1-q) = +0.1535 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0145, max abs 0.0193 | min(C1,C2) >= 0.9992
+p= 61 unequal (0.97,0.80,0.9112)  : C3-(1-q) = +0.1450 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0212, max abs 0.0336 | min(C1,C2) >= 0.9991
+p= 61 equal, q=0.25               : C3-(1-q) = +0.1248 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0162, max abs 0.0208 | min(C1,C2) >= 0.9983
+p= 61 equal, q=0.75               : C3-(1-q) = +0.1280 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0094, max abs 0.0110 | min(C1,C2) >= 0.9997
+p=101 equal a=q^(1/6), q=0.5      : C3-(1-q) = +0.1370 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0129, max abs 0.0154 | min(C1,C2) >= 0.9995
+p=101 unequal (0.97,0.80,0.9112)  : C3-(1-q) = +0.1335 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0160, max abs 0.0198 | min(C1,C2) >= 0.9994
+p=101 equal, q=0.25               : C3-(1-q) = +0.1106 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0125, max abs 0.0145 | min(C1,C2) >= 0.9991
+p=101 equal, q=0.75               : C3-(1-q) = +0.1130 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0077, max abs 0.0091 | min(C1,C2) >= 0.9999
+p=151 equal a=q^(1/6), q=0.5      : C3-(1-q) = +0.1268 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0111, max abs 0.0132 | min(C1,C2) >= 0.9997
+p=151 unequal (0.97,0.80,0.9112)  : C3-(1-q) = +0.1205 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0173, max abs 0.0246 | min(C1,C2) >= 0.9998
+p=151 equal, q=0.25               : C3-(1-q) = +0.0990 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0106, max abs 0.0122 | min(C1,C2) >= 0.9995
+p=151 equal, q=0.75               : C3-(1-q) = +0.1060 | C3-[(1-q)+h2(q)/log2 p]: mean -0.0068, max abs 0.0086 | min(C1,C2) >= 0.9999
+DONE (finite checks only)

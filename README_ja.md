@@ -6,7 +6,9 @@
 
 [第II部](ja/multiscale/phase.md)では、正の時刻を先に選ぶと、対数発散の係数として **0から1までのすべての値** を実現できる波束配置を構成します。どの位相でも初期状態の古典極限は同じ標準ガウス分布です。続く各部では、位相に誤差を加えたり、観測時刻、力の種類、粒子数を変えたりして、この結論がどこまで成り立つかを調べます。
 
-**v1.5.0 · 到達域・典型性・予測情報の統合**　統合稿では、正則なニュートン二体で、古典極限を固定する場合と情報量曲線まで固定する場合を比較します。三体では同じ配置で到達域、大偏差、自己相関による予測の限界を扱います。
+**[v1.6.0 · 三つの散歩道を歩く](trails/README_ja.md)**　[青の道で到達域](trails/images/blue-ja.png)、[緑の道で典型性](trails/images/green-ja.png)、[赤の道で予測](trails/images/red-ja.png)をたどれます。三つの道が合流する天文台には[三体の補証](ja/review/README.md)、島には[情報回収の模型](island/README_ja.md)があります。
+
+[![量子もつれの研究地図。位相の広場から三色の道をたどり、天文台と島へ。](trails/images/overview-ja.png)](trails/README_ja.md)
 
 > 査読前の研究草稿です。検算は有限模型や古典軌道などを対象とします。連続極限の証明は原稿で扱い、専門家による独立の査読・形式検証は未実施です。
 
@@ -27,6 +29,9 @@
 | 有限個の尺度別統計だけで全ての純粋状態を予測できるか | [第XI部　有限個の初期統計で予測できるか](ja/multiscale/obstruction.md) | [本文](ja/output/pdf/obstruction.pdf) |
 | 係数ゼロでも発散は避けられないか | [第VI部補遺2〜5](ja/multiscale/gaussian-swap.md) · [発散速度](ja/multiscale/gaussian-slow.md) | [構成](ja/output/pdf/gaussian-swap.pdf) · [発散](ja/output/pdf/gaussian-divergence.pdf) |
 | 到達域、典型値、予測の幅はどう違うか | [統合稿](ja/multiscale/three-way.md) | [本文](ja/output/pdf/three-way.pdf) |
+| 抽選結果を見てから残り二人が入力を選べるか | [純度評価](ja/review/three-way-purity.md) · [点検と回答](ja/review/three-way-response.md) | [補証 P](ja/output/pdf/three-way-purity.pdf) |
+| 交換に必要な非共鳴が破れる振幅はあるか | [非共鳴と例外振幅](ja/review/three-way-nonresonance.md) | [補証 N](ja/output/pdf/three-way-nonresonance.pdf) |
+| 状態の回収と係数の予測に適した受信先は同じか | [HP-Newton から HP-Rank まで](island/README_ja.md) | [最新稿](island/HP-Rank.md) |
 
 <details>
 <summary>研究の出発点を描いたピクニックマップ</summary>
@@ -39,6 +44,7 @@
 
 ## 公開版と引用
 
+- [v1.6.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.6.0) 三体の補証と情報回収の模型
 - [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) 到達域・典型性・予測情報の統合
 - [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) 三体のもつれと発散速度
 - [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) 典型位相と予測の限界
@@ -60,7 +66,7 @@
 | 位相を独立一様に引くとどうなるか | 典型値は $(1,1,1)$ です。$(1,1,1/2)$ と $(1/2,1/2,1/2)$ は互いに異なりますが、大偏差率は一致します。 |
 | 位相の自己相関でどこまで予測できるか | 波束の各群で全てのずれに対する自己相関が同じまま、$(1,1,z)$ の $z$ を $0$ から $1$ まで変えられます。 |
 
-三体の証明案は第VI部補遺2の交換補題に依存します。衝突軌道に正の質量がある二体での正確な上端や、四体以上の非対称な係数の全領域は未解決です。
+非対称方向の大偏差下界には第VI部補遺2の同時交換補題を使います。衝突軌道に正の質量がある二体での正確な上端や、四体以上の非対称な係数の全領域は未解決です。
 
 ## 第VI部補遺2〜5　係数がゼロでも、もつれは発散するのか
 
@@ -160,7 +166,9 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-最後に `PASS  25/25` と表示されれば、25件の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
+最後に `PASS  26/26` と表示されれば、26件の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
+
+**追加の検算**　同じ Python で `-B island/quick_check.py` を実行すると、[情報回収模型の簡易検算9件](island/README_ja.md)を確認できます。大規模な列挙や C++20 の検算、[統合稿の別実装](ja/review/README.md)は別途実行します。
 
 第IV部の二つの列では、微小な量で割る際の丸め誤差を考慮します。 階数の検算では、線形代数ライブラリにより候補の整数行列が異なり得るため、各証明書の残差の上界が1未満になることを照合します。
 
@@ -179,6 +187,7 @@ python3.14 -m venv .venv
 | [VI.4D](multiscale/gaussian_slow_rigidity.py) | 共通基底の階数証明 | [全出力](multiscale/gaussian-slow-rigidity-results.txt) |
 | [VI.5](multiscale/gaussian_arith_rank.py) | 代数的な両端点の階数証明 | [全出力](multiscale/gaussian-arith-rank-results.txt) |
 | [VI.5a](multiscale/gaussian_arith_checks.py) | 消去式の恒等式 | [全出力](multiscale/gaussian-arith-check-results.txt) |
+| [補証 P・N](review/three_way_proof_checks.py) | 純度の求積、有限 Weyl 系、直和、特性多項式と周波数差 | [全出力](review/three-way-proof-results.txt) |
 | [Synthesis / 統合稿](multiscale/three_way_checks.py) | 三体の領域と位相の確率コスト | [全出力](multiscale/three-way-results.txt) |
 | [第IV部](multiscale/harmonic_checks.py) | ガウス状態の純度を2通りで計算し、有限模型で位相を全探索 | [全出力](multiscale/harmonic-results.txt) |
 | [補遺1](multiscale/harmonic_midpoint_checks.py) | 二時刻の変位と差分の誤差 | [全出力](multiscale/harmonic-midpoint-results.txt) |
@@ -196,13 +205,13 @@ python3.14 -m venv .venv
 
 ### 第IV部 補遺4の独立検算
 
-標準25件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
+標準26件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
 
 ガウス状態5例、法13の有限Weyl模型8状態、短時間の幾何7条件（各200標本）などを調べます。式 (13) の連続系での一様上界と、ほぼ全時刻での下界は解析的な証明に依存します。
 
 ### 第III部の補足検算
 
-以下の3本は標準の25件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
+以下の3本は標準の26件とは別に実行できます。上で作った仮想環境の Python に、表の引数を続けてください。
 
 | 引数 | 内容 |
 |---|---|

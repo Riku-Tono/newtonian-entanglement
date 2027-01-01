@@ -1,0 +1,9 @@
+P3 quadrature: 9 input/output pairs, maximum error 2.132e-14
+Negative control using F in place of its inverse: max 7.051e-01
+P4/P5 finite Weyl test: 870 Hermitian parts, max integrated ratio 0.242311
+P7 tagged direct sum: 24 tests, max relative fourth-power error 8.204e-16
+N3 circle generator, parity +1, dim 8: x**4*(x**2 + 1)*(5*x**2 + 12)/5
+N3 circle generator, parity -1, dim 10: (x**2 + 1)**3*(25*x**4 - 10*x**2 - 203)/25
+N4/N5: U0=3/5, U2=-3/43, Wsum=36/43, phi2=-237/215, theta2=-6/5, gap=21/215
+N9: (5 beta)^4 + 10 (5 beta)^2 - 5075 = 0
+PASS. Finite tests only. No inference of all-order nonresonance from sampled angles.

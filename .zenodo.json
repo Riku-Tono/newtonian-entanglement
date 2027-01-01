@@ -5,8 +5,8 @@
       "name": "Riku Tono"
     }
   ],
-  "version": "v1.5.0",
-  "description": "<p>The synthesis compares attainable coefficients at fixed classical limits and fixed information curves for a regular Newtonian pair. It studies attainability, large deviations and the predictive limits of phase autocorrelations on a common three-body layout.</p><p>統合稿では、正則なニュートン二体で、古典極限を固定する場合と情報量曲線まで固定する場合を比較します。三体では同じ配置で到達域、大偏差、自己相関による予測の限界を扱います。</p><p>Research drafts awaiting expert review. The checks cover finite models and classical calculations. 付属コードは連続極限を検証するものではありません。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.5.0/README.md\">English guide</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.5.0/README_ja.md\">日本語版</a></p>",
+  "version": "v1.6.0",
+  "description": "<p>Three-body purity bounds and nonresonance for the exchange lemma supplement the study of logarithmic entanglement growth under Newtonian gravity. A six-qubit model compares state recovery and coefficient prediction with fixed and adaptive Clifford measurements. Illustrated guides connect Parts I–XI with the synthesis.</p><p>ニュートン重力下の量子もつれをめぐる三体の純度評価と交換補題の非共鳴を補足しました。情報回収の研究では、6量子ビット模型で測定方法と予測誤差の関係を比較します。日英の研究地図、原稿、再現用コードを収録しています。</p><p>Research drafts awaiting expert review. Finite tests do not establish continuum limits. 専門家査読前の研究草稿です。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.6.0/README.md\">English</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.6.0/README_ja.md\">日本語</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.6.0/trails/README.md\">Trail map</a></p>",
   "upload_type": "software",
   "license": "cc-by-4.0"
 }
