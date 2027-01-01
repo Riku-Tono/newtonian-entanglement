@@ -19,9 +19,9 @@ Parts I–III are available in English and Japanese. The full texts and PDFs of 
 
 > Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
 
-**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** includes Parts I–VI and the revised Addendum 4 to Part IV. To cite this release, select v1.2.0 on Zenodo and use its version-specific DOI.
+**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** includes Parts I–VI and the revised Addendum 4 to Part IV. Use the DOI below to cite this release.
 
-[Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [Previous release v1.1.0 (Parts I–III)](https://doi.org/10.5281/zenodo.25858813)
+[![DOI 10.5281/zenodo.25863122](https://zenodo.org/badge/DOI/10.5281/zenodo.25863122.svg)](https://doi.org/10.5281/zenodo.25863122) · [Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [Previous release v1.1.0 (Parts I–III)](https://doi.org/10.5281/zenodo.25858813)
 
 ## What stays fixed and what varies in Part II
 
