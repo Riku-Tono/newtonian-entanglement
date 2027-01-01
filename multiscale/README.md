@@ -27,6 +27,19 @@ The successive Part IV lower bounds below concern $\liminf_{n\to\infty} S_1(2^{-
 | [Addendum 3](../ja/multiscale/harmonic-endpoint.md) | Integration over symmetric matrices | $1$ | [Addendum 3](../ja/output/pdf/harmonic-endpoint.pdf) |
 | [Addendum 4](../ja/multiscale/harmonic-return.md) | Short-time overlaps of Schmidt components | **$13/12$** | [Addendum 4](../ja/output/pdf/harmonic-return.pdf) |
 
+### Revisions to Addendum 4
+
+On 1 January 2027, following an AI review by Claude, the [manuscript](../ja/multiscale/harmonic-return.md) and [PDF](../ja/output/pdf/harmonic-return.pdf) were revised without changing the conclusions or the numbering of equations (1)–(26). Expert peer review and formal verification remain pending.
+
+| Location | Clarification |
+|---|---|
+| §§2–3, (3)–(8) | The proof specifies the threshold for discarding heavy cells, bounds both reduced states after Schmidt truncation and controls the integrated smoothing error. |
+| §5.2, (17)–(19) | Cover the outputs by balls of radius $D^3$. For each output, count cells on a fixed input grid. At fixed input and output, apply the time fraction once. At $D=U=h^{1/6}$ the margin over the estimate giving a lower bound of 1 is one power of $U$. |
+| §6.1, (24)–(25) | The proof gives the weights of the time bands and an explicit positive decay exponent. A common truncation form, mass bound for translated cells and bound on the centers give uniform constants for all admissible product inputs and all sufficiently small real $h$. |
+| §§7–8, (26) | The proof handles cells crossing coarse boundaries and applies (25) at $\widehat h=h^{s/3}$ for each term. Even after summing the products, the estimate is summable along the original dyadic sequence, yielding $13s/36$ for almost every time. |
+
+The [independent script](review_checks_IV_4.py) and [report](review-results-IV-4.txt) cover the finite counterparts of (6) at all 169 centers modulo 13. The direct comparison in (7) uses three representative centers. The short-time geometry check uses a fixed width. Uniformity of (13) in the continuum and optimality of $13/12$ lie outside the scope of these tests.
+
 ## Revisions to Part III
 
 The [revision notes](noise-revision.md) assess five comments from Claude. The main changes cover the common lattice in §2, the error bound at each stage in §5.3 and the comparison between sample means and bounds on the population mean in §7.1.

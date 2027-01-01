@@ -58,7 +58,9 @@ $$
 
 右列は [補遺4 §§1, 8](ja/multiscale/harmonic-return.md) が与える **二進列での下極限** $\liminf_{n\to\infty} S_1(2^{-n},t)/n$ の下界です。例外となる零集合を除き、通常の極限があれば同じ下界が従います。最良の下界、全実数 $h\downarrow0$ での下極限、ニュートン重力での同様の評価は未解決です。
 
-本文PDFは追記前の版です。最大情報量での下界を追うには [本文](ja/output/pdf/harmonic.pdf) → [補遺1](ja/output/pdf/harmonic-midpoint.pdf) → [補遺2](ja/output/pdf/harmonic-gram.pdf) → [補遺3](ja/output/pdf/harmonic-endpoint.pdf) → [補遺4](ja/output/pdf/harmonic-return.pdf) の順にお読みください。
+**補遺4の改訂（2027年1月1日）**　ClaudeによるAIレビューを受け、[改訂稿](ja/multiscale/harmonic-return.md)と[PDF](ja/output/pdf/harmonic-return.pdf)に証明を補いました。下界と式番号 (1)–(26) は変わりません。§5.2 では、出力を固定して入力の候補を数える手順と、入出力を固定して時間の割合を求める手順を分けました。§6.1 と §8 では、尺度を変えた後のすべての積に同じ定数で式 (25) を使える理由を示しました。[改訂箇所と検算の範囲](ja/multiscale/README.md)も参照してください。
+
+第IV部の本文PDFは補遺の追記前の版です。最大情報量での下界を追うには [本文](ja/output/pdf/harmonic.pdf) → [補遺1](ja/output/pdf/harmonic-midpoint.pdf) → [補遺2](ja/output/pdf/harmonic-gram.pdf) → [補遺3](ja/output/pdf/harmonic-endpoint.pdf) → [補遺4・改訂稿](ja/output/pdf/harmonic-return.pdf) の順にお読みください。
 
 ## 第V部と第VI部　力の向きと粒子数
 
@@ -105,6 +107,12 @@ python3.14 -m venv .venv
 | [独立計算](review/independent_checks.py) | 古典流を複素ステップ微分で再計算し、位相平均を別法で0.5469854933と確認 | [全出力](review/independent-results.txt) |
 
 **出力の読み方**　有限模型は写像 $(x,y)\mapsto(x+y,x-y)$ を使います。第III部の検算では乱数シードを `20270101` とし、36条件で各32回試行します。例えば法225、$d=1$、$a=1/2$ の行では、増分の標本平均は **0.772241ビット** です。半ビットは極限での予測値です。このサイズでは両者に差があり、所定の精度に必要な $h$ も未確定です。
+
+### 第IV部 補遺4の独立検算
+
+標準11件とは別に、仮想環境の Python で `-B multiscale/review_checks_IV_4.py` を実行してください。最後に `All assertions passed.` と表示されます。[検算コード](multiscale/review_checks_IV_4.py)と[参照出力](multiscale/review-results-IV-4.txt)を両ZIPに収録しています。
+
+ガウス状態5例、法13の有限Weyl模型8状態、短時間の幾何7条件（各200標本）などを調べます。式 (13) の連続系での一様上界と、ほぼ全時刻での下界は解析的な証明に依存します。
 
 ### 第III部の補足検算
 

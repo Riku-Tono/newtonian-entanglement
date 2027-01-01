@@ -60,7 +60,9 @@ The model has two equal masses in three dimensions and no external trap. The ini
 
 The right column bounds the **dyadic lower limit** $\liminf_{n\to\infty} S_1(2^{-n},t)/n$ in [Addendum 4, §§1 and 8](ja/multiscale/harmonic-return.md). The same bounds apply wherever the ordinary limit exists, up to a null set of times. Sharpness, the lower limit over all real $h\downarrow0$, and the analogous question for gravity remain open.
 
-The main PDF predates the addenda. Follow the improvements in order from the [original paper](ja/output/pdf/harmonic.pdf) through [Addendum 1](ja/output/pdf/harmonic-midpoint.pdf), [2](ja/output/pdf/harmonic-gram.pdf), [3](ja/output/pdf/harmonic-endpoint.pdf) and [4](ja/output/pdf/harmonic-return.pdf).
+**Addendum 4 revision (1 January 2027)** · Following an AI review by Claude, the [revised manuscript](ja/multiscale/harmonic-return.md) and [PDF](ja/output/pdf/harmonic-return.pdf) expand the proof. The bounds and equation numbers (1)–(26) are unchanged. Section 5.2 separates counting possible inputs at fixed output from estimating the fraction of time at a fixed input and output. Sections 6.1 and 8 show why the same constant in (25) works for every rescaled product. See the [revision notes and scope of the checks](multiscale/README.md).
+
+The main Part IV PDF predates the addenda. Follow the improvements in order from the [original paper](ja/output/pdf/harmonic.pdf) through [Addendum 1](ja/output/pdf/harmonic-midpoint.pdf), [2](ja/output/pdf/harmonic-gram.pdf), [3](ja/output/pdf/harmonic-endpoint.pdf) and [revised Addendum 4](ja/output/pdf/harmonic-return.pdf).
 
 ## Parts V and VI. Direction of the force and number of particles
 
@@ -107,6 +109,12 @@ The final line `PASS  11/11` means that all eleven programs passed their interna
 | [Independent checks](review/independent_checks.py) | Complex-step differentiation of the classical flow and an independent calculation of the phase average, 0.5469854933. | [Report](review/independent-results.txt) |
 
 **Reading the output** · The finite model uses the map $(x,y)\mapsto(x+y,x-y)$. The Part III check uses seed `20270101` and 32 draws for each of 36 settings. For example, the row with modulus 225, $d=1$ and $a=1/2$ gives a sample mean increase of **0.772241 bits**. The half-bit prediction is a limiting value. The difference is still visible at this size, and the analysis gives no threshold on $h$ for a prescribed accuracy.
+
+### Independent checks for Part IV, Addendum 4
+
+Run `-B multiscale/review_checks_IV_4.py` with the Python executable from the virtual environment above, separately from the eleven standard checks. The final line should read `All assertions passed.` Both ZIPs include the [script](multiscale/review_checks_IV_4.py) and [reference output](multiscale/review-results-IV-4.txt).
+
+The checks cover five Gaussian examples, eight states in a finite Weyl model modulo 13, and seven short-time geometry settings with 200 samples each. The uniform continuum estimate (13) and the lower bounds for almost every time rely on the analytical proof.
 
 ### Additional checks for Part III
 
