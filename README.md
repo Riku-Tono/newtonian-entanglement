@@ -1,14 +1,16 @@
 # Logarithmic entanglement growth under Newtonian gravity
 
+[日本語](README_ja.md) · **English** · [Part II PDF](output/pdf/phase.pdf) · [Part III PDF](output/pdf/noise.pdf) · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [SHA-256](releases/SHA256SUMS.txt)
+
+Two initially unentangled particles evolve under Newtonian attraction. Keep the position, momentum and weight of each initial wave packet fixed. **How much can the subsequent entanglement change if we vary only the phases?**
+
+[Part II](multiscale/phase.md) constructs a family of wave packets for which **every logarithmic coefficient from 0 to 1** is attainable. All phase choices give the same standard Gaussian classical limit. [Part III](multiscale/noise.md) asks what happens when independent Gaussian errors perturb the phases. Some noise levels change the coefficient. Others leave it intact while adding a finite number of bits.
+
+> Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
+
+**Versions** · The current ZIP includes Part III. The archived release and its version-specific DOI below cover Parts I and II.
+
 [**v1.0.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.0.0) [![DOI 10.5281/zenodo.25857766](https://zenodo.org/badge/DOI/10.5281/zenodo.25857766.svg)](https://doi.org/10.5281/zenodo.25857766) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765)
-
-**English** · [日本語](README_ja.md) · [Part II (PDF)](output/pdf/phase.pdf) · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [SHA-256](releases/SHA256SUMS.txt)
-
-Two initially unentangled particles evolve under Newtonian attraction. Suppose we keep the position, momentum and weight of each initial wave packet fixed. **How much can we change the subsequent entanglement by varying only the phases?**
-
-The [revised Part II](multiscale/phase.md) constructs a family of packet configurations for which **every logarithmic coefficient from 0 to 1** is attainable. All choices of phases give the same standard Gaussian classical limit.
-
-> Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code reproduces selected calculations on finite models and classical trajectories.
 
 ## What stays fixed and what varies
 
@@ -24,9 +26,19 @@ $$
 
 A zero coefficient gives only $S_1=o(\log_2(1/h))$. The entropy could still diverge. The construction may depend on the observation time. The draft leaves open whether the same conclusion holds for six particles and whether a divergence threshold is noncomputable.
 
+## How sensitive is the design to phase noise?
+
+In [Part III](multiscale/noise.md), we choose the phases before observing the errors. Each packet on each particle receives an independent, centered Gaussian phase error with standard deviation $\sigma$ radians. We compute the entropy of each pure realization before averaging. Write $L=\log_2(1/h)$. The following limits hold in mean absolute error.
+
+- At fixed $\sigma$, coefficient $c$ becomes $1-(1-c)e^{-2\sigma^2}$. For example, $\sigma=0.5$ takes a coefficient of zero to approximately 0.393469.
+- For $\sigma=h^\alpha$, the change in bits tends to zero for every $\alpha>0$.
+- For $\sigma=a/\sqrt L$, the coefficient is unchanged and the increase tends to $2a^2(1-c)$ bits. At $c=0$ and $a=1/2$ this gives **half a bit**.
+
+For $c<1$, §8 shows how to choose the noise level in advance so that the **increase above the noiseless entropy** matches any nonnegative $f(h)=o(L)$ with $o(1)$ bits of mean absolute error. The noiseless baseline remains in the total.
+
 ## Reproduce the numerical checks
 
-Extract the ZIP and run the commands in the directory containing [reproduce.py](reproduce.py). The tested environment uses **Python 3.14.11, NumPy 2.5.5 and SciPy 1.18.1**. [requirements.txt](requirements.txt) pins the dependencies. After installation, all checks run offline without external data.
+In the working tree or the extracted ZIP, run the commands from the directory containing [reproduce.py](reproduce.py). The tested environment uses **Python 3.14.11, NumPy 2.5.5 and SciPy 1.18.1**. [requirements.txt](requirements.txt) pins the dependencies. After installation, all checks run offline without external data.
 
 **Windows · PowerShell**
 
@@ -44,20 +56,34 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-The final line `PASS  3/3` means all three programs passed their internal assertions and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`.
+The final line `PASS  4/4` means that all four programs passed their internal checks and matched the reference reports within numerical tolerances. Keep assertions enabled by omitting `-O`. The archived v1.0.0 ZIP ends with `PASS  3/3`.
 
 | Code | What to look for | Reference |
 |---|---|---|
+| [Phase noise](multiscale/noise_checks.py) (Part III) | Check mean purity on all $9^4$ rectangles modulo 9 and test entropy ratios for moduli 25, 81 and 225. Compare sample increases in bits with bounds on the mean. | [Report](multiscale/noise-results.txt) |
 | [Finite models](multiscale/finite_checks.py) | Uniform input modulo 127 gives 0 bits with constant phases and 6.988685 bits with a quadratic phase on particle 1. | [Report](multiscale/finite-results.txt) |
 | [Research note checks](log/verification/entropy_checks.py) | Short-time six-body bounds, variations of the classical flow, a circular orbit and a finite-matrix phase average. | [Report](log/verification/entropy-results.txt) |
 | [Independent checks](review/independent_checks.py) | Complex-step differentiation of the classical flow and an independent calculation of the phase average, 0.5469854933. | [Report](review/independent-results.txt) |
 
-The finite map $(x,y)\mapsto(x+y,x-y)$ isolates the effect of phases. Random phases use seed `20270101` and 32 draws per size. The entropies in bits in the table are distinct from the coefficient $c$ in the continuum problem. The programs do not simulate the full quantum Newtonian evolution or compute the limit $h\to0$.
+**Reading the output** · The finite model uses the map $(x,y)\mapsto(x+y,x-y)$. The Part III check uses seed `20270101` and 32 draws for each of 36 settings. For example, the row with modulus 225, $d=1$ and $a=1/2$ gives a sample mean increase of **0.772241 bits**. The half-bit prediction is a limiting value. The difference is still visible at this size, and the analysis gives no threshold on $h$ for a prescribed accuracy.
+
+### Additional checks for Part III
+
+Run these separately from the four standard checks. Append each set of arguments to the path of the Python executable in the virtual environment above.
+
+| Arguments | Calculation |
+|---|---|
+| `-B multiscale/review_checks_III.py` | [Independent checks](multiscale/review_checks_III.py) and [reference output](multiscale/review-results-III.txt). The sampling experiments use 48 draws per setting. |
+| `-B multiscale/integrated_bound.py` | [Integrated lower bound in §5.3](multiscale/integrated_bound.py) for 147 cases. |
+| `-B log/verification/phase_noise.py` | Print the [84 settings](log/verification/phase_noise.csv) of the [one-sided noise model](log/verification/phase_noise.md) as CSV. |
+
+Compare the CSV fields numerically. Across all 84 settings, the largest absolute difference from the saved values in our rerun was $1.78\times10^{-15}$.
 
 ## Reading guide
 
 | Question | Where to start |
 |---|---|
+| How do phase errors affect the coefficient and the change in bits? | [Part III](multiscale/noise.md) · [PDF](output/pdf/noise.pdf) · [Revision notes](multiscale/noise-revision.md). See §1 for the theorems, §5.3 for the error bound, §7 for finite models and §8 for prescribing the increment. |
 | How can phase alone change the coefficient? | [Part II](multiscale/phase.md) · [PDF](output/pdf/phase.pdf) · [Overview and revisions](multiscale/README.md). Section 1 states both theorems. Section 8 proves the main result. Section 9 uses a different configuration for comparison. |
 | What do information profiles across scales predict? | [Part I](multiscale/law.md) develops bounds and typical-phase estimates. It uses local propagation results from the earlier note. |
 | Which hypotheses, counterexamples and short-time bounds apply to two and six particles? | [Earlier research note](log/verification/entropy-audit.md) · [PDF](log/verification/entropy-audit.pdf) · [Independent review and supplementary arguments](review/audit-review.md) |

@@ -1,4 +1,4 @@
-"""Run all three diagnostics and compare their reports with the saved values."""
+"""Run the diagnostics and compare their reports with the saved values."""
 from contextlib import redirect_stdout
 from io import StringIO
 from math import isclose
@@ -13,6 +13,7 @@ CHECKS = (
     ("multiscale/finite_checks.py", "multiscale/finite-results.txt"),
     ("log/verification/entropy_checks.py", "log/verification/entropy-results.txt"),
     ("review/independent_checks.py", "review/independent-results.txt"),
+    ("multiscale/noise_checks.py", "multiscale/noise-results.txt"),
 )
 NUMBER = re.compile(r"(?<!\w)[+-]?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?")
 
@@ -67,7 +68,7 @@ def main():
             print(output.getvalue(), end="")
         compare(output.getvalue(), (ROOT / reference).read_text(encoding="utf-8-sig"))
         print(f"PASS  {reference}")
-    print("\nPASS  3/3")
+    print(f"\nPASS  {len(CHECKS)}/{len(CHECKS)}")
 
 
 if __name__ == "__main__":

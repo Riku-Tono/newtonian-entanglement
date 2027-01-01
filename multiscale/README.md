@@ -6,7 +6,12 @@
 
 - [Part I. General laws, hypotheses, and proofs](law.md) covers bounds from scale-dependent data, attainment of the upper bound, random product phases, and an estimate retaining phase information.
 - [Part II. Varying the Newtonian two-body divergence coefficient through phase alone](phase.md) ([PDF](../output/pdf/phase.pdf)) gives a self-contained presentation of the theorems and proofs. Section 1 states both theorems, §§2–7 develop the common lemmas, §8 proves the main theorem (11) on a single lattice, and §9 proves the comparison theorem for a different curve (8).
+- [Part III. Initial phase errors in the Newtonian two-body problem](noise.md) ([PDF](../output/pdf/noise.pdf)) studies independent Gaussian phase errors on the common lattice. Section 7 explains the [finite-model checks](noise_checks.py) and [results](noise-results.txt).
 - [Finite-model checks](finite_checks.py) and [output](finite-results.txt) independently illustrate how phases change the outcome and why minimization and averaging need not commute.
+
+## Revisions to Part III
+
+The [revision notes](noise-revision.md) assess five comments from Claude. The main changes cover the common lattice in §2, the error bound at each stage in §5.3 and the comparison between sample means and bounds on the population mean in §7.1.
 
 ## Revisions to Part II
 
