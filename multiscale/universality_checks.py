@@ -1,4 +1,8 @@
-"""Classical derivatives and a finite digit model. No semiclassical limit test."""
+"""Classical derivatives, flight-time quadrature and a finite digit model.
+
+The reflection test reconstructs flight times, not trajectories inside the wall.
+No semiclassical entropy limit is computed.
+"""
 import os
 
 if __name__ == "__main__":
@@ -8,8 +12,10 @@ if __name__ == "__main__":
         os.environ[key] = "1"
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import quad, solve_ivp
 from scipy.linalg import block_diag, expm
+from scipy.optimize import brentq
+from scipy.special import ndtr, roots_legendre
 
 
 I = np.eye(3)
@@ -70,7 +76,7 @@ def central(name, amp, beta, mu=0.0):
     check(name, canonical_flow(m1, m2, t, rel), direct, (6, 6))
 
 
-def harmonic(m1, m2, axes, t, expected):
+def harmonic(m1, m2, axes, t, expected, name=None):
     # Relative frequency 1 on the first 'axes' coordinates, free elsewhere.
     on = np.diag(np.arange(3) < axes).astype(float)
     zero = np.zeros((3, 3))
@@ -79,7 +85,8 @@ def harmonic(m1, m2, axes, t, expected):
                     [zero, zero, zero, I/m2], [k, zero, -k, zero]])
     c, s = np.cos(t), np.sin(t)
     rel = np.kron([[c, s], [-s, c]], on)+np.kron([[1, t], [0, 1]], I-on)
-    name = f"axes={axes} m={m1},{m2} t={t/np.pi:g}pi"
+    if name is None:
+        name = f"axes={axes} m={m1},{m2} t={t/np.pi:g}pi"
     flow = canonical_flow(m1, m2, t, rel)
     check(name, flow, expm(t*gen), expected)
     if axes == 1 and t == 2*np.pi:
@@ -131,6 +138,89 @@ def digit(m):
     print(f"M={m}  K={m**6}  Schmidt rank={rank}  purity={prob @ prob:.9f}")
 
 
+def extra_root():
+    # det(F-O) = 4 sin(x) (sin(x)-x cos(x)), x = omega*t/2.
+    x = brentq(lambda u: np.sin(u)-u*np.cos(u), np.pi, 1.5*np.pi, xtol=1e-14)
+    print(f"\nOne-axis extra root. omega*t={2*x:.12f}  t/T={x/np.pi:.12f}")
+    print("Offsets in omega*t, m1=m2=2. Compare with expm.")
+    print("case                  A B C D        q/6     direct        sym")
+    for offset in (-.001, 0., .001):
+        harmonic(2, 2, 1, 2*x+offset, (6, 1 if offset == 0 else 2),
+                 f"root {offset:+.3f}")
+
+
+def profile(u):
+    """Return g(u) and u*g'(u) for positive energies in the smooth-wall example."""
+    g, scaled = np.ones_like(u), np.zeros_like(u)
+    low, high = u < 1, u > 2
+    v = u[low]
+    part = np.exp(-1/(1-v))/v
+    g[low] = 1/np.log(np.e+part)
+    scaled[low] = g[low]**2 * (part/(np.e+part)) * (1+v/(1-v)**2)
+    w = u[high]-2
+    g[high] += w*np.exp(-1/w)
+    scaled[high] = u[high]*np.exp(-1/w)*(1+1/w)
+    return g, scaled
+
+
+def abel_quadrature(n):
+    # X(u) = (2/pi) integral_0^(pi/2) g(u sin^2 theta) dtheta.
+    # sqrt(E)*(Abel X)'(E) = integral_0^1 [X(u)+2u X'(u)] dy, u=E(1-y^2).
+    # Cluster nodes near u=0 and theta=0 for the logarithmic endpoint.
+    t, weights = roots_legendre(n)
+    z = (t+1)/2
+    weights = 2*weights*z**3
+    arg = np.outer(z**4*(2-z**4), np.sin(np.pi/2*z**4)**2)
+
+    def recover(energy):
+        g, scaled = profile(energy*arg)
+        return weights @ (g+2*scaled) @ weights
+
+    return recover
+
+
+def reflection():
+    energies = np.array([.15, .8, 1.05, 1.4, 1.9, 2.6, 4.])
+    target, _ = profile(energies)
+    print("\nAbel reconstruction of g at seven energies.")
+    for n in (128, 256, 512):
+        recover = abel_quadrature(n)
+        values = np.array([recover(e) for e in energies])
+        err = np.max(np.abs(values-target))
+        print(f"n={n:4d}  max absolute error={err:.3e}")
+    assert err < 1e-8
+
+    # Keep the finest quadrature. Time inside the wall is twice the one-way time.
+    t, step = 3., .001
+
+    def outgoing(x, v):
+        returned = -x/v + 2*recover(v*v/2)/v
+        assert returned < t
+        return np.array([-v*(t-returned), -v])
+
+    rel = np.zeros((6, 6))
+    error = 0.
+    for i, (x, v) in enumerate(((-.5, 1.45), (-1., 1.55), (-1.5, 1.65))):
+        error = max(error, np.max(np.abs(outgoing(x, v)-[2-x-t*v, -v])))
+        for j, (dx, dv) in enumerate(((step, 0.), (0., step))):
+            diff = outgoing(x+dx, v+dv)-outgoing(x-dx, v-dv)
+            rel[[i, i+3], i+3*j] = diff/(2*step)
+    assert error < 1e-9
+    print(f"Reflection from flight times at t=3. Max output error={error:.3e}")
+    print("Central differences vs. exchange with free flight, and symplectic form.")
+    print("case                  A B C D        q/6     direct        sym")
+    free = np.kron([[1, t/2], [0, 1]], I)
+    check("three reflections", canonical_flow(2, 2, t, rel),
+          np.kron([[0, 1], [1, 0]], free), (0, 6))
+
+    # x and v have variances 2 and 1/2. Compare density integrals and the CDF.
+    px = quad(lambda x: np.exp(-x*x/4)/(2*np.sqrt(np.pi)), -2, 0)[0]
+    pv = quad(lambda v: np.exp(-v*v)/np.sqrt(np.pi), np.sqrt(2), 2)[0]
+    mass = ((ndtr(np.sqrt(2))-.5)*(ndtr(2*np.sqrt(2))-ndtr(2.)))**3
+    assert mass > 0 and abs((px*pv)**3-mass) < 1e-18
+    print(f"Gaussian mass of the three-axis box={mass:.9e}")
+
+
 if __name__ == "__main__":
     print("Classical 3D flow. Max entry errors vs. complex step or expm, and symplectic form.")
     print("case                  A B C D        q/6     direct        sym")
@@ -148,4 +238,6 @@ if __name__ == "__main__":
     print("\nOne-axis period. Integer digits with local phases exp(2 pi i qx qy / M).")
     for m in (2, 3):
         digit(m)
+    extra_root()
+    reflection()
     print("PASS. Finite checks only, no continuous entropy limit computed.")

@@ -12,12 +12,14 @@
 | 同じ配置から位相だけでどこまで変えられるか | [第II部　ニュートン二体](ja/multiscale/phase.md) | [本文](ja/output/pdf/phase.pdf) |
 | 消えていく位相誤差が半ビットの差を残すのはいつか | [第III部　ガウス誤差](ja/multiscale/noise.md) | [本文](ja/output/pdf/noise.pdf) |
 | 一度準備した状態で、どの時刻でも係数を0に保てるか | [第IV部　調和二体](ja/multiscale/harmonic.md) · [補遺4](ja/multiscale/harmonic-return.md) | [本文](ja/output/pdf/harmonic.pdf) · [最新の下界](ja/output/pdf/harmonic-return.pdf) |
-| 力の種類や向きが変わると、係数の上限はどう変わるか | [第V部　古典流のランク](ja/multiscale/universality.md) | [本文](ja/output/pdf/universality.pdf) |
+| 力の種類や向きが変わると、係数の上限はどう変わるか | [第V部　古典流のランク](ja/multiscale/universality.md) | [改訂稿](ja/output/pdf/universality.pdf) |
 | 三粒子のうち一つだけ係数を0にできるか | [第VI部　多粒子の分割](ja/multiscale/many.md) · [補遺](ja/multiscale/many-symmetric.md) | [本文・補遺](ja/output/pdf/many.pdf) |
 
 > 2027年1月1日付の研究稿です。専門家による査読、形式検証、先取性の確認は未実施です。付属コードは有限模型や古典軌道を検算します。連続系の極限は原稿で解析的に扱います。
 
-**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** は第I〜VI部と第IV部・補遺4の改訂稿を収録しています。この版を引用する際は、下の専用DOIをお使いください。
+**[第V部の改訂稿](ja/multiscale/universality.md)と追加検算は、現在の配布用ZIPに収録しています。** §15の命題3では、等質量で交差ブロックだけを使う公式が上端を過大評価する例を示します。
+
+**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** は第I〜VI部と第IV部・補遺4の改訂稿を収録しています。下の専用DOIは、第V部の今回の改訂より前の v1.2.0 を指します。
 
 [![DOI 10.5281/zenodo.25863122](https://zenodo.org/badge/DOI/10.5281/zenodo.25863122.svg)](https://doi.org/10.5281/zenodo.25863122) · [Zenodo（全バージョン共通DOI）](https://doi.org/10.5281/zenodo.25857765) · [旧版 v1.1.0（第I〜III部）](https://doi.org/10.5281/zenodo.25858813)
 
@@ -66,6 +68,8 @@ $$
 
 **一軸だけをばねで結ぶとどうなるか。** [第V部](ja/multiscale/universality.md)では、標準ガウスの古典極限と第II部の情報量曲線を固定し、§1の正則性やモーメントの条件の下で、古典流の微分から係数の上限を求めます。一軸のばねでは相対運動の半周期後に $2/3$、一周期後に $1/3$ です。三軸を同じばねで結ぶと両方とも1です。ニュートン重力、クーロン力、等方的な調和力、湯川型の力では、非零の相互作用と各固定時刻 $t\ne0$ に対し、位相だけで $[0,1]$ を実現する配置があります。
 
+**相手の情報がすべて伝われば、もつれは増えるか。** [第V部の改訂稿](ja/multiscale/universality.md)の §15 では、等質量の二粒子が、位置の一定のずれを除いて自由運動後の位置・運動量を交換する例を示します。正のガウス測度をもつ領域で交差ブロックは可逆でも、自己ブロックがゼロなので、その領域の上端への寄与はゼロです。異質量なら §13 の通り、交差ブロックのランクだけで上端を求められます。
+
 **三粒子で $(1,1,0)$ を作れるか。** [第VI部](ja/multiscale/many.md)では、各粒子と残り二粒子の間の係数を並べます。正の時刻を先に選び、十分に離れた三粒子が一直線上で静止するある古典初期点に集中させます。粗い尺度の条件 $(H_s)$、$0<s\le1$ の下で、同じ配置から位相だけで $[0,s]^3$ 内の三角不等式を満たすすべての点を実現します。$s=1$ なら $(1,1,0)$ もその一つです。標準ガウスの古典極限で同じ全域が得られるかは未解決です。[一般の粒子数の補遺](ja/multiscale/many-symmetric.md)は正則性と微分条件の下で、全分割の上限の同時達成と、置換対称な係数の範囲を扱います。
 
 ## 数値検算を再現する
@@ -99,7 +103,7 @@ python3.14 -m venv .venv
 | [補遺2](multiscale/harmonic_gram_checks.py) | 有限Weyl模型、三時刻の相関と特異値 | [全出力](multiscale/harmonic-gram-results.txt) |
 | [補遺3](multiscale/harmonic_endpoint_checks.py) | 対称行列上のガウス平均と格子点の数え上げ | [全出力](multiscale/harmonic-endpoint-results.txt) |
 | [補遺4](multiscale/harmonic_return_checks.py) | シュミット成分の重なりと下界に使う指数の計算 | [全出力](multiscale/harmonic-return-results.txt) |
-| [第V部](multiscale/universality_checks.py) | 古典流12例、一軸ばねの半周期と一周期の違い | [全出力](multiscale/universality-results.txt) |
+| [第V部](multiscale/universality_checks.py) | 古典流12例に加え、一軸ばねの別のランク低下時刻と等質量での反射を検算 | [全出力](multiscale/universality-results.txt) |
 | [第VI部](multiscale/many_checks.py) | 有限模型で $(1,1,0)$ に対応するランク $(25,25,1)$ を確認。格子上の34,481個の許容点を再構成 | [全出力](multiscale/many-results.txt) |
 | [位相ノイズ](multiscale/noise_checks.py)（第III部） | 法9の全 $9^4$ 長方形で平均純度の式を照合。法25、81、225でエントロピー比を検算し、増分の母平均の上下界と標本値を比較 | [全出力](multiscale/noise-results.txt) |
 | [有限模型](multiscale/finite_checks.py) | 法127の一様入力で、位相一定なら0ビット、粒子1に二次位相を加えると6.988685ビット | [全出力](multiscale/finite-results.txt) |

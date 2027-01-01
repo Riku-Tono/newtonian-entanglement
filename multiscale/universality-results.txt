@@ -22,4 +22,21 @@ t=0.0125  6.005e-05  3.440e-05
 One-axis period. Integer digits with local phases exp(2 pi i qx qy / M).
 M=2  K=64  Schmidt rank=4  purity=0.250000000
 M=3  K=729  Schmidt rank=9  purity=0.111111111
+
+One-axis extra root. omega*t=8.986818915818  t/T=1.430296653124
+Offsets in omega*t, m1=m2=2. Compare with expm.
+case                  A B C D        q/6     direct        sym
+root -0.001           6 2 2 6   0.666667   3.44e-15   2.22e-16
+root +0.000           6 1 1 6   0.333333   3.77e-15   3.33e-16
+root +0.001           6 2 2 6   0.666667   3.22e-15   3.33e-16
+
+Abel reconstruction of g at seven energies.
+n= 128  max absolute error=4.740e-06
+n= 256  max absolute error=4.018e-08
+n= 512  max absolute error=5.833e-11
+Reflection from flight times at t=3. Max output error=1.419e-13
+Central differences vs. exchange with free flight, and symplectic form.
+case                  A B C D        q/6     direct        sym
+three reflections     0 6 6 0   0.000000   1.66e-13   1.10e-13
+Gaussian mass of the three-axis box=6.361213174e-07
 PASS. Finite checks only, no continuous entropy limit computed.

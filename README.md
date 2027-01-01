@@ -12,14 +12,16 @@ For any one positive time chosen in advance, [Part II](multiscale/phase.md) cons
 | How far can phases alone move the coefficient? | [II. Two particles under gravity](multiscale/phase.md) | [Paper](output/pdf/phase.pdf) |
 | When do vanishing phase errors leave half a bit behind? | [III. Gaussian noise](multiscale/noise.md) | [Paper](output/pdf/noise.pdf) |
 | Can one preparation keep the coefficient at zero at every time? | [IV. Harmonic interaction](ja/multiscale/harmonic.md) · [Addendum 4](ja/multiscale/harmonic-return.md) | [Paper](ja/output/pdf/harmonic.pdf) · [Latest bound](ja/output/pdf/harmonic-return.pdf) |
-| How do the type and direction of a force affect the upper limit? | [V. Rank of the classical flow](ja/multiscale/universality.md) | [Paper](ja/output/pdf/universality.pdf) |
+| How do the type and direction of a force affect the upper limit? | [V. Rank of the classical flow](ja/multiscale/universality.md) | [Revision](ja/output/pdf/universality.pdf) |
 | Can just one of three particles have a zero coefficient? | [VI. Many-body bipartitions](ja/multiscale/many.md) · [Addendum](ja/multiscale/many-symmetric.md) | [Both](ja/output/pdf/many.pdf) |
 
 Parts I–III are available in English and Japanese. The full texts and PDFs of Parts IV–VI are in Japanese. This guide summarizes them in English, and both ZIPs contain all eleven checks and their reference outputs.
 
 > Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
 
-**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** includes Parts I–VI and the revised Addendum 4 to Part IV. Use the DOI below to cite this release.
+**The current reproduction ZIPs include [revised Part V](ja/multiscale/universality.md) and its new checks.** Proposition 3 in §15 shows that using the cross block alone can overestimate the endpoint for equal masses.
+
+**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** includes Parts I–VI and the revised Addendum 4 to Part IV. The version-specific DOI below identifies v1.2.0, which predates the Part V revision.
 
 [![DOI 10.5281/zenodo.25863122](https://zenodo.org/badge/DOI/10.5281/zenodo.25863122.svg)](https://doi.org/10.5281/zenodo.25863122) · [Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [Previous release v1.1.0 (Parts I–III)](https://doi.org/10.5281/zenodo.25858813)
 
@@ -68,6 +70,8 @@ The main Part IV PDF predates the addenda. Follow the improvements in order from
 
 **What if the spring acts along just one axis?** [Part V](ja/multiscale/universality.md) derives the upper endpoint from the derivative of the classical flow, assuming the standard Gaussian classical limit, the Part II profile and the regularity and moment conditions in §1. For a spring along one axis the endpoint is $2/3$ after half a period of relative motion and $1/3$ after a full period. Identical springs along all three axes give 1 at both times. For nonzero Newtonian, Coulomb, isotropic harmonic and Yukawa interactions, each fixed $t\ne0$ admits a configuration realizing $[0,1]$ by phase alone.
 
+**What if the particles simply exchange their data?** Section 15 of the [revised Part V](ja/multiscale/universality.md) constructs an equal-mass example in which the particles exchange their free-flight data up to constant position shifts. On a set of positive Gaussian measure, the cross block is invertible but the self block vanishes, so this set contributes zero to the upper endpoint. For unequal masses, §13 shows that the rank of the cross block suffices.
+
 **Can three particles realize $(1,1,0)$?** [Part VI](ja/multiscale/many.md) records the coefficient for each particle against the other two. Fix a positive time and concentrate the initial data at a suitable classical configuration of three well-separated particles at rest on a line. Under the coarse-scale condition $(H_s)$ with $0<s\le1$, varying phases on one configuration realizes exactly the triples in $[0,s]^3$ satisfying the triangle inequalities. These include $(1,1,0)$ when $s=1$. The full region for a standard Gaussian classical limit remains open. For general particle counts the [addendum](ja/multiscale/many-symmetric.md) studies simultaneous upper endpoints and permutation-symmetric coefficients under regularity and derivative assumptions.
 
 ## Reproduce the numerical checks
@@ -101,7 +105,7 @@ The final line `PASS  11/11` means that all eleven programs passed their interna
 | [Addendum 2](multiscale/harmonic_gram_checks.py) | Finite Weyl model, three-time correlations and singular values. | [Report](multiscale/harmonic-gram-results.txt) |
 | [Addendum 3](multiscale/harmonic_endpoint_checks.py) | Gaussian averages on symmetric matrices and lattice point counts. | [Report](multiscale/harmonic-endpoint-results.txt) |
 | [Addendum 4](multiscale/harmonic_return_checks.py) | Overlaps of Schmidt components and powers of $h$ used in the bound. | [Report](multiscale/harmonic-return-results.txt) |
-| [Part V](multiscale/universality_checks.py) | Twelve classical flow examples, including half and full periods of a one-axis spring. | [Report](multiscale/universality-results.txt) |
+| [Part V](multiscale/universality_checks.py) | Twelve classical flow examples, plus an additional rank drop for a one-axis spring and reflection at equal masses. | [Report](multiscale/universality-results.txt) |
 | [Part VI](multiscale/many_checks.py) | Schmidt ranks $(25,25,1)$ for the finite analogue of $(1,1,0)$ and reconstruction of 34,481 feasible grid points. | [Report](multiscale/many-results.txt) |
 | [Phase noise](multiscale/noise_checks.py) (Part III) | Check mean purity on all $9^4$ rectangles modulo 9 and test entropy ratios for moduli 25, 81 and 225. Compare sample increases in bits with bounds on the mean. | [Report](multiscale/noise-results.txt) |
 | [Finite models](multiscale/finite_checks.py) | Uniform input modulo 127 gives 0 bits with constant phases and 6.988685 bits with a quadratic phase on particle 1. | [Report](multiscale/finite-results.txt) |
