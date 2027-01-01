@@ -17,11 +17,11 @@
 
 > 2027年1月1日付の研究稿です。専門家による査読、形式検証、先取性の確認は未実施です。付属コードは有限模型や古典軌道を検算します。連続系の極限は原稿で解析的に扱います。
 
-**[第V部の改訂稿](ja/multiscale/universality.md)と追加検算は、現在の配布用ZIPに収録しています。** §15の命題3では、等質量で交差ブロックだけを使う公式が上端を過大評価する例を示します。
+**[v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1)** は第I〜VI部を収録しています。[第V部の改訂稿](ja/multiscale/universality.md)では、交差ブロックのランクだけで計算すると、もつれの対数発散係数の上端を過大評価する例を等質量の二粒子で示します（§15・命題3）。日英の配布用ZIPには反射と一軸ばねの検算も収録しています。
 
-**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** は第I〜VI部と第IV部・補遺4の改訂稿を収録しています。下の専用DOIは、第V部の今回の改訂より前の v1.2.0 を指します。
+改訂した第V部を引用する際は、v1.2.1 の版別DOI [10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580) をお使いください。
 
-[![DOI 10.5281/zenodo.25863122](https://zenodo.org/badge/DOI/10.5281/zenodo.25863122.svg)](https://doi.org/10.5281/zenodo.25863122) · [Zenodo（全バージョン共通DOI）](https://doi.org/10.5281/zenodo.25857765) · [旧版 v1.1.0（第I〜III部）](https://doi.org/10.5281/zenodo.25858813)
+[![DOI 10.5281/zenodo.25864580](https://zenodo.org/badge/DOI/10.5281/zenodo.25864580.svg)](https://doi.org/10.5281/zenodo.25864580) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0（第V部改訂前）](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0（第I〜III部）](https://doi.org/10.5281/zenodo.25858813)
 
 ## 第II部で何を固定し、何を変えたか
 

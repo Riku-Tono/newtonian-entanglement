@@ -19,11 +19,11 @@ Parts I–III are available in English and Japanese. The full texts and PDFs of 
 
 > Research draft dated 1 January 2027. Expert peer review, formal verification and priority assessment are pending. The code checks finite models and classical trajectories. The manuscripts treat the continuum limits analytically.
 
-**The current reproduction ZIPs include [revised Part V](ja/multiscale/universality.md) and its new checks.** Proposition 3 in §15 shows that using the cross block alone can overestimate the endpoint for equal masses.
+**[v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1)** includes Parts I–VI. [Revised Part V](ja/multiscale/universality.md) shows how the cross-block rank alone can overestimate the maximum coefficient of logarithmic entanglement growth for equal masses (§15, Proposition 3). Both reproduction ZIPs include new checks for reflection and a spring acting along one axis.
 
-**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** includes Parts I–VI and the revised Addendum 4 to Part IV. The version-specific DOI below identifies v1.2.0, which predates the Part V revision.
+To cite revised Part V, use the version-specific DOI [10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580) for v1.2.1.
 
-[![DOI 10.5281/zenodo.25863122](https://zenodo.org/badge/DOI/10.5281/zenodo.25863122.svg)](https://doi.org/10.5281/zenodo.25863122) · [Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [Previous release v1.1.0 (Parts I–III)](https://doi.org/10.5281/zenodo.25858813)
+[![DOI 10.5281/zenodo.25864580](https://zenodo.org/badge/DOI/10.5281/zenodo.25864580.svg)](https://doi.org/10.5281/zenodo.25864580) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0 (before the Part V revision)](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0 (Parts I–III)](https://doi.org/10.5281/zenodo.25858813)
 
 ## What stays fixed and what varies in Part II
 
