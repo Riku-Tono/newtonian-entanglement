@@ -17,9 +17,9 @@
 
 > 2027年1月1日付の研究稿です。専門家による査読、形式検証、先取性の確認は未実施です。付属コードは有限模型や古典軌道を検算します。連続系の極限は原稿で解析的に扱います。
 
-**版について**　この作業版と再現用ZIPは第I〜VI部を収録しています。下のDOIは第I〜III部を収録した正式版 v1.1.0 のものです。第IV〜VI部を参照する場合は、使用したGitHubコミットを明記してください。
+**[v1.2.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.0)** は第I〜VI部と第IV部・補遺4の改訂稿を収録しています。引用にはZenodoで v1.2.0 を選び、その版のDOIをお使いください。
 
-[**v1.1.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.1.0) [![DOI 10.5281/zenodo.25858813](https://zenodo.org/badge/DOI/10.5281/zenodo.25858813.svg)](https://doi.org/10.5281/zenodo.25858813) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765)
+[Zenodo（全バージョン共通DOI）](https://doi.org/10.5281/zenodo.25857765) · [旧版 v1.1.0（第I〜III部）](https://doi.org/10.5281/zenodo.25858813)
 
 ## 第II部で何を固定し、何を変えたか
 
@@ -90,7 +90,7 @@ python3.14 -m venv .venv
 .venv/bin/python -B reproduce.py
 ```
 
-最後に `PASS  11/11` と表示されれば、11本の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。正式版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
+最後に `PASS  11/11` と表示されれば、11本の内部検査と参照出力の照合が完了しています。浮動小数点数は丸め誤差を許して比較します。検査を無効にする `-O` は使用しないでください。旧版のZIPでは v1.1.0 が `PASS  4/4`、v1.0.0 が `PASS  3/3` で正常です。
 
 | 検算コード | 確認する例 | 参照出力 |
 |---|---|---|
