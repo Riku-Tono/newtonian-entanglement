@@ -1,0 +1,21 @@
+Union bound 0.000176758547476, displacement 0.01, residual separation 0.03
+Uniform six-body bounds with unrounded probability: 0.00477248078, 2.99946972
+Scaled determinant t=0.01: 1.0206270518
+Scaled determinant t=0.001: 1.0020352698
+Scaled determinant t=0.0001: 1.0002032559
+Circular orbit return error 4.1e-14, cross singular values [2.88176771e+01 6.28318531e+00 6.28318531e+00 1.02745315e+00
+ 3.81734575e-14 5.68121938e-15]
+N=2 eps=0.0 symplectic residual=4.96e-16, derivative mismatch=1.34e-11
+  m=1 blocks=4 min singular value=1.8762296e-05
+N=6 eps=0.0 symplectic residual=1.14e-15, derivative mismatch=8.36e-11
+  m=1 blocks=36 min singular value=3.0855281e-06
+  m=2 blocks=225 min singular value=8.7835054e-08
+  m=3 blocks=400 min singular value=8.7797235e-08
+N=6 eps=0.15 symplectic residual=1.17e-15, derivative mismatch=1.33e-10
+  m=1 blocks=36 min singular value=3.0781255e-06
+  m=2 blocks=225 min singular value=8.7981832e-08
+  m=3 blocks=400 min singular value=8.7944495e-08
+Finite toy model: chirp=False, S=3.203426504e-16, target=0
+Finite toy model: chirp=True, S=4.087462841, target=4.087462841
+Phase moment 0.54698549 <= 3.436905
+All numerical checks passed.

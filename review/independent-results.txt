@@ -1,0 +1,18 @@
+Python 3.14.11 NumPy 2.5.5
+original: e <= 0.000176758547475602, 27*bound=0.00477248078184, 3*(1-bound)=2.99946972436
+capsule: e <= 5.00967159593519e-05, 27*bound=0.0013526113309, 3*(1-bound)=2.99984970985
+t=0.01 scaled two-body determinant=1.020627052
+t=0.001 scaled two-body determinant=1.00203527
+t=0.0001 scaled two-body determinant=1.000203256
+eps=0.0 max |J64-J128|=6.215e-14
+   36 blocks, minimum singular value=3.085528057e-06
+  225 blocks, minimum singular value=8.783505408e-08
+  400 blocks, minimum singular value=8.779723543e-08
+eps=0.15 max |J64-J128|=5.588e-14
+   36 blocks, minimum singular value=3.07812545e-06
+  225 blocks, minimum singular value=8.798183153e-08
+  400 blocks, minimum singular value=8.794449546e-08
+phase moment via Parseval=0.5469854933, bound=3.436905044
+Independent diagnostics passed.
+
+exit code=0

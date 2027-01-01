@@ -1,0 +1,26 @@
+Finite toy models only; no Newtonian simulation. Entropies in bits.
+Uniform product input on 0,...,n-1. Chirp exp(2 pi i x^2/n) on x only.
+Random = independent phases per particle, 32 draws, seed 20270101.
+
+(a,b) = (x+y,x-y) mod odd prime n
+p=3: all 3^6 phase choices, mean purity=0.5555555556, formula=0.5555555556
+   n     S_flat    S_chirp  S_rand_mu  S_rand_sd  purity_mu  E[purity]   log2(n)
+   3   0.000000   1.584963   1.096039  0.171395  0.5282961  0.5555556   1.584963
+  17   0.000000   4.087463   3.387300  0.049328  0.1146416  0.1141869   4.087463
+  67   0.000000   6.066089   5.357604  0.012037  0.0294948  0.0296280   6.066089
+ 127   0.000000   6.988685   6.272269  0.005959  0.0156720  0.0156860   6.988685
+
+(a,b) = (x+y,x-y) over integers
+   n     S_flat    S_chirp  S_rand_mu  S_rand_sd  purity_mu  E[purity]   log2(n)
+   9   1.968504   3.314953   3.151642  0.082973  0.1344391  0.1367170   3.169925
+  17   2.113462   4.206463   4.015882  0.036925  0.0754613  0.0751069   4.087463
+  33   2.194061   5.140447   4.957755  0.016418  0.0395902  0.0395043   5.044394
+  65   2.236653   6.097824   5.925903  0.013244  0.0202265  0.0202786   6.022368
+ 129   2.258558   7.069140   6.903935  0.004549  0.0103009  0.0102761   7.011227
+
+Biased independent inputs mod 65537, Bernoulli(0.15) digits.
+F = E[min(-log2 pa[a], -log2 pb[b])], gap = min(H_A,H_B) - F
+   k        H_A        H_B          F        gap
+   1   2.019394   2.019394   1.819107   0.200287
+   4   5.077576   5.077576   4.414942   0.662634
+   8   9.155151   9.155151   8.044799   1.110352

@@ -1,0 +1,77 @@
+# How much can initial information tell us about entanglement divergence?
+
+1 January 2027. This draft follows the [earlier research note](../log/verification/entropy-audit.md) and [independent checks](../review/audit-review.md). Part II was revised in response to Claude's comments on the first draft. Expert peer review of the revision, formal verification, and an assessment of priority are pending.
+
+**For one arrangement of wave packets in the three-dimensional Newtonian two-body problem, varying only the phases while keeping the centers and weights fixed realizes every logarithmic divergence coefficient in $[0,1]$.** Consequently, no universal equality based solely on information quantities that omit phase can hold, however finely the scales are resolved. There are formulas for the maximum attainable value and for the behavior of typical phases.
+
+- [Part I. General laws, hypotheses, and proofs](law.md) covers bounds from scale-dependent data, attainment of the upper bound, random product phases, and an estimate retaining phase information.
+- [Part II. Varying the Newtonian two-body divergence coefficient through phase alone](phase.md) ([PDF](../output/pdf/phase.pdf)) gives a self-contained presentation of the theorems and proofs. Section 1 states both theorems, §§2–7 develop the common lemmas, §8 proves the main theorem (11) on a single lattice, and §9 proves the comparison theorem for a different curve (8).
+- [Finite-model checks](finite_checks.py) and [output](finite-results.txt) independently illustrate how phases change the outcome and why minimization and averaging need not commute.
+
+## Revisions to Part II
+
+Equation numbers (8)–(11) are unchanged from the first draft. Section numbers below refer to the revision.
+
+| Issue raised on the first draft | Revised sections | Argument added |
+|---|---|---|
+| 1. Lower bound for preparation R | §§5.1–5.2, Lemmas 8–9 | At a fixed stage, truncate the Gaussians under quadratic evolution and split the fourth moment over particle phases into four cases. Transfer the result to the sum of the leading eigenvalues of the exact state. |
+| 2. Error relative to exact Newtonian evolution | §§4.3–4.4, Lemmas 6–7 | Establish the constant term in moving coordinates, the operator domain, the estimate obtained by summing inside the ball first, control of the singularity outside the ball, and uniformity in the phases including partial sums. |
+| 3. Phases for preparation P | §4.2 | Give the phase of each parent and child explicitly in the initial Gaussian convention. |
+| 4. Upper bound from low-rank approximation | §§4.1–4.2, §6, Lemmas 5 and 10 | Control the tail using the energy of the exact state and make the contribution $9\varepsilon_h^2$ of the squared error explicit. |
+| 5. Order of limits and uniformity | §§3, 7, Lemma 11 | Use the same stage thresholds for all targets. Prove a uniform total variation estimate and phase interpolation at fixed $h$. |
+| 6. Hypotheses of the main theorem | §§8–9 | Distinguish the sequence of length $m$ used in (11) from its extension used only for D. Compare the upper bound $1-6\eta$ with the lower bound $1-12\eta$. |
+
+In the generalization in Part II, the supremum over phases on a particular fixed lattice is $6b_0$. If only the common curve $6\min\{b_0,(\alpha-a_0)_+\}$ is prescribed for both particles and the centers may be chosen anew, the upper bound in Part I, equation (1), is $\min(12b_0,3-6a_0)$. The proof in Part II is independent of the upper bound in Part I and of higher-order wave packet expansions.
+
+## What each type of input determines
+
+Take $h$ dimensionless and set $L=\log_2(1/h)$. Read the initial position and momentum of particle $i$ in cells of side $h^\alpha$. Write $f_i(\alpha)$ for the limit of the Shannon entropy of the cell index divided by $L$. We consider pure product initial states with uniformly bounded initial second moments, an absolutely continuous classical limit, and fixed $t>0$. Let $S_1$ denote the single-particle entanglement entropy in the two-body problem.
+
+**Information at each scale.** For two particles,
+$$
+\int_0^{1/2}|f'_1-f'_2|\,d\alpha
+\le\liminf S_1/L\le\limsup S_1/L
+\le\min_{\alpha\in[0,1/2]}(f_1+f_2+3-6\alpha).
+$$
+Evaluate both $f_i$ on the right at the same $\alpha$. The upper endpoint can be attained for any pair of admissible curves while preserving a standard Gaussian classical limit. Whether the lower endpoint is optimal for every pair of curves remains open. The two endpoints coincide if the scales at which the particles gain information are disjoint up to a null set.
+
+**Centers and weights.** For separated coherent wave packets, propagate each input tuple by the classical flow and find the output cell weights on both sides. For each tuple take the smaller of the two surprisals, then take the weighted average. This gives the maximum coefficient and the coefficient for typical phases up to an error of $o(1)$. See Part I, equations (2)–(3), for the precise dimensional cap and the formulation covering cases where the sequence fails to converge. Choosing independent phases for the individual particles preserves the initial product structure.
+
+**Specific phases.** Part I, equation (7), builds a superposition of wave packets incorporating the classical action and linearized flow and integrates the approximation error over rank scales. This requires more computation than a formula using only scalar information quantities. The six-body estimate retains an error depending on the probability that a classical solution fails to exist through time $t$.
+
+## Hypotheses tested by counterexamples
+
+| Hypothesis | Finding |
+|---|---|
+| The sum of the initial Wehrl coefficients of the particles determines the answer. | Preparations A and B in the earlier note violate this. |
+| Information at every scale determines the answer uniquely. | The same curve in Part II, equation (8), allows $0,1/2,1$. |
+| Cap the rate of increase of total information at 6 at each scale, then integrate. | For (8), $\int\min(6,f'_1+f'_2)d\alpha=1/2$, yet both 0 and 1 are possible. Information overlapping at a coarse level can sometimes be distinguished at a finer output scale. |
+| Equal output cell weights under classical propagation determine the answer. | In Part II, §8, varying phases realizes $[0,1]$ with all centers and label weights held fixed. |
+| Convergence of the initial curves implies convergence of the output coefficient. | Alternating two phase choices on the same lattice gives upper limit 1 and lower limit 0. |
+| A zero coefficient implies bounded entanglement. | Section 17 of the earlier note gives a divergent example. For preparation P in Part II boundedness remains undecided. |
+
+The counterexamples are existence results for each fixed positive time. The initial family may depend on the chosen time, and the Husimi distributions need not agree exactly at finite $h$. At each stage, the lattice construction in Part II selects parameters satisfying number-theoretic conditions and takes $h$ sufficiently small. It yields no specific value of $h$ for an experiment.
+
+## Finite-model checks
+
+The checks use Python 3 and NumPy. From the project root run `python -B multiscale/finite_checks.py`. The following entries are entropies in bits. The continuum coefficients are separate quantities.
+
+| Map | Size | Constant phase | Quadratic phase on particle 1 only | Mean of 32 draws of independent phases per particle |
+|---|---:|---:|---:|---:|
+| $(x+y,x-y)\bmod p$ | $p=127$ | 0 | 6.988685 | 6.272269 |
+| $(x+y,x-y)$ over the integers | $n=129$ | 2.258558 | 7.069140 | 6.903935 |
+
+For an odd prime $p$ the map is bijective, so input and output label probabilities are uniform. With constant phases the output is a product. Multiplying by $\exp(2\pi i x^2/p)$ gives a scalar multiple of the Fourier matrix up to local phases, with entropy $\log_2 p$. For $p=3$, enumerating all $3^6$ assignments of cube roots of unity to the individual particle labels confirmed a mean purity of $5/9$.
+
+On the integer box, the allowed output columns in each row run through an interval with the same parity as that row. For constant phases, grouping rows into representative rows by $r$ intervals and parity gives rank $\le2r$ and squared error $O(1/r)$. Hence the eigenvalues satisfy $\lambda_j=O(j^{-2})$ and the entropy is $O(1)$. For odd $n$, adding the quadratic phase to particle 1 gives matrix entries $\exp(\pi i ab/n)/n$ up to local phases. A geometric sum bounds the absolute inner product of distinct rows of the same parity by $n^{-2}/|\sin(\pi(a-a')/n)|$. Within each parity class the row indices are distinct modulo $n$, so the sum of squares gives purity $O(1/n)$ and entropy $\log_2 n+O(1)$.
+
+For the nonuniform input test modulo 65537 with eight ternary digits, both marginal entropies are 9.155151. Averaging the smaller surprisal for each tuple gives 8.044799. This illustrates the effect of the order of minimization and averaging.
+
+These computations concern finite models only. They do not simulate quantum Newtonian two-body or six-body dynamics or the large lattices of Part II. The claims in Part II rest on analytical proofs.
+
+## Relation to prior work
+
+- [Nakata–Turner–Murao](https://arxiv.org/abs/1111.2747) studied random-phase states with a fixed basis and amplitudes. Here independent phases for joint particle labels are unavailable, so §4 of Part I includes the cross terms.
+- [De Tomasi–Khaymovich](https://arxiv.org/abs/2001.03173) studied connections between fractal dimensions and entanglement in sparse pure states. [Hochman–Shmerkin](https://arxiv.org/abs/0910.1956) provide earlier work on local entropy averages and projection dimensions. The present setting involves families of packets prepared as a function of $h$ and a Newtonian flow at a prescribed time.
+- [Cheng et al., Corollary 4.14](https://arxiv.org/pdf/2206.10482#page=55) give a related result involving the minimum of information spectra in random tensor networks. A similar structure is therefore known in another setting.
+- Part II uses an established metric theorem of [Kleinbock–Margulis](https://arxiv.org/pdf/math/9810036#page=3), the idea of alignment over the reals from [Motahari et al.](https://arxiv.org/abs/1001.3403), and covariance of quadratic propagation from [Combescure–Robert](https://arxiv.org/pdf/math-ph/0509027#page=8). An assessment of novelty should distinguish these known ingredients from their application to the Newtonian two-body problem.
