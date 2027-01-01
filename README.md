@@ -1,5 +1,7 @@
 # Logarithmic entanglement growth under Newtonian gravity
 
+[**v1.0.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.0.0) [![DOI 10.5281/zenodo.25857766](https://zenodo.org/badge/DOI/10.5281/zenodo.25857766.svg)](https://doi.org/10.5281/zenodo.25857766) · [DOI for all versions](https://doi.org/10.5281/zenodo.25857765)
+
 **English** · [日本語](README_ja.md) · [Part II (PDF)](output/pdf/phase.pdf) · [Reproduction ZIP](releases/entanglement-repro-en.zip?raw=true) · [SHA-256](releases/SHA256SUMS.txt)
 
 Two initially unentangled particles evolve under Newtonian attraction. Suppose we keep the position, momentum and weight of each initial wave packet fixed. **How much can we change the subsequent entanglement by varying only the phases?**

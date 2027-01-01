@@ -1,5 +1,7 @@
 # ニュートン重力と量子もつれの対数発散
 
+[**v1.0.0**](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.0.0) [![DOI 10.5281/zenodo.25857766](https://zenodo.org/badge/DOI/10.5281/zenodo.25857766.svg)](https://doi.org/10.5281/zenodo.25857766) · [全バージョン共通DOI](https://doi.org/10.5281/zenodo.25857765)
+
 [English](README.md) · **日本語** · [第II部のPDF](ja/output/pdf/phase.pdf) · [再現用ZIP](releases/entanglement-repro-ja.zip?raw=true) · [SHA-256](releases/SHA256SUMS.txt)
 
 初めにもつれていない二粒子を、ニュートン引力のもとで時間発展させます。各粒子の波束の位置、運動量、重みをそろえても、**位相だけで、後のもつれの増え方をどこまで変えられるでしょうか。**
