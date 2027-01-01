@@ -1,14 +1,15 @@
 name: Publish research releases
 on:
   push:
-    tags: [v1.3.0, v1.4.0, v1.5.0]
+    branches: [main]
+    paths: [.github/workflows/series-release.yml, .zenodo.json]
 
 permissions:
   contents: write
 
 jobs:
   publish:
-    if: github.repository == 'Riku-Tono/newtonian-entanglement' && github.event.created
+    if: github.repository == 'Riku-Tono/newtonian-entanglement'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -18,17 +19,24 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          tag="$GITHUB_REF_NAME"
+          tag="$(gh api -H "Accept: application/vnd.github.raw+json" \
+            "repos/$GH_REPO/contents/.zenodo.json?ref=$GITHUB_SHA" | jq -r .version)"
           case "$tag" in
             v1.3.0) title="Typical phases and limits of prediction" ;;
             v1.4.0) title="Three-body entanglement with a vanishing logarithmic coefficient" ;;
             v1.5.0) title="Attainability, typicality and prediction" ;;
-            *) exit 1 ;;
+            *) exit 0 ;;
           esac
-          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          sha="$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)"
+          if [[ "$tag" == v1.3.0 ]]; then
+            test "$sha" = 9df92ab676ef90229ab40ff60629a0237aa6e887
+          else
+            test "$sha" = "$GITHUB_SHA"
+          fi
           for file in "$tag.md" SHA256SUMS.txt entanglement-repro-{ja,en}.zip; do
             gh api -H "Accept: application/vnd.github.raw+json" \
-              "repos/$GH_REPO/contents/releases/$file?ref=$GITHUB_SHA" > "$file"
+              "repos/$GH_REPO/contents/releases/$file?ref=$sha" > "$file"
           done
           sha256sum entanglement-repro-{en,ja}.zip | diff - SHA256SUMS.txt
           gh release create "$tag" --verify-tag --latest --title "$title ($tag)" \
