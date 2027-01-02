@@ -5,8 +5,8 @@
       "name": "Riku Tono"
     }
   ],
-  "version": "v1.6.0",
-  "description": "<p>Three-body purity bounds and nonresonance for the exchange lemma supplement the study of logarithmic entanglement growth under Newtonian gravity. A six-qubit model compares state recovery and coefficient prediction with fixed and adaptive Clifford measurements. Illustrated guides connect Parts I–XI with the synthesis.</p><p>ニュートン重力下の量子もつれをめぐる三体の純度評価と交換補題の非共鳴を補足しました。情報回収の研究では、6量子ビット模型で測定方法と予測誤差の関係を比較します。日英の研究地図、原稿、再現用コードを収録しています。</p><p>Research drafts awaiting expert review. Finite tests do not establish continuum limits. 専門家査読前の研究草稿です。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.6.0/README.md\">English</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.6.0/README_ja.md\">日本語</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.6.0/trails/README.md\">Trail map</a></p>",
+  "version": "v1.7.0",
+  "description": "<p>This release includes the v1.6.0 study of logarithmic entanglement growth under Newtonian gravity and revises the three-body supplements on purity and nonresonance. In a six-qubit model at cos(2τ) = 4/5, the drafts compare fixed Clifford measurements through eleven copies and adaptive Clifford operations through eight. The adaptive ranking at nine remains open.</p><p>ニュートン重力下の量子もつれを調べた前版を引き継ぎ、三体の純度評価と非共鳴の補証を改訂しました。6量子ビット模型の情報回収と予測を扱う HP-All と HP-Next、日英の研究地図、原稿、再現用コードを収録しています。適応測定9回の順位は未解決です。</p><p>Research drafts awaiting expert review. The finite checks do not establish continuum limits. 専門家査読前の研究草稿です。</p><p><a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.7.0/README.md\">English</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.7.0/README_ja.md\">日本語</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.7.0/trails/README.md\">Trail map</a> · <a href=\"https://github.com/Riku-Tono/newtonian-entanglement/blob/v1.7.0/island/README.md\">Information recovery</a></p>",
   "upload_type": "software",
   "license": "cc-by-4.0"
 }

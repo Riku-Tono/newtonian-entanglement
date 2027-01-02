@@ -46,6 +46,7 @@ The green path became Part VII and the red path became Parts VIII–XI. The labe
 
 ## Releases and citation
 
+- [v1.7.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.7.0) Three-body revisions and prediction with up to eleven copies
 - [v1.6.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.6.0) Three-body proofs and information recovery
 - [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) Attainability, typicality and prediction · [DOI 10.5281/zenodo.25884450](https://doi.org/10.5281/zenodo.25884450)
 - [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) Three-body entanglement with a vanishing logarithmic coefficient · [DOI 10.5281/zenodo.25884434](https://doi.org/10.5281/zenodo.25884434)
