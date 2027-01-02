@@ -47,9 +47,9 @@
 ## 公開版と引用
 
 - [v1.6.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.6.0) 三体の補証と情報回収の模型
-- [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) 到達域・典型性・予測情報の統合
-- [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) 三体のもつれと発散速度
-- [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) 典型位相と予測の限界
+- [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) 到達域・典型性・予測情報の統合 · [DOI 10.5281/zenodo.25884450](https://doi.org/10.5281/zenodo.25884450)
+- [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) 三体のもつれと発散速度 · [DOI 10.5281/zenodo.25884434](https://doi.org/10.5281/zenodo.25884434)
+- [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) 典型位相と予測の限界 · [DOI 10.5281/zenodo.25884410](https://doi.org/10.5281/zenodo.25884410)
 - [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) 第I〜VI部・第V部改訂 · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
 
 [全版共通 DOI](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)

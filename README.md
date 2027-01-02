@@ -47,9 +47,9 @@ The green path became Part VII and the red path became Parts VIII–XI. The labe
 ## Releases and citation
 
 - [v1.6.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.6.0) Three-body proofs and information recovery
-- [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) Attainability, typicality and prediction
-- [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) Three-body entanglement with a vanishing logarithmic coefficient
-- [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) Typical phases and limits of prediction
+- [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) Attainability, typicality and prediction · [DOI 10.5281/zenodo.25884450](https://doi.org/10.5281/zenodo.25884450)
+- [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) Three-body entanglement with a vanishing logarithmic coefficient · [DOI 10.5281/zenodo.25884434](https://doi.org/10.5281/zenodo.25884434)
+- [v1.3.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.3.0) Typical phases and limits of prediction · [DOI 10.5281/zenodo.25884410](https://doi.org/10.5281/zenodo.25884410)
 - [v1.2.1](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.2.1) Parts I–VI, revised Part V · [DOI 10.5281/zenodo.25864580](https://doi.org/10.5281/zenodo.25864580)
 
 [DOI for all versions](https://doi.org/10.5281/zenodo.25857765) · [v1.2.0](https://doi.org/10.5281/zenodo.25863122) · [v1.1.0](https://doi.org/10.5281/zenodo.25858813)
