@@ -46,7 +46,7 @@
 
 ## 公開版と引用
 
-- [v1.7.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.7.0) 三体の補証改訂と11コピーまでの予測誤差
+- [v1.7.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.7.0) 三体の補証改訂と11コピーまでの予測誤差 · [DOI 10.5281/zenodo.25884967](https://doi.org/10.5281/zenodo.25884967)
 - [v1.6.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.6.0) 三体の補証と情報回収の模型
 - [v1.5.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.5.0) 到達域・典型性・予測情報の統合 · [DOI 10.5281/zenodo.25884450](https://doi.org/10.5281/zenodo.25884450)
 - [v1.4.0](https://github.com/Riku-Tono/newtonian-entanglement/releases/tag/v1.4.0) 三体のもつれと発散速度 · [DOI 10.5281/zenodo.25884434](https://doi.org/10.5281/zenodo.25884434)
